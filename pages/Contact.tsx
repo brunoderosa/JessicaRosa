@@ -50,7 +50,7 @@ const Contact: React.FC = () => {
                 <Clock className="text-primary shrink-0 mt-1" size={24} />
                 <div className="space-y-2">
                   <h4 className="font-bold text-xl font-serif italic">Horários</h4>
-                  <p className="text-white/60 text-sm leading-relaxed">Segunda a Sexta-feira: <br/>08:00 às 20:00.</p>
+                  <p className="text-white/60 text-sm leading-relaxed">Segunda a sexta-feira: <br/>7h às 20h.</p>
                 </div>
               </div>
 
