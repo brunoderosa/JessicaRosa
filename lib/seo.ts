@@ -1,0 +1,51 @@
+import { useEffect } from 'react';
+import { RoutePath } from '../types';
+
+export const SITE_URL = 'https://fisiojessicarosa.com.br';
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+export const PAGE_META: Record<string, PageMeta> = {
+  [RoutePath.Home]: {
+    title: 'Jessica Rosa | Fisioterapia e Pilates em Casa na Zona Sul de SP',
+    description:
+      'Fisioterapia domiciliar e Pilates em casa na Saúde, Vila Mariana, Jabaquara e região. Jessica Rosa, fisioterapeuta pós-graduada pela São Camilo, CREFITO-3 384266-F.',
+  },
+  [RoutePath.About]: {
+    title: 'Sobre Jessica Rosa | Fisioterapeuta Domiciliar, CREFITO-3 384266-F',
+    description:
+      'Conheça Jessica Rosa, fisioterapeuta pós-graduada em Ortopedia e Traumatologia pela São Camilo, com atendimento em casa na zona sul de São Paulo.',
+  },
+  [RoutePath.Services]: {
+    title: 'Fisioterapia Ortopédica, Geriátrica e Pilates em Casa | Jessica Rosa',
+    description:
+      'Fisioterapia ortopédica e geriátrica, Mat Pilates, drenagem linfática pós-operatória e massagem relaxante no conforto da sua casa, na Saúde, Vila Mariana e região.',
+  },
+  [RoutePath.Contact]: {
+    title: 'Agende sua Avaliação em Casa | Jessica Rosa Fisioterapia',
+    description:
+      'Agende pelo WhatsApp uma avaliação de fisioterapia ou Pilates em casa. Atendimento de segunda a sexta, das 7h às 20h, e aos sábados, das 7h às 12h, na zona sul de São Paulo.',
+  },
+};
+
+/** "/sobre/" e "/sobre" são a mesma página. */
+export const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+
+/** Atualiza título, descrição e canonical ao navegar no navegador. */
+export const usePageMeta = (path: string) => {
+  useEffect(() => {
+    const key = normalizePath(path);
+    const meta = PAGE_META[key];
+    if (!meta) return;
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    const url = `${SITE_URL}${key === '/' ? '/' : `${key}/`}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
+  }, [path]);
+};

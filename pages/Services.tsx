@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SERVICES_DATA, CONTACT_INFO } from '../constants';
+import { SERVICES_DATA } from '../constants';
+import { whatsappLink } from '../lib/whatsapp';
 import { Check, ArrowRight, Sparkles, Quote } from 'lucide-react';
 
 const Services: React.FC = () => {
@@ -17,11 +18,6 @@ const Services: React.FC = () => {
     }
   }, [hash]);
 
-  const openWhatsApp = (serviceTitle: string) => {
-    const text = encodeURIComponent(`Olá Jessica! Gostaria de saber mais sobre o tratamento de ${serviceTitle}.`);
-    window.open(`https://wa.me/${CONTACT_INFO.phone}?text=${text}`, '_blank');
-  };
-
   return (
     <div className="pt-28 pb-12 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,13 +26,13 @@ const Services: React.FC = () => {
         <div className="text-center mb-12 max-w-4xl mx-auto space-y-4 animate-fade-up">
           <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em] shadow-sm">
             <Sparkles size={16} />
-            <span>Excelência Clínica Domiciliar</span>
+            <span>Atendimento em domicílio</span>
           </div>
           <h1 className="text-4xl md:text-[4.5rem] font-black text-[#2D1A1E] tracking-tighter leading-[0.85] text-balance">
             Cuidados <span className="text-primary italic font-serif">Sob Medida.</span>
           </h1>
           <p className="text-[#6E5A5D] text-lg font-medium leading-relaxed max-w-2xl mx-auto opacity-80">
-            Tratamentos baseados em evidências científicas levados até você.
+            Tratamentos baseados em evidências científicas, na sua casa, na Saúde, Vila Mariana e região.
           </p>
         </div>
 
@@ -85,12 +81,14 @@ const Services: React.FC = () => {
                 )}
 
                 <div className="pt-2">
-                  <button 
-                    onClick={() => openWhatsApp(service.title)}
+                  <a
+                    href={whatsappLink(`Olá Jessica! Vi seu site e gostaria de saber mais sobre ${service.title} em casa.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#3D2B2E] text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-primary transition-all shadow-xl group"
                   >
-                    Solicitar Orçamento <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
-                  </button>
+                    Solicitar Orçamento <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-2 transition-transform" />
+                  </a>
                 </div>
               </div>
             </div>

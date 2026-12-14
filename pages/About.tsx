@@ -12,7 +12,7 @@ const About: React.FC = () => {
             <div className="relative z-10 aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_80px_-20px_rgba(197,134,145,0.2)] border border-primary/30 p-2 bg-white transition-transform duration-700 group-hover:scale-[1.02]">
               <img
                 src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg"
-                alt="Dra. Jessica Rosa - Fisioterapeuta"
+                alt="Jessica Rosa, fisioterapeuta"
                 className="w-full h-full object-cover object-top rounded-[3.5rem]"
               />
             </div>
@@ -38,17 +38,21 @@ const About: React.FC = () => {
             </div>
 
             <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium max-w-2xl opacity-90">
-              Sou <strong>Jessica Rosa</strong>, fisioterapeuta dedicada a levar a alta performance clínica para dentro do seu lar. Minha formação técnica sólida é a base para o seu bem-estar.
+              Sou <strong>Jessica Rosa</strong>, fisioterapeuta (CREFITO-3 384266-F), e atendo na casa dos meus pacientes na zona sul de São Paulo. Minha formação técnica é a base para o seu bem-estar.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
               <div className="flex items-center gap-3 px-5 py-3 bg-white rounded-xl border border-primary/10 shadow-sm">
                 <CheckCircle2 size={16} className="text-primary" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#2D1A1E]">Especialista pela São Camilo</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#2D1A1E]">Pós-graduada pela São Camilo</span>
               </div>
               <div className="flex items-center gap-3 px-5 py-3 bg-white rounded-xl border border-primary/10 shadow-sm">
                 <CheckCircle2 size={16} className="text-primary" />
                 <span className="text-[10px] font-black uppercase tracking-widest text-[#2D1A1E]">Ortopedia e Traumatologia</span>
+              </div>
+              <div className="flex items-center gap-3 px-5 py-3 bg-white rounded-xl border border-primary/10 shadow-sm">
+                <CheckCircle2 size={16} className="text-primary" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#2D1A1E]">CREFITO-3 384266-F</span>
               </div>
             </div>
           </div>
@@ -57,9 +61,9 @@ const About: React.FC = () => {
         {/* Credentials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {[
-            { icon: GraduationCap, title: 'Formação', text: 'Especialização em Ortopedia e Traumatologia pelo Centro Universitário São Camilo.' },
+            { icon: GraduationCap, title: 'Formação', text: 'Fisioterapeuta desde 2023, com pós-graduação em Ortopedia e Traumatologia pelo Centro Universitário São Camilo.' },
             { icon: Stethoscope, title: 'Experiência', text: 'Foco em Reabilitação Ortopédica e Geriatria, com protocolos baseados em evidências.' },
-            { icon: Home, title: 'Home Care', text: 'Atendimento exclusivo em domicílio em São Paulo Capital, priorizando sua conveniência.' }
+            { icon: Home, title: 'Home Care', text: 'Atendimento exclusivo em domicílio na Saúde, Vila Mariana, Jabaquara e bairros próximos.' }
           ].map((item, i) => (
             <div key={i} className="bg-white p-8 rounded-[3rem] border border-primary/5 shadow-lg group hover:-translate-y-2 transition-all">
               <div className="w-14 h-14 bg-rose-soft rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">

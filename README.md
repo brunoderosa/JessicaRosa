@@ -1,20 +1,24 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Jessica Rosa | Fisioterapia e Pilates em casa
 
-# Run and deploy your AI Studio app
+Site de [fisiojessicarosa.com.br](https://fisiojessicarosa.com.br), feito com Vite, React e Tailwind.
 
-This contains everything you need to run your app locally.
+## Editar o conteúdo
 
-View your app in AI Studio: https://ai.studio/apps/drive/1fRhZdUFMWEA15SQr9g_jAL46h5OdVRKb
+Quase todo o texto fica em `constants.tsx` (serviços, bairros atendidos, contato e CREFITO).
+Títulos e descrições de cada página para o Google ficam em `lib/seo.ts`.
 
-## Run Locally
+## Rodar no computador
 
-**Prerequisites:**  Node.js
+```
+npm install
+npm run dev
+```
 
+## Publicar
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Cada push na branch `main` publica o site sozinho pelo GitHub Actions (`.github/workflows/deploy.yml`),
+que gera os arquivos e envia para a branch `gh-pages`.
+
+O build (`npm run build`) gera um HTML completo para cada página (`/`, `/sobre/`, `/servicos/`, `/contato/`),
+além de `sitemap.xml`, `robots.txt` e `404.html`. Assim o Google lê o conteúdo sem depender de JavaScript.
+Páginas novas precisam entrar em `types.ts`, `App.tsx` e `lib/seo.ts`.

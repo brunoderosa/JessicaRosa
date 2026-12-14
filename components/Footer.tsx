@@ -26,21 +26,26 @@ const Footer: React.FC = () => {
                 <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-black">Fisioterapeuta</span>
               </div>
             </Link>
-            <p className="text-white/50 leading-relaxed font-medium text-base max-w-sm">
-              Especialista em reabilitação musculoesquelética e Pilates domiciliar. 
+            <p className="text-white/60 leading-relaxed font-medium text-base max-w-sm">
+              Fisioterapia com foco em reabilitação musculoesquelética e Pilates domiciliar.
               Unindo ciência e acolhimento para devolver sua autonomia no conforto do seu lar.
+            </p>
+            <p className="text-white/70 text-sm font-bold">
+              Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}
             </p>
             <div className="flex items-center space-x-4">
               <a 
                 href={`https://instagram.com/${CONTACT_INFO.instagram.replace('@', '')}`} 
                 target="_blank" 
                 rel="noopener noreferrer"
+                aria-label="Instagram da Jessica Rosa"
                 className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group"
               >
                 <Instagram size={18} className="text-white/60 group-hover:text-white" />
               </a>
               <a 
                 href={`mailto:${CONTACT_INFO.email}`}
+                aria-label="Enviar e-mail"
                 className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group"
               >
                 <Mail size={18} className="text-white/60 group-hover:text-white" />
@@ -74,7 +79,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               {SERVICES_DATA.slice(0, 4).map((service) => (
                 <li key={service.id}>
-                  <Link to={RoutePath.Services} className="text-white/60 hover:text-primary font-bold text-sm transition-colors block">
+                  <Link to={`${RoutePath.Services}#${service.id}`} className="text-white/60 hover:text-primary font-bold text-sm transition-colors block">
                     {service.title}
                   </Link>
                 </li>
@@ -92,7 +97,7 @@ const Footer: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-white/30 mb-1">WhatsApp</p>
-                  <p className="text-white/80 font-bold font-serif italic text-lg leading-none">11 99250-1384</p>
+                  <a href={`https://wa.me/${CONTACT_INFO.phone}`} target="_blank" rel="noopener noreferrer" className="text-white/80 font-bold font-serif italic text-lg leading-none hover:text-primary">11 99250-1384</a>
                 </div>
               </li>
               <li className="flex items-start space-x-4">
@@ -118,10 +123,10 @@ const Footer: React.FC = () => {
             </p>
             <div className="h-4 w-px bg-white/10 hidden md:block" />
             <div className="flex items-center space-x-6">
-              <span className="text-[9px] font-black text-white/20 uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full">
-                CREFITO ATIVO
+              <span className="text-[10px] font-black text-white/50 uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full">
+                {CONTACT_INFO.crefito}
               </span>
-              <span className="text-[9px] font-black text-white/20 uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full">
+              <span className="text-[10px] font-black text-white/50 uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full">
                 PILATES CERTIFICADO
               </span>
             </div>

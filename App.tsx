@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -8,18 +8,20 @@ import Services from './pages/Services';
 import Contact from './pages/Contact';
 import WhatsAppButton from './components/WhatsAppButton';
 import { RoutePath } from './types';
+import { usePageMeta } from './lib/seo';
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  usePageMeta(pathname);
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 };
 
 const App: React.FC = () => {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-white overflow-x-hidden">
         <Navbar />
@@ -29,12 +31,13 @@ const App: React.FC = () => {
             <Route path={RoutePath.About} element={<About />} />
             <Route path={RoutePath.Services} element={<Services />} />
             <Route path={RoutePath.Contact} element={<Contact />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />
         <WhatsAppButton />
       </div>
-    </Router>
+    </>
   );
 };
 

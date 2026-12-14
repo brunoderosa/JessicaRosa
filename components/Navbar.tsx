@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, HeartPulse } from 'lucide-react';
 import { RoutePath } from '../types';
-import { CONTACT_INFO } from '../constants';
+import { whatsappLink } from '../lib/whatsapp';
+import { normalizePath } from '../lib/seo';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,12 +25,8 @@ const Navbar: React.FC = () => {
     { label: 'Contato', path: RoutePath.Contact },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => normalizePath(location.pathname) === path;
 
-  const openWhatsApp = () => {
-    const text = encodeURIComponent(`Olá Jessica! Gostaria de ${CONTACT_INFO.cta}.`);
-    window.open(`https://wa.me/${CONTACT_INFO.phone}?text=${text}`, '_blank');
-  };
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'py-4 glass shadow-sm' : 'py-8 bg-transparent'}`}>
@@ -58,16 +55,18 @@ const Navbar: React.FC = () => {
                 {item.label}
               </Link>
             ))}
-            <button
-              onClick={openWhatsApp}
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-primary text-white px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:shadow-lg hover:bg-[#8a5a64] transition-all"
             >
               Agendar Avaliação
-            </button>
+            </a>
           </div>
 
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2">
+            <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2" aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isOpen}>
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -89,12 +88,14 @@ const Navbar: React.FC = () => {
               {item.label}
             </Link>
           ))}
-          <button
-            onClick={openWhatsApp}
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="block w-full bg-primary text-white py-5 rounded-2xl text-center font-bold text-lg"
           >
             Fazer Agendamento
-          </button>
+          </a>
         </div>
       )}
     </nav>
