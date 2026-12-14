@@ -15,6 +15,8 @@ export interface BlogSection {
   steps?: BlogStep[];
   /** Caixa de destaque (sinais de alerta, cuidados). */
   alert?: { title: string; items: string[] };
+  /** Vídeo ilustrativo (gerado, sem rosto), mostrado depois do conteúdo da seção. */
+  video?: { src: string; poster: string; caption: string };
 }
 
 export interface BlogPost {
@@ -104,6 +106,11 @@ export const BLOG_POSTS: BlogPost[] = [
             text: 'Sentado, segure uma toalha enrolada ou uma faixa elástica com as duas mãos e puxe para os lados, abrindo os braços. Ajuda na força dos braços e na postura.',
           },
         ],
+        video: {
+          src: '/videos/blog-sentar-e-levantar-cadeira.mp4',
+          poster: '/videos/blog-sentar-e-levantar-cadeira.jpg',
+          caption: 'Sentar e levantar da cadeira: tronco um pouco à frente, força nas pernas e volta devagar, com as mãos nos joelhos se precisar.',
+        },
       },
       {
         heading: 'A casa também pode ajudar a evitar quedas',

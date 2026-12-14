@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, Check, Clock, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO } from '../constants';
+import LazyVideo from '../components/LazyVideo';
 import { BLOG_BY_SLUG, BLOG_PATH, BLOG_POSTS, BlogPost as Post, blogPostPath, formatDate } from '../lib/blog';
 import { LANDING_BY_PATH } from '../lib/landing';
 import { PAGE_META, SITE_URL } from '../lib/seo';
@@ -142,6 +143,16 @@ const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
                   </li>
                 ))}
               </ol>
+            )}
+            {s.video && (
+              <figure className="mt-6">
+                <div className="aspect-video rounded-[1.25rem] overflow-hidden bg-rose-soft border border-primary/10 shadow-sm">
+                  <LazyVideo src={s.video.src} poster={s.video.poster} label={`Vídeo ilustrativo: ${s.video.caption}`} width={960} height={540} />
+                </div>
+                <figcaption className="text-sm text-[#6E5A5D] leading-relaxed mt-3">
+                  <span className="font-bold text-[#2D1A1E]">Vídeo ilustrativo.</span> {s.video.caption}
+                </figcaption>
+              </figure>
             )}
           </section>
         ))}
