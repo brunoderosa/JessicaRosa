@@ -347,6 +347,11 @@ export const BLOG_POSTS: BlogPost[] = [
             text: 'De quatro, mãos embaixo dos ombros e joelhos embaixo do quadril. Estique um braço à frente e, quando estiver firme, a perna do lado oposto para trás, sem girar o quadril. Volte e troque o lado.',
           },
         ],
+        video: {
+          src: '/videos/blog-pilates-ponte-dor-nas-costas.mp4',
+          poster: '/videos/blog-pilates-ponte-dor-nas-costas.jpg',
+          caption: 'Ponte: o quadril sobe devagar até alinhar joelhos, quadril e ombros, e desce vértebra por vértebra. Cabeça e ombros ficam apoiados no tapete o tempo todo.',
+        },
       },
       {
         heading: 'Por que fazer com acompanhamento',
