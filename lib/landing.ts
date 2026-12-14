@@ -24,6 +24,8 @@ export interface LandingPage {
   h1: string;
   intro: string[];
   image?: { src: string; alt: string };
+  /** Trechos curtos de atendimentos reais (sem rosto, com autorização do paciente). */
+  videos?: { src: string; poster: string; caption: string }[];
   highlights: string[];
   sections: LandingSection[];
   faq: LandingFaq[];
@@ -53,6 +55,10 @@ export const LANDING_PAGES: LandingPage[] = [
       src: '/images/fisioterapia-ortopedica-domiciliar.webp',
       alt: 'Imagem ilustrativa: fisioterapeuta faz mobilização da perna de um paciente no tapete da sala',
     },
+    videos: [
+      { src: '/videos/panturrilha-espuma.mp4', poster: '/videos/panturrilha-espuma.jpg', caption: 'Fortalecimento da panturrilha sobre a espuma, que também treina o equilíbrio.' },
+      { src: '/videos/equilibrio-com-cone.mp4', poster: '/videos/equilibrio-com-cone.jpg', caption: 'Equilíbrio com cone, usando o que existe na casa como apoio.' },
+    ],
     highlights: ['Avaliação no seu ambiente', 'Plano individual', 'Sem deslocamento para você'],
     sections: [
       {
@@ -182,6 +188,10 @@ export const LANDING_PAGES: LandingPage[] = [
       src: '/images/exercicio-idoso-faixa-elastica.webp',
       alt: 'Imagem ilustrativa: idoso faz exercício com faixa elástica na poltrona de casa',
     },
+    videos: [
+      { src: '/videos/equilibrio-com-cone.mp4', poster: '/videos/equilibrio-com-cone.jpg', caption: 'Treino de equilíbrio com cone, apoiado no móvel da sala.' },
+      { src: '/videos/step-idosa.mp4', poster: '/videos/step-idosa.jpg', caption: 'Subir e descer do step com apoio, para ganhar força e segurança.' },
+    ],
     highlights: ['Exercícios no ambiente real', 'Orientação para a família', 'Atenção à prevenção de quedas'],
     sections: [
       {
@@ -301,6 +311,10 @@ export const LANDING_PAGES: LandingPage[] = [
       src: '/images/fisioterapia-joelho-em-casa.webp',
       alt: 'Imagem ilustrativa: mãos da fisioterapeuta avaliando o joelho de um paciente no sofá',
     },
+    videos: [
+      { src: '/videos/pos-operatorio-caneleira-cone.mp4', poster: '/videos/pos-operatorio-caneleira-cone.jpg', caption: 'Depois da liberação do médico para apoiar o peso: treino com caneleira e cone.' },
+      { src: '/videos/panturrilha-espuma.mp4', poster: '/videos/panturrilha-espuma.jpg', caption: 'Fortalecimento da panturrilha sobre a espuma.' },
+    ],
     highlights: ['Segue as orientações do cirurgião', 'Sem deslocamento no pós-operatório', 'Treino na sua casa real'],
     sections: [
       {
