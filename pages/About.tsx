@@ -25,8 +25,8 @@ const About: React.FC = () => {
                 <Sparkles size={16} />
                 <span>Propósito & Humanização</span>
               </div>
-              <h1 className="text-5xl md:text-[5rem] font-bold text-[#2D1A1E] leading-[0.85] tracking-tight text-balance">
-                Ciência com <br/><span className="text-primary italic font-serif">alma.</span>
+              <h1 className="text-5xl md:text-[4.25rem] font-bold text-[#2D1A1E] leading-[0.9] tracking-tight text-balance">
+                Jessica Rosa, <br/><span className="text-primary italic font-serif">fisioterapeuta em casa.</span>
               </h1>
             </div>
 

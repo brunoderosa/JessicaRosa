@@ -87,6 +87,11 @@ const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/fisioterapia-pos-operatoria/" className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors block">
+                  Fisioterapia Pós-Operatória
+                </Link>
+              </li>
             </ul>
           </div>
 
