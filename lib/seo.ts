@@ -17,7 +17,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   [RoutePath.About]: {
     title: 'Sobre Jessica Rosa | Fisioterapeuta Domiciliar, CREFITO-3 384266-F',
     description:
-      'Conheça Jessica Rosa, fisioterapeuta formada e pós-graduada em Ortopedia e Traumatologia pela São Camilo, com atendimento em casa na zona sul de São Paulo.',
+      'Conheça Jessica Rosa, fisioterapeuta pós-graduada em Ortopedia e Traumatologia pela São Camilo, com atendimento em casa na zona sul de São Paulo.',
   },
   [RoutePath.Services]: {
     title: 'Fisioterapia Ortopédica, Geriátrica e Pilates em Casa | Jessica Rosa',

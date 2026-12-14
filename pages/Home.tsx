@@ -104,7 +104,7 @@ const Home: React.FC = () => {
               </h2>
               <div className="space-y-6">
                 <p className="text-lg md:text-xl text-[#6E5A5D] leading-relaxed font-medium">
-                  Fisioterapeuta formada em 2023 e pós-graduada em Ortopedia e Traumatologia pela São Camilo, com prática clínica desde o estágio. Transformo o cuidado tradicional em uma experiência personalizada de <strong>reabilitação e bem-estar.</strong>
+                  Fisioterapeuta desde 2023, pós-graduada em Ortopedia e Traumatologia pela São Camilo, com prática clínica desde o estágio. Transformo o cuidado tradicional em uma experiência personalizada de <strong>reabilitação e bem-estar.</strong>
                 </p>
                 <div className="p-6 md:p-7 bg-rose-soft/80 rounded-[2rem] border-l-[8px] border-primary/20 italic font-serif text-[#2D1A1E] shadow-sm leading-snug relative overflow-hidden">
                   <p className="text-lg md:text-xl tracking-tight max-w-xl">

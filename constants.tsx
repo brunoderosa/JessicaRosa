@@ -44,7 +44,7 @@ export const SERVICES_DATA: Service[] = [
 ];
 
 export const CREDENTIALS = [
-  { label: 'Graduação e pós-graduação', value: 'São Camilo' },
+  { label: 'Pós-graduação em Ortopedia', value: 'São Camilo' },
   { label: 'Registro profissional', value: 'CREFITO-3' },
   { label: 'Inscrição', value: '384266-F' },
 ];
