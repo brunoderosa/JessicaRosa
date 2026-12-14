@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Phone, HeartPulse, ArrowUpRight } from 'lucide-react';
 import { CONTACT_INFO, SERVICES_DATA } from '../constants';
 import { RoutePath } from '../types';
+import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING } from '../lib/landing';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -61,6 +62,8 @@ const Footer: React.FC = () => {
                 { label: 'Início', path: RoutePath.Home },
                 { label: 'Sobre Mim', path: RoutePath.About },
                 { label: 'Serviços', path: RoutePath.Services },
+                { label: 'Como funciona', path: RoutePath.HowItWorks },
+                { label: 'Avaliações', path: RoutePath.Reviews },
                 { label: 'Contato', path: RoutePath.Contact }
               ].map((link) => (
                 <li key={link.path}>
@@ -79,7 +82,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               {SERVICES_DATA.slice(0, 4).map((service) => (
                 <li key={service.id}>
-                  <Link to={`${RoutePath.Services}#${service.id}`} className="text-white/60 hover:text-primary font-bold text-sm transition-colors block">
+                  <Link to={SERVICE_ID_TO_LANDING[service.id] ? `${SERVICE_ID_TO_LANDING[service.id]}/` : `${RoutePath.Services}#${service.id}`} className="text-white/60 hover:text-primary font-bold text-sm transition-colors block">
                     {service.title}
                   </Link>
                 </li>
@@ -113,6 +116,16 @@ const Footer: React.FC = () => {
               </li>
             </ul>
           </div>
+        </div>
+
+        {/* Bairros atendidos */}
+        <div className="pb-10 mb-2 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Atendemos em casa:</span>
+          {NEIGHBORHOOD_LANDINGS.map((p) => (
+            <Link key={p.path} to={`${p.path}/`} className="text-white/60 hover:text-primary font-bold text-sm transition-colors">
+              {p.label}
+            </Link>
+          ))}
         </div>
 
         {/* Bottom Bar */}

@@ -6,6 +6,10 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
+import Landing from './pages/Landing';
+import HowItWorks from './pages/HowItWorks';
+import Reviews from './pages/Reviews';
+import { LANDING_PAGES } from './lib/landing';
 import WhatsAppButton from './components/WhatsAppButton';
 import { RoutePath } from './types';
 import { usePageMeta } from './lib/seo';
@@ -31,6 +35,13 @@ const App: React.FC = () => {
             <Route path={RoutePath.About} element={<About />} />
             <Route path={RoutePath.Services} element={<Services />} />
             <Route path={RoutePath.Contact} element={<Contact />} />
+            <Route path={RoutePath.HowItWorks} element={<HowItWorks />} />
+            <Route path={RoutePath.Reviews} element={<Reviews />} />
+            {LANDING_PAGES.map((p) => (
+              <React.Fragment key={p.path}>
+                <Route path={p.path} element={<Landing path={p.path} />} />
+              </React.Fragment>
+            ))}
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
