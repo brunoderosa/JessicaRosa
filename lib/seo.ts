@@ -27,7 +27,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   [RoutePath.Contact]: {
     title: 'Agende sua Avaliação em Casa | Jessica Rosa Fisioterapia',
     description:
-      'Agende pelo WhatsApp uma avaliação de fisioterapia ou Pilates em casa. Atendimento de segunda a sexta, das 7h às 20h (sábados sob consulta), na zona sul de São Paulo.',
+      'Agende pelo WhatsApp uma avaliação de fisioterapia ou Pilates em casa. Atendimento de segunda a sexta, das 7h às 20h, e aos sábados, das 7h às 12h, na zona sul de São Paulo.',
   },
 };
 
