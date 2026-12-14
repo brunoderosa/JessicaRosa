@@ -9,6 +9,9 @@ import Contact from './pages/Contact';
 import Landing from './pages/Landing';
 import HowItWorks from './pages/HowItWorks';
 import Reviews from './pages/Reviews';
+import Privacy from './pages/Privacy';
+import CookieBanner from './components/CookieBanner';
+import { trackWhatsappClicks } from './lib/analytics';
 import { LANDING_PAGES } from './lib/landing';
 import WhatsAppButton from './components/WhatsAppButton';
 import { RoutePath } from './types';
@@ -43,6 +46,7 @@ const ScrollToTop = () => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
   useReveal(pathname);
+  useEffect(() => trackWhatsappClicks(), []);
   return null;
 };
 
@@ -60,6 +64,7 @@ const App: React.FC = () => {
             <Route path={RoutePath.Contact} element={<Contact />} />
             <Route path={RoutePath.HowItWorks} element={<HowItWorks />} />
             <Route path={RoutePath.Reviews} element={<Reviews />} />
+            <Route path={RoutePath.Privacy} element={<Privacy />} />
             {LANDING_PAGES.map((p) => (
               <React.Fragment key={p.path}>
                 <Route path={p.path} element={<Landing path={p.path} />} />
@@ -70,6 +75,7 @@ const App: React.FC = () => {
         </main>
         <Footer />
         <WhatsAppButton />
+        <CookieBanner />
       </div>
     </>
   );

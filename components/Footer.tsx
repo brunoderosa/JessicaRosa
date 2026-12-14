@@ -64,7 +64,8 @@ const Footer: React.FC = () => {
                 { label: 'Serviços', path: RoutePath.Services },
                 { label: 'Como funciona', path: RoutePath.HowItWorks },
                 { label: 'Avaliações', path: RoutePath.Reviews },
-                { label: 'Contato', path: RoutePath.Contact }
+                { label: 'Contato', path: RoutePath.Contact },
+                { label: 'Privacidade e cookies', path: RoutePath.Privacy }
               ].map((link) => (
                 <li key={link.path}>
                   <Link to={link.path} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors flex items-center group">
