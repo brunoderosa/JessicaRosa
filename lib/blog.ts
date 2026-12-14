@@ -222,10 +222,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 5,
     image: {
-      src: '/images/fisioterapeuta-atendimento-domiciliar.webp',
-      alt: 'Imagem ilustrativa: fisioterapeuta chega para o atendimento na casa da paciente, com tapete e materiais',
-      width: 1400,
-      height: 1050,
+      src: '/images/blog-fisioterapeuta-chegando-atendimento-domiciliar.webp',
+      alt: 'Imagem ilustrativa: fisioterapeuta, de costas, toca a campainha de um apartamento levando tapete, faixas elásticas e a maca portátil',
+      width: 1600,
+      height: 900,
     },
     intro: [
       'Fisioterapia domiciliar é a fisioterapia feita na casa do paciente, com o mesmo cuidado de uma clínica, mas sem o deslocamento. Para muita gente, é o que torna o tratamento possível: quem está com dor, acabou de operar ou cuida de um familiar idoso sabe o quanto é difícil enfrentar trânsito, estacionamento e sala de espera duas ou três vezes por semana.',
