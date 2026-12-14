@@ -99,7 +99,7 @@ export const LANDING_PAGES: LandingPage[] = [
     whatsappMessage: 'Olá Jessica! Vi seu site e gostaria de agendar uma avaliação de fisioterapia em casa.',
     serviceType: 'Fisioterapia domiciliar',
     areaServed: ['Saúde', 'Vila Mariana', 'Jabaquara', 'Vila Clementino', 'Mirandópolis', 'Praça da Árvore'],
-    related: ['/fisioterapia-para-idosos', '/pilates-em-casa', '/fisioterapia-domiciliar-saude'],
+    related: ['/fisioterapia-pos-operatoria', '/fisioterapia-para-idosos', '/fisioterapia-domiciliar-saude'],
   },
   {
     path: '/pilates-em-casa',
@@ -223,7 +223,7 @@ export const LANDING_PAGES: LandingPage[] = [
     whatsappMessage: 'Olá Jessica! Vi seu site e gostaria de saber sobre fisioterapia em casa para um idoso da família.',
     serviceType: 'Fisioterapia geriátrica domiciliar',
     areaServed: ['Saúde', 'Bosque da Saúde', 'Jabaquara', 'Praça da Árvore', 'Mirandópolis'],
-    related: ['/fisioterapia-domiciliar-saude', '/fisioterapia-domiciliar-jabaquara', '/fisioterapia-domiciliar'],
+    related: ['/fisioterapia-pos-operatoria', '/fisioterapia-domiciliar-saude', '/fisioterapia-domiciliar-jabaquara'],
   },
   {
     path: '/drenagem-linfatica',
@@ -281,7 +281,75 @@ export const LANDING_PAGES: LandingPage[] = [
     whatsappMessage: 'Olá Jessica! Vi seu site e gostaria de saber sobre drenagem linfática em casa.',
     serviceType: 'Drenagem linfática manual domiciliar',
     areaServed: ['Vila Mariana', 'Moema', 'Saúde', 'Vila Clementino', 'Mirandópolis'],
-    related: ['/fisioterapia-domiciliar-moema', '/fisioterapia-domiciliar-vila-clementino', '/fisioterapia-domiciliar'],
+    related: ['/fisioterapia-pos-operatoria', '/fisioterapia-domiciliar-moema', '/fisioterapia-domiciliar-vila-clementino'],
+  },
+
+  {
+    path: '/fisioterapia-pos-operatoria',
+    kind: 'servico',
+    label: 'Fisioterapia pós-operatória',
+    title: 'Fisioterapia Pós-Operatória em Casa | Joelho, Quadril e Ombro',
+    description:
+      'Reabilitação em casa depois de cirurgia de joelho, quadril, ombro ou fratura, com fisioterapeuta pós-graduada em Ortopedia e Traumatologia. Saúde, Vila Mariana e região.',
+    eyebrow: 'Reabilitação pós-cirúrgica',
+    h1: 'Fisioterapia pós-operatória em casa',
+    intro: [
+      'Os primeiros dias depois de uma cirurgia ortopédica costumam ser os mais difíceis para sair de casa: a dor ainda incomoda, às vezes é preciso usar muletas ou andador, e entrar e sair do carro vira um desafio. Com a fisioterapia em casa, a reabilitação começa sem esse deslocamento.',
+      'Sou a Jessica Rosa, fisioterapeuta pós-graduada em Ortopedia e Traumatologia pela São Camilo. Atendo de forma particular, na casa do paciente, seguindo as orientações do cirurgião em cada fase da recuperação.',
+    ],
+    image: {
+      src: '/images/fisioterapia-joelho-em-casa.webp',
+      alt: 'Imagem ilustrativa: mãos da fisioterapeuta avaliando o joelho de um paciente no sofá',
+    },
+    highlights: ['Segue as orientações do cirurgião', 'Sem deslocamento no pós-operatório', 'Treino na sua casa real'],
+    sections: [
+      {
+        heading: 'Cirurgias que costumam precisar de fisioterapia',
+        bullets: [
+          'Joelho: prótese total de joelho, reconstrução do ligamento cruzado anterior (LCA) e cirurgias de menisco.',
+          'Quadril: prótese de quadril e cirurgias depois de fratura do fêmur, comuns em pessoas idosas após uma queda.',
+          'Ombro: reparo do manguito rotador e cirurgias depois de luxação.',
+          'Fraturas operadas ou imobilizadas: tornozelo, punho, braço e perna, depois que o gesso ou a bota são retirados.',
+          'Coluna: reabilitação depois de cirurgias, quando liberada pelo médico.',
+        ],
+      },
+      {
+        heading: 'Como é a reabilitação em casa',
+        paragraphs: [
+          'Na primeira visita, faço a avaliação: entendo a cirurgia, as restrições que o médico passou, a dor, o inchaço e o quanto você já consegue se movimentar. A partir disso, montamos juntos os objetivos de cada fase, como dobrar o joelho, voltar a andar sem apoio ou levantar o braço.',
+          'As sessões incluem exercícios para recuperar movimento e força, treino de marcha com e sem muletas, técnicas manuais e orientações para os dias sem sessão. Quando o cirurgião indica, a drenagem linfática pode entrar no plano para ajudar no inchaço.',
+        ],
+      },
+      {
+        heading: 'A vantagem de treinar no seu ambiente',
+        paragraphs: [
+          'Em casa, a reabilitação acontece onde você vai usar o movimento: a escada do sobrado, a altura da cama, o banheiro, a cadeira da mesa de jantar. Dá para treinar essas situações de verdade e ajustar o que for preciso para você ganhar segurança e evitar quedas.',
+          'Se você ainda vai operar, pode entrar em contato antes da cirurgia. Assim as primeiras sessões já ficam combinadas para quando você voltar do hospital.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quando posso começar a fisioterapia depois da cirurgia?',
+        a: 'Quem define é o cirurgião. Em muitas cirurgias de joelho e quadril, a fisioterapia começa logo nos primeiros dias depois da alta. Traga as orientações que você recebeu no hospital para a primeira sessão.',
+      },
+      {
+        q: 'Preciso de pedido médico?',
+        a: 'Não é obrigatório para a avaliação, mas no pós-operatório é importante ter as orientações do cirurgião, como restrições de movimento e de apoio do peso. O tratamento segue essas orientações.',
+      },
+      {
+        q: 'Quantas sessões vou precisar?',
+        a: 'Depende da cirurgia, da sua condição antes de operar e de como o corpo responde. Na avaliação combinamos uma frequência inicial e revemos conforme a evolução.',
+      },
+      {
+        q: 'O plano de saúde reembolsa?',
+        a: 'O atendimento é particular, e você recebe recibo das sessões. Se o seu plano oferece reembolso para fisioterapia, é só apresentar o recibo conforme as regras dele.',
+      },
+    ],
+    whatsappMessage: 'Olá Jessica! Vi seu site e gostaria de agendar fisioterapia pós-operatória em casa.',
+    serviceType: 'Fisioterapia pós-operatória domiciliar',
+    areaServed: ['Saúde', 'Vila Mariana', 'Jabaquara', 'Vila Clementino', 'Mirandópolis', 'Praça da Árvore', 'Moema'],
+    related: ['/fisioterapia-domiciliar', '/drenagem-linfatica', '/fisioterapia-para-idosos'],
   },
 
   // ───────────── Bairros ─────────────
@@ -846,4 +914,9 @@ export const SERVICE_ID_TO_LANDING: Record<string, string> = {
   geriatria: '/fisioterapia-para-idosos',
   pilates: '/pilates-em-casa',
   drenagem: '/drenagem-linfatica',
+};
+
+/** Página extra ligada a um serviço (aparece como segundo link em Serviços). */
+export const SERVICE_ID_TO_EXTRA_LANDING: Record<string, string> = {
+  ortopedica: '/fisioterapia-pos-operatoria',
 };

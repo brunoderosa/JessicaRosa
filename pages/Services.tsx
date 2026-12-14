@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { SERVICES_DATA } from '../constants';
 import { whatsappLink } from '../lib/whatsapp';
 import { Link } from 'react-router-dom';
-import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING, LANDING_BY_PATH } from '../lib/landing';
+import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING, SERVICE_ID_TO_EXTRA_LANDING, LANDING_BY_PATH } from '../lib/landing';
 import { Check, ArrowRight, Sparkles, Quote } from 'lucide-react';
 
 const Services: React.FC = () => {
@@ -31,7 +31,7 @@ const Services: React.FC = () => {
             <span>Atendimento em domicílio</span>
           </div>
           <h1 className="text-4xl md:text-[4.5rem] font-bold text-[#2D1A1E] tracking-tight leading-[0.85] text-balance">
-            Cuidados <span className="text-primary italic font-serif">Sob Medida.</span>
+            Fisioterapia e Pilates <span className="text-primary italic font-serif">em casa.</span>
           </h1>
           <p className="text-[#6E5A5D] text-lg font-medium leading-relaxed max-w-2xl mx-auto opacity-80">
             Tratamentos baseados em evidências científicas, na sua casa, na Saúde, Vila Mariana e região.
@@ -96,6 +96,15 @@ const Services: React.FC = () => {
                       className="mt-4 sm:mt-0 sm:ml-6 inline-flex items-center gap-2 text-primary text-sm font-bold hover:underline"
                     >
                       Saiba mais sobre {LANDING_BY_PATH[SERVICE_ID_TO_LANDING[service.id]].label.toLowerCase()}
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
+                  {SERVICE_ID_TO_EXTRA_LANDING[service.id] && (
+                    <Link
+                      to={`${SERVICE_ID_TO_EXTRA_LANDING[service.id]}/`}
+                      className="mt-4 sm:mt-0 sm:ml-6 inline-flex items-center gap-2 text-primary text-sm font-bold hover:underline"
+                    >
+                      {LANDING_BY_PATH[SERVICE_ID_TO_EXTRA_LANDING[service.id]].label}
                       <ArrowRight size={14} />
                     </Link>
                   )}
