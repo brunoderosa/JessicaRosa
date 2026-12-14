@@ -6,8 +6,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Fisioterapia Ortopédica',
     description: 'Cuidar do sistema musculoesquelético, ajudando a recuperar movimentos e aliviar dores.',
     fullDescription: 'A fisioterapia ortopédica é uma especialidade voltada para cuidar do sistema musculoesquelético, ajudando pacientes a recuperar movimentos, aliviar dores e retomar qualidade de vida. Atuação voltada para o tratamento de dores de origem ortopédica.',
-    image: '/images/fisioterapia-ortopedica-domiciliar.webp',
-    imageAlt: 'Imagem ilustrativa: fisioterapeuta faz mobilização da perna de um paciente no tapete da sala',
+    image: '/images/fisioterapia-ortopedica-joelho-tapete-sala.webp',
+    imageAlt: 'Imagem ilustrativa: fisioterapeuta dobra o joelho de um paciente deitado no tapete da sala, com parede de tijolos e poltrona amarela ao fundo',
     cardImage: '/images/fisioterapia-joelho-em-casa.webp',
     cardImageAlt: 'Imagem ilustrativa: mãos da fisioterapeuta avaliando o joelho de um paciente no sofá',
     benefits: ['Tratamento de dores ortopédicas', 'Recuperação de movimentos', 'Melhora da qualidade de vida']

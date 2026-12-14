@@ -52,8 +52,8 @@ export const LANDING_PAGES: LandingPage[] = [
       'Sou a Jessica Rosa, fisioterapeuta desde 2023, pós-graduada em Ortopedia e Traumatologia pela São Camilo. Atendo de forma particular, indo até a casa do paciente, nos bairros próximos à Praça da Árvore.',
     ],
     image: {
-      src: '/images/fisioterapia-ortopedica-domiciliar.webp',
-      alt: 'Imagem ilustrativa: fisioterapeuta faz mobilização da perna de um paciente no tapete da sala',
+      src: '/images/fisioterapia-ortopedica-joelho-tapete-sala.webp',
+      alt: 'Imagem ilustrativa: fisioterapeuta dobra o joelho de um paciente deitado no tapete da sala, com parede de tijolos e poltrona amarela ao fundo',
     },
     videos: [
       { src: '/videos/panturrilha-espuma.mp4', poster: '/videos/panturrilha-espuma.jpg', caption: 'Fortalecimento da panturrilha sobre a espuma, que também treina o equilíbrio.' },
