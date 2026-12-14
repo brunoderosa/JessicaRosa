@@ -53,9 +53,9 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 6,
     image: {
-      src: '/images/exercicio-idoso-faixa-elastica.webp',
-      alt: 'Imagem ilustrativa: idoso faz exercício com faixa elástica na poltrona de casa',
-      width: 1200,
+      src: '/images/blog-idosa-exercicio-ponta-dos-pes-cadeira.webp',
+      alt: 'Imagem ilustrativa: idosa faz exercício de ponta dos pés apoiada no encosto de uma cadeira, na sala de casa',
+      width: 1600,
       height: 900,
     },
     intro: [
