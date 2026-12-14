@@ -46,7 +46,7 @@ const Services: React.FC = () => {
             >
               <div className="w-full lg:w-1/2 relative group">
                 <div className="aspect-[1.3/1] rounded-[3rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white relative">
-                  <img 
+                  <img referrerPolicy="no-referrer" 
                     src={service.image} 
                     alt={service.title} 
                     loading="lazy"

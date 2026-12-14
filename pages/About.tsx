@@ -10,7 +10,7 @@ const About: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center mb-16">
           <div className="lg:col-span-5 relative group">
             <div className="relative z-10 aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_80px_-20px_rgba(197,134,145,0.2)] border border-primary/30 p-2 bg-white transition-transform duration-700 group-hover:scale-[1.02]">
-              <img
+              <img referrerPolicy="no-referrer"
                 src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg"
                 alt="Jessica Rosa, fisioterapeuta"
                 className="w-full h-full object-cover object-top rounded-[3.5rem]"
@@ -78,7 +78,7 @@ const About: React.FC = () => {
         {/* Commitment Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-16">
            <div className="relative rounded-[3.5rem] overflow-hidden shadow-xl min-h-[400px]">
-              <img 
+              <img referrerPolicy="no-referrer" 
                 src="https://i.postimg.cc/50dRmm1n/tratamento-fisioterapico.jpg" 
                 alt="Tratamento Fisioterápico Especializado" 
                 className="w-full h-full object-cover"

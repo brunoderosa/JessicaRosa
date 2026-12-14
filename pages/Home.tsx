@@ -32,7 +32,7 @@ const Home: React.FC = () => {
               {/* Versão Mobile/Tablet da Imagem */}
               <div className="lg:hidden relative w-full max-w-sm mx-auto my-4 animate-fade-up" style={{ animationDelay: '0.1s' }}>
                 <div className="relative z-10 aspect-[4/5] rounded-[3.5rem] shadow-[0_30px_60px_-15px_rgba(197,134,145,0.25)] border border-primary/20 p-2 bg-white transform rotate-1">
-                  <img 
+                  <img referrerPolicy="no-referrer" 
                     src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg" 
                     alt="Jessica Rosa, fisioterapeuta" 
                     className="w-full h-full object-cover object-top rounded-[3rem]" 
@@ -68,7 +68,7 @@ const Home: React.FC = () => {
             <div className="hidden lg:block lg:col-span-5 relative w-full animate-fade-up" style={{ animationDelay: '0.2s' }}>
               <div className="relative z-10 aspect-[4/5] overflow-visible rounded-[4rem] md:rounded-[5rem] shadow-[0_40px_80px_-20px_rgba(197,134,145,0.2)] border border-primary/30 p-2 bg-white transform rotate-1 hover:rotate-0 transition-transform duration-1000">
                 <div className="w-full h-full overflow-hidden rounded-[3.5rem] md:rounded-[4.5rem]">
-                  <img 
+                  <img referrerPolicy="no-referrer" 
                     src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg" 
                     alt="Jessica Rosa, fisioterapeuta" 
                     className="w-full h-full object-cover object-top scale-105" 
@@ -166,7 +166,7 @@ const Home: React.FC = () => {
             {featuredServices.map((service) => (
               <div key={service.id} className="group bg-white rounded-[3.5rem] overflow-hidden border border-primary/5 shadow-sm flex flex-col hover:shadow-2xl transition-all duration-700">
                 <div className="aspect-[4/3] overflow-hidden relative p-4">
-                  <img src={service.image} alt={service.title} className="w-full h-full object-cover rounded-[2.5rem] group-hover:scale-105 transition-transform duration-[5s]" />
+                  <img referrerPolicy="no-referrer" src={service.image} alt={service.title} className="w-full h-full object-cover rounded-[2.5rem] group-hover:scale-105 transition-transform duration-[5s]" />
                 </div>
                 <div className="p-10 pt-4 flex-grow flex flex-col">
                   <h3 className="text-lg md:text-xl font-bold text-[#3D2B2E] font-serif italic tracking-tighter mb-4 group-hover:text-primary transition-colors leading-none whitespace-nowrap">
