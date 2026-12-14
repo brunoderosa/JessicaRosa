@@ -1,3 +1,4 @@
+import LazyVideo from '../components/LazyVideo';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, Clock, MapPin, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
@@ -150,6 +151,26 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
             )}
           </div>
         </div>
+
+        {/* Atendimentos reais */}
+        {page.videos && page.videos.length > 0 && (
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-2">
+              Como é <span className="text-primary italic">na prática</span>
+            </h2>
+            <p className="text-[#6E5A5D] font-medium mb-6">Trechos de atendimentos em casa, mostrados com autorização dos pacientes.</p>
+            <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-2xl">
+              {page.videos.map((v) => (
+                <figure key={v.src} className="space-y-2">
+                  <div className="aspect-[9/16] rounded-[1.25rem] overflow-hidden bg-rose-soft border border-primary/10 shadow-sm">
+                    <LazyVideo src={v.src} poster={v.poster} label={v.caption} />
+                  </div>
+                  <figcaption className="text-[13px] md:text-sm text-[#6E5A5D] leading-snug">{v.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Seções */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
