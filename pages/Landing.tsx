@@ -152,21 +152,39 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
           </div>
         </div>
 
-        {/* Atendimentos reais */}
+        {/* Atendimentos reais: texto ao lado dos vídeos no computador */}
         {page.videos && page.videos.length > 0 && (
-          <section className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-2">
-              Como é <span className="text-primary italic">na prática</span>
-            </h2>
-            <p className="text-[#6E5A5D] font-medium mb-6">Trechos de atendimentos em casa, mostrados com autorização dos pacientes.</p>
-            <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-2xl">
+          <section className="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight">
+                Como é <span className="text-primary italic">na prática</span>
+              </h2>
+              <p className="text-[#6E5A5D] text-lg leading-relaxed">
+                Trechos de atendimentos em casa, mostrados com autorização dos pacientes. Os exercícios usam o espaço e os
+                móveis da própria casa, com o material que eu levo.
+              </p>
+              <ul className="space-y-2">
+                {page.videos.map((v) => (
+                  <li key={v.src} className="flex gap-3 text-[#4A3A3D] text-[15px] leading-relaxed">
+                    <Check size={16} className="text-primary mt-1 shrink-0" strokeWidth={3} />
+                    <span>{v.caption}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={whatsappLink(page.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-primary font-bold hover:underline pt-1"
+              >
+                Quero saber se serve para o meu caso <ArrowRight size={16} />
+              </a>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-2 gap-4 md:gap-6">
               {page.videos.map((v) => (
-                <figure key={v.src} className="space-y-2">
-                  <div className="aspect-[9/16] rounded-[1.25rem] overflow-hidden bg-rose-soft border border-primary/10 shadow-sm">
-                    <LazyVideo src={v.src} poster={v.poster} label={v.caption} />
-                  </div>
-                  <figcaption className="text-[13px] md:text-sm text-[#6E5A5D] leading-snug">{v.caption}</figcaption>
-                </figure>
+                <div key={v.src} className="aspect-[9/16] max-h-[560px] w-full rounded-[1.25rem] overflow-hidden bg-rose-soft border border-primary/10 shadow-sm">
+                  <LazyVideo src={v.src} poster={v.poster} label={v.caption} />
+                </div>
               ))}
             </div>
           </section>
