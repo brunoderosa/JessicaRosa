@@ -60,11 +60,11 @@ const Reviews: React.FC = () => {
     <div className="pt-28 md:pt-32 pb-16 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-5 mb-12">
-          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em]">
+          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[13px] font-bold tracking-[0.04em]">
             <Star size={16} />
             <span>Avaliações no Google</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black text-[#2D1A1E] leading-[0.95] tracking-tighter font-serif">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif">
             O que dizem no <span className="text-primary italic">Google</span>
           </h1>
           <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium">
@@ -72,9 +72,9 @@ const Reviews: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-[3rem] bg-rose-soft/60 border border-primary/10 p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+        <div className="rounded-[1.75rem] bg-rose-soft/60 border border-primary/10 p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
           <div className="flex items-center gap-6">
-            <p className="text-7xl font-serif font-black text-[#2D1A1E] leading-none">5,0</p>
+            <p className="text-7xl font-serif font-bold text-[#2D1A1E] leading-none">5,0</p>
             <div className="space-y-2">
               <Stars n={5} size={22} />
               <p className="text-[#6E5A5D] font-bold">Mais de 50 avaliações no Google</p>
@@ -93,7 +93,7 @@ const Reviews: React.FC = () => {
         {GOOGLE_REVIEWS.length > 0 && (
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {GOOGLE_REVIEWS.map((r) => (
-              <li key={r.name} className="bg-white p-8 rounded-[2.5rem] border border-primary/10 shadow-sm space-y-4">
+              <li key={r.name} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm space-y-4">
                 <Stars n={r.stars} />
                 <p className="text-[#2D1A1E] leading-relaxed">“{r.text}”</p>
                 <p className="text-sm font-bold text-[#6E5A5D]">{r.name}{r.date ? ` · ${r.date}` : ''} · avaliação no Google</p>

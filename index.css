@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --color-rose-primary: #C58691; 
+  --color-rose-primary: #A95E6C; 
   --color-rose-dark: #3D2B2E;    
   --color-rose-light: #F9EBED;   
   --color-rose-soft: #FDFBFB;    
@@ -21,8 +21,9 @@ body {
 
 h1, h2, h3, h4, .font-serif {
   font-family: 'Fraunces', serif;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-  letter-spacing: -0.04em;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .text-primary { color: var(--color-rose-primary); }
@@ -84,4 +85,47 @@ h1, h2, h3, h4, .font-serif {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---- Visual "Rosé refinado" (dez/2026) ---- */
+.bg-rose-light { background-color: var(--color-rose-light); }
+.bg-rose-soft { background-color: #F8EFF0; }
+h1 em, h2 em { font-style: italic; }
+
+.eyebrow { color: var(--color-rose-primary); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+.btn-wa, .btn-outline, .btn-dark {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 1rem 1.6rem; border-radius: 1rem; font-weight: 700; font-size: 1.05rem;
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
+}
+.btn-wa { background: #17914A; color: #fff; box-shadow: 0 12px 24px -12px rgba(23,145,74,.6); }
+.btn-wa:hover { background: #127A3D; transform: translateY(-2px); }
+.btn-outline { border: 1.5px solid var(--color-rose-dark); color: var(--color-rose-dark); }
+.btn-outline:hover { background: var(--color-rose-dark); color: #fff; transform: translateY(-2px); }
+.btn-dark { background: var(--color-rose-dark); color: #fff; }
+.btn-dark:hover { background: var(--color-rose-primary); transform: translateY(-2px); }
+
+.card-lift { box-shadow: 0 12px 30px -22px rgba(120,60,70,.45); transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -26px rgba(120,60,70,.5); }
+
+/* Aparecer ao rolar: só esconde se o JavaScript estiver ativo */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Barra fixa do WhatsApp no celular */
+.wa-bar { display: none; }
+@media (max-width: 767px) {
+  .wa-bar {
+    display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50;
+    justify-content: center; align-items: center; gap: .6rem; padding: 1rem;
+    background: #17914A; color: #fff; font-weight: 700; font-size: 1.05rem; border-radius: 1rem;
+    box-shadow: 0 12px 28px -8px rgba(0,0,0,.35);
+  }
+  .wa-float { display: none !important; }
+  body { padding-bottom: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
 }

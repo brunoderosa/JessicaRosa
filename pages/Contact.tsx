@@ -23,7 +23,7 @@ const Contact: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center mb-12 max-w-3xl mx-auto space-y-6 animate-fade-up">
-          <h1 className="text-5xl md:text-[5.5rem] font-black text-[#2D1A1E] tracking-tighter leading-[0.9]">
+          <h1 className="text-5xl md:text-[5.5rem] font-bold text-[#2D1A1E] tracking-tight leading-[0.9]">
             Vamos <span className="text-primary italic font-serif">conversar?</span>
           </h1>
           <p className="text-lg md:text-xl text-[#6E5A5D] font-medium leading-relaxed opacity-80 px-4">
@@ -35,7 +35,7 @@ const Contact: React.FC = () => {
           
           {/* Info Card */}
           <div className="lg:col-span-4 space-y-6 animate-fade-up">
-            <div className="bg-[#3D2B2E] p-10 rounded-[3.5rem] text-white space-y-10 shadow-xl relative overflow-hidden">
+            <div className="bg-[#3D2B2E] p-10 rounded-[1.75rem] text-white space-y-10 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-[50px] -mr-12 -mt-12" />
               
               <div className="flex items-start space-x-5">
@@ -66,8 +66,8 @@ const Contact: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-[2.5rem] border border-primary/5 shadow-sm">
-               <p className="text-[9px] font-black text-primary uppercase tracking-[0.3em] mb-2">Importante</p>
+            <div className="bg-white p-8 rounded-[1.25rem] border border-primary/5 shadow-sm">
+               <p className="text-[13px] font-bold text-primary tracking-[0.04em] mb-2">Importante</p>
                <p className="text-xs text-[#6E5A5D] leading-relaxed">
                  O atendimento domiciliar garante biossegurança, conforto e economia de tempo para o paciente.
                </p>
@@ -75,7 +75,7 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Form Card */}
-          <div className="lg:col-span-8 bg-white p-8 lg:p-16 rounded-[4rem] shadow-sm border border-primary/5 animate-fade-up relative">
+          <div className="lg:col-span-8 bg-white p-8 lg:p-16 rounded-[1.75rem] shadow-sm border border-primary/5 animate-fade-up relative">
             <div className="flex items-center space-x-5 mb-10">
               <div className="p-3 bg-primary/10 rounded-xl">
                 <CalendarCheck className="text-primary" size={28} />
@@ -86,11 +86,11 @@ const Contact: React.FC = () => {
             <form onSubmit={handleSubmitForm} className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <label htmlFor="contato-nome" className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-2">NOME COMPLETO</label>
+                  <label htmlFor="contato-nome" className="text-[13px] font-bold text-primary tracking-[0.04em] ml-2">NOME COMPLETO</label>
                   <input id="contato-nome" required type="text" placeholder="Seu nome" className="w-full px-6 py-4 rounded-2xl bg-[#F8F8F8] border-2 border-transparent outline-none font-medium text-base text-[#2D1A1E] focus:border-primary/20 transition-all placeholder:text-[#B0A4A6]" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                 </div>
                 <div className="space-y-3">
-                  <label htmlFor="contato-periodo" className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-2">MELHOR PERÍODO</label>
+                  <label htmlFor="contato-periodo" className="text-[13px] font-bold text-primary tracking-[0.04em] ml-2">MELHOR PERÍODO</label>
                   <select id="contato-periodo" className="w-full px-6 py-4 rounded-2xl bg-[#F8F8F8] border-2 border-transparent outline-none font-bold text-[#2D1A1E] cursor-pointer text-base focus:border-primary/20 transition-all" value={formData.period} onChange={e => setFormData({...formData, period: e.target.value})}>
                     <option value="">Tanto faz</option>
                     <option value="Manhã">Manhã</option>
@@ -102,11 +102,11 @@ const Contact: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <label htmlFor="contato-bairro" className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-2">BAIRRO</label>
+                  <label htmlFor="contato-bairro" className="text-[13px] font-bold text-primary tracking-[0.04em] ml-2">BAIRRO</label>
                   <input id="contato-bairro" required type="text" placeholder="Ex: Vila Mariana" className="w-full px-6 py-4 rounded-2xl bg-[#F8F8F8] border-2 border-transparent outline-none font-medium text-base text-[#2D1A1E] focus:border-primary/20 transition-all placeholder:text-[#B0A4A6]" value={formData.neighborhood} onChange={e => setFormData({...formData, neighborhood: e.target.value})} />
                 </div>
                 <div className="space-y-3">
-                  <label htmlFor="contato-servico" className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-2">SERVIÇO</label>
+                  <label htmlFor="contato-servico" className="text-[13px] font-bold text-primary tracking-[0.04em] ml-2">SERVIÇO</label>
                   <select id="contato-servico" required className="w-full px-6 py-4 rounded-2xl bg-[#F8F8F8] border-2 border-transparent outline-none font-bold text-[#2D1A1E] cursor-pointer text-base focus:border-primary/20 transition-all" value={formData.service} onChange={e => setFormData({...formData, service: e.target.value})}>
                     <option value="">Selecione</option>
                     {SERVICES_DATA.map(s => <option key={s.id} value={s.title}>{s.title}</option>)}
@@ -115,7 +115,7 @@ const Contact: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                <label htmlFor="contato-mensagem" className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-2">MENSAGEM</label>
+                <label htmlFor="contato-mensagem" className="text-[13px] font-bold text-primary tracking-[0.04em] ml-2">MENSAGEM</label>
                 <textarea id="contato-mensagem" rows={4} placeholder="Sua dor ou objetivo..." className="w-full px-6 py-5 rounded-[2rem] bg-[#F8F8F8] border-2 border-transparent outline-none resize-none font-medium text-base text-[#2D1A1E] focus:border-primary/20 transition-all placeholder:text-[#B0A4A6]" value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})}></textarea>
               </div>
 
@@ -125,7 +125,7 @@ const Contact: React.FC = () => {
                 </button>
               </div>
               
-              <div className="flex items-center justify-center space-x-2 text-[10px] text-[#6E5A5D]/50 font-black uppercase tracking-[0.2em] pt-2">
+              <div className="flex items-center justify-center space-x-2 text-[13px] text-[#6E5A5D]/50 font-bold tracking-[0.04em] pt-2">
                 <ShieldCheck size={16} className="text-primary" />
                 <span>Atendimento Ético Profissional</span>
               </div>

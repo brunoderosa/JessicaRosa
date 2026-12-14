@@ -83,11 +83,11 @@ const HowItWorks: React.FC = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-5 mb-14">
-          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em]">
+          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[13px] font-bold tracking-[0.04em]">
             <Home size={16} />
             <span>Atendimento em casa</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black text-[#2D1A1E] leading-[0.95] tracking-tighter font-serif">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif">
             Como funciona o <span className="text-primary italic">atendimento</span>
           </h1>
           <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium">
@@ -97,12 +97,12 @@ const HowItWorks: React.FC = () => {
 
         <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="bg-white p-8 rounded-[2.5rem] border border-primary/10 shadow-sm">
+            <li key={s.title} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <div className="w-14 h-14 bg-rose-soft rounded-2xl flex items-center justify-center text-primary">
                   <s.icon size={26} />
                 </div>
-                <span className="text-4xl font-serif font-black text-primary/15">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-4xl font-serif font-bold text-primary/15">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h2 className="text-xl font-bold font-serif italic text-[#2D1A1E] mb-3">{s.title}</h2>
               <p className="text-[#6E5A5D] text-[15px] leading-relaxed">{s.text}</p>
@@ -111,7 +111,7 @@ const HowItWorks: React.FC = () => {
         </ol>
 
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-black text-[#2D1A1E] font-serif tracking-tighter mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-8 text-center">
             Perguntas <span className="text-primary italic">frequentes</span>
           </h2>
           <div className="space-y-3">
@@ -127,7 +127,7 @@ const HowItWorks: React.FC = () => {
           </div>
         </section>
 
-        <div className="rounded-[3rem] bg-[#2D1A1E] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="rounded-[1.75rem] bg-[#2D1A1E] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
             <p className="text-3xl md:text-4xl font-serif italic font-bold text-white leading-tight">Ficou alguma dúvida?</p>
             <p className="text-white/70">Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}</p>

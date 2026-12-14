@@ -23,8 +23,8 @@ const Footer: React.FC = () => {
                 <HeartPulse className="text-white w-6 h-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-black text-white tracking-tighter leading-none">JESSICA ROSA</span>
-                <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-black">Fisioterapeuta</span>
+                <span className="font-serif text-2xl text-white leading-none">Jessica Rosa</span>
+                <span className="text-[13px] text-[#E9C4CB] font-medium mt-1">Fisioterapeuta</span>
               </div>
             </Link>
             <p className="text-white/60 leading-relaxed font-medium text-base max-w-sm">
@@ -56,7 +56,7 @@ const Footer: React.FC = () => {
 
           {/* Quick Navigation */}
           <div className="lg:col-span-2 space-y-8">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Navegação</h4>
+            <h4 className="text-[13px] font-bold tracking-[0.04em] text-[#E9C4CB]">Navegação</h4>
             <ul className="space-y-4">
               {[
                 { label: 'Início', path: RoutePath.Home },
@@ -67,7 +67,7 @@ const Footer: React.FC = () => {
                 { label: 'Contato', path: RoutePath.Contact }
               ].map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-white/60 hover:text-primary font-bold text-sm transition-colors flex items-center group">
+                  <Link to={link.path} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors flex items-center group">
                     <ArrowUpRight size={14} className="mr-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                     {link.label}
                   </Link>
@@ -78,11 +78,11 @@ const Footer: React.FC = () => {
 
           {/* Services Quick Links */}
           <div className="lg:col-span-3 space-y-8">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Especialidades</h4>
+            <h4 className="text-[13px] font-bold tracking-[0.04em] text-[#E9C4CB]">Especialidades</h4>
             <ul className="space-y-4">
               {SERVICES_DATA.slice(0, 4).map((service) => (
                 <li key={service.id}>
-                  <Link to={SERVICE_ID_TO_LANDING[service.id] ? `${SERVICE_ID_TO_LANDING[service.id]}/` : `${RoutePath.Services}#${service.id}`} className="text-white/60 hover:text-primary font-bold text-sm transition-colors block">
+                  <Link to={SERVICE_ID_TO_LANDING[service.id] ? `${SERVICE_ID_TO_LANDING[service.id]}/` : `${RoutePath.Services}#${service.id}`} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors block">
                     {service.title}
                   </Link>
                 </li>
@@ -92,23 +92,23 @@ const Footer: React.FC = () => {
 
           {/* Contact Details */}
           <div className="lg:col-span-3 space-y-8">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Atendimento</h4>
+            <h4 className="text-[13px] font-bold tracking-[0.04em] text-[#E9C4CB]">Atendimento</h4>
             <ul className="space-y-6">
               <li className="flex items-start space-x-4">
                 <div className="p-2 bg-white/5 rounded-lg">
-                  <Phone size={18} className="text-primary" />
+                  <Phone size={18} className="text-[#E9C4CB]" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/30 mb-1">WhatsApp</p>
-                  <a href={`https://wa.me/${CONTACT_INFO.phone}`} target="_blank" rel="noopener noreferrer" className="text-white/80 font-bold font-serif italic text-lg leading-none hover:text-primary">11 99250-1384</a>
+                  <p className="text-[13px] font-bold  text-white/60 mb-1">WhatsApp</p>
+                  <a href={`https://wa.me/${CONTACT_INFO.phone}`} target="_blank" rel="noopener noreferrer" className="text-white/80 font-bold font-serif italic text-lg leading-none hover:text-[#E9C4CB]">11 99250-1384</a>
                 </div>
               </li>
               <li className="flex items-start space-x-4">
                 <div className="p-2 bg-white/5 rounded-lg">
-                  <MapPin size={18} className="text-primary" />
+                  <MapPin size={18} className="text-[#E9C4CB]" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/30 mb-1">Localização</p>
+                  <p className="text-[13px] font-bold  text-white/60 mb-1">Localização</p>
                   <p className="text-white/60 text-sm font-medium leading-relaxed">
                     {CONTACT_INFO.location}
                   </p>
@@ -120,9 +120,9 @@ const Footer: React.FC = () => {
 
         {/* Bairros atendidos */}
         <div className="pb-10 mb-2 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Atendemos em casa:</span>
+          <span className="text-[13px] font-bold tracking-[0.04em] text-[#E9C4CB]">Atendemos em casa:</span>
           {NEIGHBORHOOD_LANDINGS.map((p) => (
-            <Link key={p.path} to={`${p.path}/`} className="text-white/60 hover:text-primary font-bold text-sm transition-colors">
+            <Link key={p.path} to={`${p.path}/`} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors">
               {p.label}
             </Link>
           ))}
@@ -131,23 +131,20 @@ const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-            <p className="text-[10px] text-white/30 font-black uppercase tracking-[0.3em]">
-              © {currentYear} JESSICA ROSA • TODOS OS DIREITOS RESERVADOS
+            <p className="text-[13px] text-white/60 font-bold tracking-[0.04em]">
+              © {currentYear} Jessica Rosa · Todos os direitos reservados
             </p>
             <div className="h-4 w-px bg-white/10 hidden md:block" />
             <div className="flex items-center space-x-6">
-              <span className="text-[10px] font-black text-white/50 uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full">
+              <span className="text-[13px] font-bold text-white/50  border border-white/10 px-3 py-1 rounded-full">
                 {CONTACT_INFO.crefito}
               </span>
-              <span className="text-[10px] font-black text-white/50 uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full">
-                PILATES CERTIFICADO
+              <span className="text-[13px] font-bold text-white/50  border border-white/10 px-3 py-1 rounded-full">
+                Pilates certificado
               </span>
             </div>
           </div>
           
-          <p className="text-[9px] text-white/20 font-black uppercase tracking-[0.4em]">
-            DESIGN BY <span className="text-primary/40">PREMIUM WEB</span>
-          </p>
         </div>
       </div>
 
