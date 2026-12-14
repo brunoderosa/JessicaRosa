@@ -84,7 +84,6 @@ const About: React.FC = () => {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-primary/5 mix-blend-multiply" />
-              <span className="absolute bottom-6 right-6 bg-white/85 text-[#6E5A5D] text-[10px] font-bold px-3 py-1 rounded-full pointer-events-none">Imagem ilustrativa</span>
            </div>
            
            <div className="relative rounded-[3.5rem] bg-[#2D1A1E] p-12 text-left shadow-xl flex flex-col justify-center">

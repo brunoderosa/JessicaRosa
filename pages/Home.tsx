@@ -167,7 +167,6 @@ const Home: React.FC = () => {
               <div key={service.id} className="group bg-white rounded-[3.5rem] overflow-hidden border border-primary/5 shadow-sm flex flex-col hover:shadow-2xl transition-all duration-700">
                 <div className="aspect-[4/3] overflow-hidden relative p-4">
                   <img referrerPolicy="no-referrer" src={service.image} alt={service.imageAlt} width={1400} height={1050} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-[2.5rem] group-hover:scale-105 transition-transform duration-[5s]" />
-                  <span className="absolute bottom-7 right-7 bg-white/85 text-[#6E5A5D] text-[10px] font-bold px-3 py-1 rounded-full pointer-events-none">Imagem ilustrativa</span>
                 </div>
                 <div className="p-10 pt-4 flex-grow flex flex-col">
                   <h3 className="text-lg md:text-xl font-bold text-[#3D2B2E] font-serif italic tracking-tighter mb-4 group-hover:text-primary transition-colors leading-none whitespace-nowrap">

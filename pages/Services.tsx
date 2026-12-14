@@ -51,7 +51,6 @@ const Services: React.FC = () => {
                     alt={service.imageAlt} width={1400} height={1050} loading="lazy" decoding="async"
                     className="w-full h-full object-cover rounded-[2.5rem] transition-transform duration-[6s] group-hover:scale-105"
                   />
-                  <span className="absolute bottom-6 right-6 bg-white/85 text-[#6E5A5D] text-[10px] font-bold px-3 py-1 rounded-full pointer-events-none">Imagem ilustrativa</span>
                 </div>
               </div>
 
