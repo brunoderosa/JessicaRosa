@@ -8,6 +8,8 @@ export const SERVICES_DATA: Service[] = [
     fullDescription: 'A fisioterapia ortopédica é uma especialidade voltada para cuidar do sistema musculoesquelético, ajudando pacientes a recuperar movimentos, aliviar dores e retomar qualidade de vida. Atuação voltada para o tratamento de dores de origem ortopédica.',
     image: '/images/fisioterapia-ortopedica-domiciliar.webp',
     imageAlt: 'Imagem ilustrativa: fisioterapeuta faz mobilização da perna de um paciente no tapete da sala',
+    cardImage: '/images/fisioterapia-joelho-em-casa.webp',
+    cardImageAlt: 'Imagem ilustrativa: mãos da fisioterapeuta avaliando o joelho de um paciente no sofá',
     benefits: ['Tratamento de dores ortopédicas', 'Recuperação de movimentos', 'Melhora da qualidade de vida']
   },
   {
@@ -17,6 +19,8 @@ export const SERVICES_DATA: Service[] = [
     fullDescription: 'A fisioterapia geriátrica é voltada para o cuidado da saúde de pessoas idosas, promovendo autonomia, prevenção de quedas e alívio de dores. Por meio de exercícios específicos, técnicas de fortalecimento e reeducação postural, ajuda a manter a mobilidade, preservar a independência e melhorar a qualidade de vida.',
     image: '/images/fisioterapia-idosos-domiciliar.webp',
     imageAlt: 'Imagem ilustrativa: fisioterapeuta acompanha treino de marcha de uma idosa em casa',
+    cardImage: '/images/exercicio-idoso-faixa-elastica.webp',
+    cardImageAlt: 'Imagem ilustrativa: idoso faz exercício com faixa elástica na poltrona de casa',
     benefits: ['Prevenção de quedas', 'Manutenção da autonomia', 'Fortalecimento muscular']
   },
   {
@@ -26,6 +30,8 @@ export const SERVICES_DATA: Service[] = [
     fullDescription: 'O Mat Pilates é a forma original do método Pilates, realizada no solo com auxílio de um tapete, e tem como objetivo melhorar força, flexibilidade e consciência corporal. Ideal para quem busca condicionamento físico, prevenção de lesões e melhora da postura.',
     image: '/images/mat-pilates-em-casa.webp',
     imageAlt: 'Imagem ilustrativa: aula de Mat Pilates no tapete, na sala de casa',
+    cardImage: '/images/pilates-ponte-com-bola.webp',
+    cardImageAlt: 'Imagem ilustrativa: exercício de ponte com bola de Pilates em um terraço',
     benefits: ['Melhora da postura', 'Condicionamento físico', 'Prevenção de lesões']
   },
   {
