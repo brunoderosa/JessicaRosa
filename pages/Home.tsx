@@ -6,8 +6,17 @@ import { whatsappLink } from '../lib/whatsapp';
 import { RoutePath } from '../types';
 import { NEIGHBORHOOD_LANDINGS } from '../lib/landing';
 
+// Bairros sem página própria apontam para a página do bairro vizinho que já os cita (areaServed em lib/landing.ts)
+const NEARBY_PAGE: Record<string, string> = {
+  'Vila da Saúde': '/fisioterapia-domiciliar-saude',
+  'Cursino': '/fisioterapia-domiciliar-jabaquara',
+  'Chácara Inglesa': '/fisioterapia-domiciliar-vila-mariana',
+  'Vila Gumercindo': '/fisioterapia-domiciliar-saude',
+  'Planalto Paulista': '/fisioterapia-domiciliar-praca-da-arvore',
+};
+
 const neighborhoodPage = (bairro: string) =>
-  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || (bairro === 'Vila da Saúde' && p.path.endsWith('-saude')));
+  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || p.path === NEARBY_PAGE[bairro]);
 
 const TRUST = [
   { icon: BadgeCheck, title: 'CREFITO-3 384266-F', text: 'Registro profissional' },
