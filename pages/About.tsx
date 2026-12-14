@@ -11,7 +11,7 @@ const About: React.FC = () => {
           <div className="lg:col-span-5 relative group">
             <div className="relative z-10 aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_80px_-20px_rgba(197,134,145,0.2)] border border-primary/30 p-2 bg-white transition-transform duration-700 group-hover:scale-[1.02]">
               <img referrerPolicy="no-referrer"
-                src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg"
+                src="/images/jessica-rosa.webp" width={853} height={1280}
                 alt="Jessica Rosa, fisioterapeuta"
                 className="w-full h-full object-cover object-top rounded-[3.5rem]"
               />

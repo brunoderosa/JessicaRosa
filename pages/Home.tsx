@@ -33,7 +33,7 @@ const Home: React.FC = () => {
               <div className="lg:hidden relative w-full max-w-sm mx-auto my-4 animate-fade-up" style={{ animationDelay: '0.1s' }}>
                 <div className="relative z-10 aspect-[4/5] rounded-[3.5rem] shadow-[0_30px_60px_-15px_rgba(197,134,145,0.25)] border border-primary/20 p-2 bg-white transform rotate-1">
                   <img referrerPolicy="no-referrer" 
-                    src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg" 
+                    src="/images/jessica-rosa.webp" width={853} height={1280} 
                     alt="Jessica Rosa, fisioterapeuta" 
                     className="w-full h-full object-cover object-top rounded-[3rem]" 
                   />
@@ -69,7 +69,7 @@ const Home: React.FC = () => {
               <div className="relative z-10 aspect-[4/5] overflow-visible rounded-[4rem] md:rounded-[5rem] shadow-[0_40px_80px_-20px_rgba(197,134,145,0.2)] border border-primary/30 p-2 bg-white transform rotate-1 hover:rotate-0 transition-transform duration-1000">
                 <div className="w-full h-full overflow-hidden rounded-[3.5rem] md:rounded-[4.5rem]">
                   <img referrerPolicy="no-referrer" 
-                    src="https://i.postimg.cc/HLfFr2R6/Jessica-Rosa.jpg" 
+                    src="/images/jessica-rosa.webp" width={853} height={1280} 
                     alt="Jessica Rosa, fisioterapeuta" 
                     className="w-full h-full object-cover object-top scale-105" 
                   />
