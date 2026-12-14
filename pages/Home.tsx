@@ -37,15 +37,19 @@ const Home: React.FC = () => {
       {/* Hero */}
       <section className="hero-gradient pt-28 md:pt-36 pb-12 md:pb-20">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div className="lg:col-span-5 lg:order-2 animate-fade-up">
+          <div className="lg:col-span-5 lg:order-2">
             <div className="relative max-w-sm sm:max-w-md mx-auto lg:max-w-none">
               <div className="aspect-[4/3] sm:aspect-[4/4] lg:aspect-[4/5] rounded-[1.75rem] overflow-hidden shadow-[0_30px_60px_-25px_rgba(120,60,70,0.45)]">
-                <img
-                  src="/images/jessica-rosa-fisioterapeuta.webp" width={853} height={1280}
-                  alt="Jessica Rosa, fisioterapeuta"
-                  fetchPriority="high"
-                  className="w-full h-full object-cover object-[50%_15%]"
-                />
+                {/* No celular a foto aparece cortada em 4:3: versão já recortada e mais leve */}
+                <picture>
+                  <source media="(max-width: 639px)" srcSet="/images/jessica-rosa-fisioterapeuta-celular.webp" width={768} height={576} />
+                  <img
+                    src="/images/jessica-rosa-fisioterapeuta.webp" width={853} height={1280}
+                    alt="Jessica Rosa, fisioterapeuta"
+                    fetchPriority="high"
+                    className="w-full h-full object-cover object-[50%_15%]"
+                  />
+                </picture>
               </div>
               <div className="hidden sm:flex absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl px-5 py-4 items-center gap-3">
                 <BadgeCheck size={26} className="text-primary" aria-hidden="true" />
@@ -57,7 +61,7 @@ const Home: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:order-1 animate-fade-up" style={{ animationDelay: '0.1s' }}>
+          <div className="lg:col-span-7 lg:order-1">
             <span className="inline-block bg-rose-light text-primary font-semibold text-sm px-4 py-2 rounded-full">
               Fisioterapia em casa · Zona Sul de SP
             </span>

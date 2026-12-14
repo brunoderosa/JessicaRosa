@@ -58,6 +58,33 @@ const About: React.FC = () => {
           </div>
         </div>
 
+        {/* Por que escolhi a fisioterapia (rascunho para a Jessica revisar) */}
+        <section className="max-w-3xl mb-16 space-y-5 text-lg text-[#4A3A3D] leading-relaxed">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight">
+            Por que escolhi a fisioterapia <span className="text-primary italic">e o atendimento em casa</span>
+          </h2>
+          <p>
+            Escolhi a fisioterapia porque gosto de acompanhar de perto a evolução de cada pessoa: o primeiro passo sem
+            muleta, a escada que volta a ser subida sem medo, a dor que deixa de mandar na rotina. É uma profissão em que
+            o conhecimento técnico e a escuta andam juntos, e as duas coisas fazem diferença no resultado.
+          </p>
+          <p>
+            Muita gente adia o tratamento porque sair de casa já é um esforço: quem acabou de operar, quem está com dor,
+            quem é idoso ou depende de alguém para se deslocar. Por isso escolhi atender em casa. Além de tirar esse
+            obstáculo, ver o paciente no próprio ambiente me ajuda a adaptar os exercícios à vida real, da altura da cama
+            à escada do sobrado.
+          </p>
+          <p>
+            Sou fisioterapeuta desde 2023 e fiz pós-graduação em Ortopedia e Traumatologia pela São Camilo, para me
+            aprofundar na reabilitação de dores, lesões e cirurgias. Também sou certificada em Pilates, que uso para
+            fortalecer, melhorar a postura e dar ao paciente autonomia para seguir se cuidando entre as sessões.
+          </p>
+          <p>
+            Cada sessão dura 50 minutos e é só sua. Levo o tapete, os acessórios e a maca portátil, e você recebe recibo
+            dos atendimentos para pedir reembolso ao plano de saúde, quando ele oferece.
+          </p>
+        </section>
+
         {/* Credentials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {[
