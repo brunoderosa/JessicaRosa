@@ -298,10 +298,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 5,
     image: {
-      src: '/images/mat-pilates-com-faixa-elastica.webp',
-      alt: 'Imagem ilustrativa: fisioterapeuta corrige a postura de uma aluna em exercício de Mat Pilates com faixa elástica, na sala de casa',
-      width: 1400,
-      height: 1050,
+      src: '/images/blog-pilates-ponte-com-bola-varanda.webp',
+      alt: 'Imagem ilustrativa: mulher faz o exercício de ponte com bola de Pilates entre os joelhos, em um tapete rosa na varanda',
+      width: 1600,
+      height: 900,
     },
     intro: [
       'A dor lombar é uma das queixas mais comuns que eu atendo, e o exercício costuma fazer parte do tratamento. O Pilates é uma das formas de exercício que podem ajudar quem tem dor nas costas, porque trabalha força, controle do movimento, respiração e mobilidade ao mesmo tempo.',
