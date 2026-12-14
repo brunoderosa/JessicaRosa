@@ -89,7 +89,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         q: 'O atendimento é por convênio?',
-        a: 'O atendimento é particular. Se o seu plano de saúde oferece reembolso para fisioterapia, consulte as regras dele e fale comigo pelo WhatsApp sobre a documentação.',
+        a: 'O atendimento é particular, e você recebe recibo dos atendimentos. Se o seu plano de saúde oferece reembolso para fisioterapia, é só apresentar o recibo conforme as regras dele.',
       },
       {
         q: 'Em quais bairros você atende?',
@@ -403,11 +403,11 @@ export const LANDING_PAGES: LandingPage[] = [
     label: 'Praça da Árvore e Mirandópolis',
     title: 'Fisioterapia em Casa na Praça da Árvore e Mirandópolis | Jessica Rosa',
     description:
-      'Fisioterapeuta que mora na região da Praça da Árvore e atende em casa em Mirandópolis e arredores. Mais horários e atendimento próximo para tratamentos frequentes.',
+      'Fisioterapeuta que atende a partir da Praça da Árvore, em casa, em Mirandópolis e arredores. Mais horários e atendimento próximo para tratamentos frequentes.',
     eyebrow: 'Praça da Árvore e Mirandópolis',
     h1: 'Fisioterapia em casa na Praça da Árvore e em Mirandópolis',
     intro: [
-      'Moro na região da Praça da Árvore, então este é o lugar onde estou mais perto dos pacientes. Para quem mora aqui ou em Mirandópolis, o deslocamento é curto e fica mais fácil encontrar um horário que funcione na sua semana.',
+      'Atendo a partir da Praça da Árvore, então este é o lugar onde estou mais perto dos pacientes. Para quem mora aqui ou em Mirandópolis, o deslocamento é curto e fica mais fácil encontrar um horário que funcione na sua semana.',
       'Isso ajuda principalmente nos tratamentos que pedem sessões frequentes, como as primeiras semanas depois de uma cirurgia ortopédica.',
     ],
     highlights: ['Base da Jessica', 'Mais flexibilidade de horários', 'Bom para sessões frequentes'],
@@ -437,7 +437,7 @@ export const LANDING_PAGES: LandingPage[] = [
     faq: [
       {
         q: 'Você tem consultório na Praça da Árvore?',
-        a: 'Não. O atendimento é sempre na casa do paciente. Eu moro na região, por isso consigo chegar rápido aos bairros próximos.',
+        a: 'Não. O atendimento é sempre na casa do paciente. Como atendo a partir da Praça da Árvore, consigo chegar rápido aos bairros próximos.',
       },
       {
         q: 'Consigo marcar para a mesma semana?',
@@ -553,7 +553,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         q: 'Você atende pelo plano de saúde?',
-        a: 'O atendimento é particular. Se o seu plano tem reembolso, consulte as regras dele e fale comigo sobre a documentação.',
+        a: 'O atendimento é particular, com recibo. Se o seu plano tem reembolso, você pode solicitá-lo conforme as regras dele.',
       },
     ],
     whatsappMessage: 'Olá Jessica! Moro na Vila Clementino e gostaria de agendar fisioterapia em casa.',

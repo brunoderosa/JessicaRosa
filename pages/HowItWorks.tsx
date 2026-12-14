@@ -33,7 +33,7 @@ const STEPS = [
 export const HOW_IT_WORKS_FAQ = [
   {
     q: 'Quanto tempo dura cada sessão?',
-    a: 'A duração depende do tipo de atendimento e do seu caso, e é informada já no agendamento. A primeira visita costuma ser um pouco mais longa, porque inclui a avaliação.',
+    a: 'Cada sessão dura 50 minutos.',
   },
   {
     q: 'O que eu preciso ter em casa?',
@@ -53,7 +53,7 @@ export const HOW_IT_WORKS_FAQ = [
   },
   {
     q: 'O atendimento é por convênio?',
-    a: 'Não. O atendimento é particular. Se o seu plano de saúde reembolsa fisioterapia, você pode pedir o recibo dos atendimentos e solicitar o reembolso diretamente ao plano, de acordo com as regras dele.',
+    a: 'Não. O atendimento é particular. Se o seu plano de saúde reembolsa fisioterapia, você recebe recibo dos atendimentos e pode solicitar o reembolso diretamente ao plano, de acordo com as regras dele.',
   },
   {
     q: 'Preciso de pedido médico?',
