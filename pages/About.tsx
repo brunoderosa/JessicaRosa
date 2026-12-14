@@ -11,7 +11,7 @@ const About: React.FC = () => {
           <div className="lg:col-span-5 relative group">
             <div className="relative z-10 aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_80px_-20px_rgba(197,134,145,0.2)] border border-primary/30 p-2 bg-white transition-transform duration-700 group-hover:scale-[1.02]">
               <img referrerPolicy="no-referrer"
-                src="/images/jessica-rosa.webp" width={853} height={1280}
+                src="/images/jessica-rosa-fisioterapeuta.webp" width={853} height={1280}
                 alt="Jessica Rosa, fisioterapeuta"
                 className="w-full h-full object-cover object-top rounded-[3.5rem]"
               />
@@ -79,11 +79,12 @@ const About: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-16">
            <div className="relative rounded-[3.5rem] overflow-hidden shadow-xl min-h-[400px]">
               <img referrerPolicy="no-referrer" 
-                src="https://i.postimg.cc/50dRmm1n/tratamento-fisioterapico.jpg" 
-                alt="Tratamento Fisioterápico Especializado" 
+                src="/images/fisioterapeuta-atendimento-domiciliar.webp" width={1400} height={1050} loading="lazy" decoding="async"
+                alt="Imagem ilustrativa: fisioterapeuta chega para o atendimento na casa da paciente, com tapete e materiais" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-primary/5 mix-blend-multiply" />
+              <span className="absolute bottom-6 right-6 bg-white/85 text-[#6E5A5D] text-[10px] font-bold px-3 py-1 rounded-full pointer-events-none">Imagem ilustrativa</span>
            </div>
            
            <div className="relative rounded-[3.5rem] bg-[#2D1A1E] p-12 text-left shadow-xl flex flex-col justify-center">

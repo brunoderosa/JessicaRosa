@@ -48,10 +48,10 @@ const Services: React.FC = () => {
                 <div className="aspect-[1.3/1] rounded-[3rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white relative">
                   <img referrerPolicy="no-referrer" 
                     src={service.image} 
-                    alt={service.title} 
-                    loading="lazy"
+                    alt={service.imageAlt} width={1400} height={1050} loading="lazy" decoding="async"
                     className="w-full h-full object-cover rounded-[2.5rem] transition-transform duration-[6s] group-hover:scale-105"
                   />
+                  <span className="absolute bottom-6 right-6 bg-white/85 text-[#6E5A5D] text-[10px] font-bold px-3 py-1 rounded-full pointer-events-none">Imagem ilustrativa</span>
                 </div>
               </div>
 

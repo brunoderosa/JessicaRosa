@@ -6,7 +6,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Fisioterapia Ortopédica',
     description: 'Cuidar do sistema musculoesquelético, ajudando a recuperar movimentos e aliviar dores.',
     fullDescription: 'A fisioterapia ortopédica é uma especialidade voltada para cuidar do sistema musculoesquelético, ajudando pacientes a recuperar movimentos, aliviar dores e retomar qualidade de vida. Atuação voltada para o tratamento de dores de origem ortopédica.',
-    image: 'https://i.postimg.cc/8CKCJjS1/fisioterapia-ortopedica.jpg',
+    image: '/images/fisioterapia-ortopedica-domiciliar.webp',
+    imageAlt: 'Imagem ilustrativa: fisioterapeuta faz mobilização da perna de um paciente no tapete da sala',
     benefits: ['Tratamento de dores ortopédicas', 'Recuperação de movimentos', 'Melhora da qualidade de vida']
   },
   {
@@ -14,7 +15,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Fisioterapia em Geriatria',
     description: 'Cuidado focado na saúde do idoso, promovendo autonomia e prevenção de quedas.',
     fullDescription: 'A fisioterapia geriátrica é voltada para o cuidado da saúde de pessoas idosas, promovendo autonomia, prevenção de quedas e alívio de dores. Por meio de exercícios específicos, técnicas de fortalecimento e reeducação postural, ajuda a manter a mobilidade, preservar a independência e melhorar a qualidade de vida.',
-    image: 'https://i.postimg.cc/qvc0ng2S/fisiogeri.jpg',
+    image: '/images/fisioterapia-idosos-domiciliar.webp',
+    imageAlt: 'Imagem ilustrativa: fisioterapeuta acompanha treino de marcha de uma idosa em casa',
     benefits: ['Prevenção de quedas', 'Manutenção da autonomia', 'Fortalecimento muscular']
   },
   {
@@ -22,7 +24,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Mat Pilates Domiciliar',
     description: 'Método original no solo focado em força, flexibilidade e consciência corporal.',
     fullDescription: 'O Mat Pilates é a forma original do método Pilates, realizada no solo com auxílio de um tapete, e tem como objetivo melhorar força, flexibilidade e consciência corporal. Ideal para quem busca condicionamento físico, prevenção de lesões e melhora da postura.',
-    image: 'https://i.postimg.cc/pd62V4fK/matpila.png',
+    image: '/images/mat-pilates-em-casa.webp',
+    imageAlt: 'Imagem ilustrativa: aula de Mat Pilates no tapete, na sala de casa',
     benefits: ['Melhora da postura', 'Condicionamento físico', 'Prevenção de lesões']
   },
   {
@@ -30,7 +33,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Terapias Manuais – Drenagem Linfática',
     description: 'Técnica manual para eliminação de toxinas e redução de inchaços.',
     fullDescription: 'A drenagem linfática é uma técnica manual que estimula o sistema linfático, ajudando na eliminação de toxinas, redução de inchaços e melhora da circulação. Além de promover sensação de leveza, contribui para a recuperação pós-operatória e favorece a saúde da pele.',
-    image: 'https://i.postimg.cc/7Ldkr74H/dre.png',
+    image: '/images/drenagem-linfatica.webp',
+    imageAlt: 'Imagem ilustrativa: drenagem linfática em maca portátil, no quarto do paciente',
     benefits: ['Recuperação pós-operatória', 'Combate à retenção de líquidos', 'Melhora da circulação']
   },
   {
@@ -38,7 +42,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Massagem Relaxante',
     description: 'Cuidado para corpo e mente, aliviando tensões e devolvendo energia.',
     fullDescription: 'A massagem relaxante é o cuidado que seu corpo e mente merecem. Alivia tensões, reduz o estresse e devolve energia para o seu dia. Ideal para quem busca um momento de reconexão e bem-estar profundo.',
-    image: 'https://i.postimg.cc/pdGDWWcW/massa.jpg',
+    image: '/images/massagem-relaxante.webp',
+    imageAlt: 'Imagem ilustrativa: massagem relaxante nas costas, em maca portátil na varanda',
     benefits: ['Alívio de tensões musculares', 'Redução do estresse', 'Renovação de energias']
   }
 ];
