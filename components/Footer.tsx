@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Mail, MapPin, Phone, HeartPulse, ArrowUpRight } from 'lucide-react';
+import { Instagram, Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
+import LogoMark from './LogoMark';
 import { CONTACT_INFO, SERVICES_DATA } from '../constants';
 import { RoutePath } from '../types';
 import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING } from '../lib/landing';
@@ -19,11 +20,11 @@ const Footer: React.FC = () => {
           {/* Brand Identity Section */}
           <div className="lg:col-span-4 space-y-8">
             <Link to="/" className="inline-flex items-center space-x-3 group">
-              <div className="bg-primary p-2.5 rounded-xl shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform">
-                <HeartPulse className="text-white w-6 h-6" />
-              </div>
+              <span className="group-hover:scale-105 transition-transform">
+                <LogoMark className="w-12 h-12" bg="#F9EBED" fg="#A95E6C" />
+              </span>
               <div className="flex flex-col">
-                <span className="font-serif text-2xl text-white leading-none">Jessica Rosa</span>
+                <span className="font-serif text-2xl text-white leading-none">Jessica <span className="text-[#E9C4CB]">Rosa</span></span>
                 <span className="text-[13px] text-[#E9C4CB] font-medium mt-1">Fisioterapeuta</span>
               </div>
             </Link>
