@@ -5,6 +5,8 @@ export interface Service {
   description: string;
   image: string;
   imageAlt: string;
+  cardImage?: string;
+  cardImageAlt?: string;
   fullDescription: string;
   benefits?: string[];
 }
