@@ -37,51 +37,38 @@ export const SERVICES_DATA: Service[] = [
     id: 'massagem',
     title: 'Massagem Relaxante',
     description: 'Cuidado para corpo e mente, aliviando tensões e devolvendo energia.',
-    fullDescription: 'A massagem relaxante é o cuidado que seu corpo e mente deservem. Alivia tensões, reduz o estresse e devolve energia para o seu dia. Ideal para quem busca um momento de reconexão e bem-estar profundo.',
+    fullDescription: 'A massagem relaxante é o cuidado que seu corpo e mente merecem. Alivia tensões, reduz o estresse e devolve energia para o seu dia. Ideal para quem busca um momento de reconexão e bem-estar profundo.',
     image: 'https://i.postimg.cc/pdGDWWcW/massa.jpg',
     benefits: ['Alívio de tensões musculares', 'Redução do estresse', 'Renovação de energias']
   }
 ];
 
-export const STATS = [
-  { label: 'Pacientes Satisfeitos', value: '450+' },
-  { label: 'Sessões Realizadas', value: '3500+' },
-  { label: 'Anos de Experiência', value: '5+' },
+export const CREDENTIALS = [
+  { label: 'Graduação e pós-graduação', value: 'São Camilo' },
+  { label: 'Registro profissional', value: 'CREFITO-3' },
+  { label: 'Inscrição', value: '384266-F' },
 ];
 
-export const TESTIMONIALS = [
-  {
-    name: "Mariana Silva",
-    text: "O atendimento domiciliar da Jessica mudou minha rotina. Com a fisioterapia geriátrica, meu avô recuperou a confiança para caminhar e está muito mais independente.",
-    role: "Neta de Paciente"
-  },
-  {
-    name: "Ricardo Oliveira",
-    text: "As sessões de Pilates em casa são excelentes. Jessica é extremamente técnica e atenta aos detalhes. Minhas dores nas costas desapareceram.",
-    role: "Aluno de Pilates"
-  },
-  {
-    name: "Ana Paula Costa",
-    text: "Fiz drenagem no meu pós-operatório e foi essencial. O cuidado e o toque suave da Jessica aceleraram muito minha recuperação.",
-    role: "Paciente de Pós-operatório"
-  },
-  {
-    name: "Cláudia Mendes",
-    text: "Tratei uma lesão no joelho com a Dra. Jessica e a evolução foi incrível. Ela traz todos os equipamentos e o atendimento é de altíssimo nível.",
-    role: "Paciente Ortopédica"
-  },
-  {
-    name: "Sr. Antônio",
-    text: "A fisioterapia em casa me devolveu a vontade de me exercitar. Hoje subo as escadas do prédio sem medo e com muito mais equilíbrio.",
-    role: "Paciente de Geriatria"
-  }
+export const NEIGHBORHOODS = [
+  'Praça da Árvore',
+  'Vila da Saúde',
+  'Mirandópolis',
+  'Bosque da Saúde',
+  'Vila Clementino',
+  'Vila Mariana',
+  'Cursino',
+  'Jabaquara',
+  'Chácara Inglesa',
+  'Vila Gumercindo',
+  'Planalto Paulista',
 ];
 
 export const CONTACT_INFO = {
   phone: '5511992501384', 
   email: 'fisiojessicarosa@outlook.com',
   instagram: '@fisiojessicarosa',
-  location: 'São Paulo Capital (Atendimento Domiciliar)',
-  cta: 'Agendar uma avaliação',
+  crefito: 'CREFITO-3 384266-F',
+  location: 'Atendimento domiciliar na Saúde, Vila Mariana, Jabaquara e região (zona sul de São Paulo)',
+  cta: 'agendar uma avaliação',
   googleMapsReviewUrl: 'https://www.google.com/maps/search/Jessica+Rosa+Fisioterapia+e+Pilates'
 };
