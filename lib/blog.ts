@@ -305,8 +305,8 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 5,
     image: {
-      src: '/images/blog-pilates-ponte-com-bola-varanda.webp',
-      alt: 'Imagem ilustrativa: mulher faz o exercício de ponte com bola de Pilates entre os joelhos, em um tapete rosa na varanda',
+      src: '/images/blog-pilates-quatro-apoios-dor-nas-costas.webp',
+      alt: 'Imagem ilustrativa: mulher faz o exercício de quatro apoios no tapete rosa do quarto, estendendo um braço à frente e a perna oposta para trás',
       width: 1600,
       height: 900,
     },
