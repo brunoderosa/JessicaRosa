@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { RoutePath } from '../types';
+import { LANDING_PAGES } from './landing';
 
 export const SITE_URL = 'https://fisiojessicarosa.com.br';
 
@@ -29,6 +30,19 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       'Agende pelo WhatsApp uma avaliação de fisioterapia ou Pilates em casa. Atendimento de segunda a sexta, das 7h às 20h, e aos sábados, das 7h às 12h, na zona sul de São Paulo.',
   },
+  [RoutePath.HowItWorks]: {
+    title: 'Como Funciona a Fisioterapia em Casa | Perguntas Frequentes | Jessica Rosa',
+    description:
+      'Como agendar, o que ter em casa, material do Pilates, horários, bairros atendidos e reembolso do plano: tire suas dúvidas sobre o atendimento domiciliar da Jessica Rosa.',
+  },
+  [RoutePath.Reviews]: {
+    title: 'Avaliações no Google | Jessica Rosa Fisioterapia em Casa',
+    description:
+      'Jessica Rosa tem nota 5,0 com mais de 50 avaliações no Google. Veja o que os pacientes dizem sobre o atendimento de fisioterapia e Pilates em casa na zona sul de SP.',
+  },
+  ...Object.fromEntries(
+    LANDING_PAGES.map((p) => [p.path, { title: p.title, description: p.description }])
+  ),
 };
 
 /** "/sobre/" e "/sobre" são a mesma página. */

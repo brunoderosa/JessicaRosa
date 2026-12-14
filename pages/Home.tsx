@@ -4,6 +4,10 @@ import { ArrowRight, MessageSquare, Sparkles, Activity, Star, MapPin, ExternalLi
 import { SERVICES_DATA, CONTACT_INFO, CREDENTIALS, NEIGHBORHOODS } from '../constants';
 import { whatsappLink } from '../lib/whatsapp';
 import { RoutePath } from '../types';
+import { NEIGHBORHOOD_LANDINGS } from '../lib/landing';
+
+const neighborhoodPage = (bairro: string) =>
+  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || (bairro === 'Vila da Saúde' && p.path.endsWith('-saude')));
 
 const Home: React.FC = () => {
   const whatsappHref = whatsappLink('Olá Jessica! Vi seu site e gostaria de mais informações sobre o atendimento de fisioterapia em casa.');
@@ -239,7 +243,11 @@ const Home: React.FC = () => {
               <ul className="relative z-10 flex flex-wrap gap-2">
                 {NEIGHBORHOODS.map((bairro) => (
                   <li key={bairro} className="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-bold">
-                    {bairro}
+                    {neighborhoodPage(bairro) ? (
+                      <Link to={`${neighborhoodPage(bairro)!.path}/`} className="hover:underline">{bairro}</Link>
+                    ) : (
+                      bairro
+                    )}
                   </li>
                 ))}
               </ul>

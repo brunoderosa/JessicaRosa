@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SERVICES_DATA } from '../constants';
 import { whatsappLink } from '../lib/whatsapp';
+import { Link } from 'react-router-dom';
+import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING, LANDING_BY_PATH } from '../lib/landing';
 import { Check, ArrowRight, Sparkles, Quote } from 'lucide-react';
 
 const Services: React.FC = () => {
@@ -88,11 +90,39 @@ const Services: React.FC = () => {
                   >
                     Solicitar Orçamento <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-2 transition-transform" />
                   </a>
+                  {SERVICE_ID_TO_LANDING[service.id] && (
+                    <Link
+                      to={`${SERVICE_ID_TO_LANDING[service.id]}/`}
+                      className="mt-4 sm:mt-0 sm:ml-6 inline-flex items-center gap-2 text-primary text-sm font-bold hover:underline"
+                    >
+                      Saiba mais sobre {LANDING_BY_PATH[SERVICE_ID_TO_LANDING[service.id]].label.toLowerCase()}
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
           ))}
         </div>
+
+        {/* Atendimento por bairro */}
+        <section className="mt-20 rounded-[3rem] bg-rose-soft/60 border border-primary/10 p-8 md:p-12">
+          <h2 className="text-3xl md:text-4xl font-black text-[#2D1A1E] font-serif tracking-tighter mb-3">
+            Atendimento em casa <span className="text-primary italic">por bairro</span>
+          </h2>
+          <p className="text-[#6E5A5D] font-medium mb-6">Veja como funciona o atendimento perto de você.</p>
+          <div className="flex flex-wrap gap-3">
+            {NEIGHBORHOOD_LANDINGS.map((p) => (
+              <Link
+                key={p.path}
+                to={`${p.path}/`}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-primary/20 text-sm font-bold text-[#2D1A1E] hover:bg-primary hover:text-white transition-colors"
+              >
+                {p.label} <ArrowRight size={14} />
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Quote Section */}
         <div className="mt-16 text-center animate-fade-up pb-4">
