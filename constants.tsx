@@ -70,5 +70,5 @@ export const CONTACT_INFO = {
   crefito: 'CREFITO-3 384266-F',
   location: 'Atendimento domiciliar na Saúde, Vila Mariana, Jabaquara e região (zona sul de São Paulo)',
   cta: 'agendar uma avaliação',
-  googleMapsReviewUrl: 'https://www.google.com/maps/search/Jessica+Rosa+Fisioterapia+e+Pilates'
+  googleMapsReviewUrl: 'https://share.google/kU5XUqrows3YDNBrN'
 };
