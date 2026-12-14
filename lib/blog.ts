@@ -53,9 +53,9 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 6,
     image: {
-      src: '/images/exercicio-idoso-faixa-elastica.webp',
-      alt: 'Imagem ilustrativa: idoso faz exercício com faixa elástica na poltrona de casa',
-      width: 1200,
+      src: '/images/blog-idosa-exercicio-ponta-dos-pes-cadeira.webp',
+      alt: 'Imagem ilustrativa: idosa faz exercício de ponta dos pés apoiada no encosto de uma cadeira, na sala de casa',
+      width: 1600,
       height: 900,
     },
     intro: [
@@ -151,9 +151,9 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 6,
     image: {
-      src: '/images/fisioterapia-joelho-em-casa.webp',
-      alt: 'Imagem ilustrativa: mãos da fisioterapeuta avaliando o joelho de um paciente no sofá',
-      width: 1200,
+      src: '/images/blog-protese-joelho-recuperacao-em-casa.webp',
+      alt: 'Imagem ilustrativa: paciente com cicatriz de prótese no joelho, sentado na cama ao lado do andador, enquanto a fisioterapeuta apoia o seu calcanhar',
+      width: 1600,
       height: 900,
     },
     intro: [
@@ -222,10 +222,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 5,
     image: {
-      src: '/images/fisioterapeuta-atendimento-domiciliar.webp',
-      alt: 'Imagem ilustrativa: fisioterapeuta chega para o atendimento na casa da paciente, com tapete e materiais',
-      width: 1400,
-      height: 1050,
+      src: '/images/blog-fisioterapeuta-chegando-atendimento-domiciliar.webp',
+      alt: 'Imagem ilustrativa: fisioterapeuta, de costas, toca a campainha de um apartamento levando tapete, faixas elásticas e a maca portátil',
+      width: 1600,
+      height: 900,
     },
     intro: [
       'Fisioterapia domiciliar é a fisioterapia feita na casa do paciente, com o mesmo cuidado de uma clínica, mas sem o deslocamento. Para muita gente, é o que torna o tratamento possível: quem está com dor, acabou de operar ou cuida de um familiar idoso sabe o quanto é difícil enfrentar trânsito, estacionamento e sala de espera duas ou três vezes por semana.',
@@ -298,10 +298,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 5,
     image: {
-      src: '/images/mat-pilates-com-faixa-elastica.webp',
-      alt: 'Imagem ilustrativa: fisioterapeuta corrige a postura de uma aluna em exercício de Mat Pilates com faixa elástica, na sala de casa',
-      width: 1400,
-      height: 1050,
+      src: '/images/blog-pilates-ponte-com-bola-varanda.webp',
+      alt: 'Imagem ilustrativa: mulher faz o exercício de ponte com bola de Pilates entre os joelhos, em um tapete rosa na varanda',
+      width: 1600,
+      height: 900,
     },
     intro: [
       'A dor lombar é uma das queixas mais comuns que eu atendo, e o exercício costuma fazer parte do tratamento. O Pilates é uma das formas de exercício que podem ajudar quem tem dor nas costas, porque trabalha força, controle do movimento, respiração e mobilidade ao mesmo tempo.',
