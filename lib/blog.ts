@@ -151,9 +151,9 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-14',
     readingMinutes: 6,
     image: {
-      src: '/images/fisioterapia-joelho-em-casa.webp',
-      alt: 'Imagem ilustrativa: mãos da fisioterapeuta avaliando o joelho de um paciente no sofá',
-      width: 1200,
+      src: '/images/blog-protese-joelho-recuperacao-em-casa.webp',
+      alt: 'Imagem ilustrativa: paciente com cicatriz de prótese no joelho, sentado na cama ao lado do andador, enquanto a fisioterapeuta apoia o seu calcanhar',
+      width: 1600,
       height: 900,
     },
     intro: [
