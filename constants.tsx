@@ -28,8 +28,8 @@ export const SERVICES_DATA: Service[] = [
     title: 'Mat Pilates Domiciliar',
     description: 'Método original no solo focado em força, flexibilidade e consciência corporal.',
     fullDescription: 'O Mat Pilates é a forma original do método Pilates, realizada no solo com auxílio de um tapete, e tem como objetivo melhorar força, flexibilidade e consciência corporal. Ideal para quem busca condicionamento físico, prevenção de lesões e melhora da postura.',
-    image: '/images/mat-pilates-em-casa.webp',
-    imageAlt: 'Imagem ilustrativa: aula de Mat Pilates no tapete, na sala de casa',
+    image: '/images/mat-pilates-com-faixa-elastica.webp',
+    imageAlt: 'Imagem ilustrativa: fisioterapeuta corrige a postura de uma aluna em exercício de Mat Pilates com faixa elástica, na sala de casa',
     cardImage: '/images/pilates-ponte-com-bola.webp',
     cardImageAlt: 'Imagem ilustrativa: exercício de ponte com bola de Pilates em um terraço',
     benefits: ['Melhora da postura', 'Condicionamento físico', 'Prevenção de lesões']
