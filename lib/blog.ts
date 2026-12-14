@@ -107,8 +107,8 @@ export const BLOG_POSTS: BlogPost[] = [
           },
         ],
         video: {
-          src: '/videos/blog-sentar-e-levantar-cadeira.mp4',
-          poster: '/videos/blog-sentar-e-levantar-cadeira.jpg',
+          src: '/videos/blog-sentar-e-levantar-cadeira-copa.mp4',
+          poster: '/videos/blog-sentar-e-levantar-cadeira-copa.jpg',
           caption: 'Sentar e levantar da cadeira: tronco um pouco à frente, força nas pernas e volta devagar, com as mãos nos joelhos se precisar.',
         },
       },
