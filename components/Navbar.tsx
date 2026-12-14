@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, HeartPulse } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import LogoMark from './LogoMark';
 import { RoutePath } from '../types';
 import { whatsappLink } from '../lib/whatsapp';
 import { normalizePath } from '../lib/seo';
@@ -33,11 +34,9 @@ const Navbar: React.FC = () => {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center space-x-3">
-            <div className="bg-primary p-2 rounded-xl shadow-lg shadow-primary/20">
-               <HeartPulse className="text-white w-5 h-5 md:w-6 md:h-6" />
-            </div>
+            <LogoMark className="w-10 h-10 md:w-12 md:h-12 shrink-0" />
             <div className="flex flex-col">
-              <span className="font-serif text-xl md:text-2xl text-[#2D1A1E] leading-none">Jessica Rosa</span>
+              <span className="font-serif text-xl md:text-2xl text-[#2D1A1E] leading-none">Jessica <span className="text-primary">Rosa</span></span>
               <span className="text-[13px] text-[#6e5559] font-medium mt-1">Fisioterapeuta · CREFITO-3 384266-F</span>
             </div>
           </Link>
