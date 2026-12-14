@@ -1,7 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
 // Vídeo curto, sem som e em loop. Só baixa quando aparece na tela.
-const LazyVideo: React.FC<{ src: string; poster: string; label: string }> = ({ src, poster, label }) => {
+const LazyVideo: React.FC<{ src: string; poster: string; label: string; width?: number; height?: number }> = ({
+  src,
+  poster,
+  label,
+  width = 404,
+  height = 720,
+}) => {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -33,8 +39,8 @@ const LazyVideo: React.FC<{ src: string; poster: string; label: string }> = ({ s
       playsInline
       preload="none"
       aria-label={label}
-      width={404}
-      height={720}
+      width={width}
+      height={height}
       className="w-full h-full object-cover"
     />
   );
