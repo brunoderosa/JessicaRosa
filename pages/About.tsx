@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Award, Stethoscope, Sparkles, Home, ShieldCheck, HeartPulse, Quote, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, Sparkles, Home, ShieldCheck, HeartPulse, Quote, CheckCircle2, Clock, Backpack, ReceiptText } from 'lucide-react';
 
 const About: React.FC = () => {
   return (
@@ -58,49 +58,43 @@ const About: React.FC = () => {
           </div>
         </div>
 
-        {/* Por que escolhi a fisioterapia (rascunho para a Jessica revisar) */}
-        <section className="max-w-3xl mb-16 space-y-5 text-lg text-[#4A3A3D] leading-relaxed">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight">
-            Por que escolhi a fisioterapia <span className="text-primary italic">e o atendimento em casa</span>
-          </h2>
-          <p>
-            Escolhi a fisioterapia porque gosto de acompanhar de perto a evolução de cada pessoa: o primeiro passo sem
-            muleta, a escada que volta a ser subida sem medo, a dor que deixa de mandar na rotina. É uma profissão em que
-            o conhecimento técnico e a escuta andam juntos, e as duas coisas fazem diferença no resultado.
-          </p>
-          <p>
-            Muita gente adia o tratamento porque sair de casa já é um esforço: quem acabou de operar, quem está com dor,
-            quem é idoso ou depende de alguém para se deslocar. Por isso escolhi atender em casa. Além de tirar esse
-            obstáculo, ver o paciente no próprio ambiente me ajuda a adaptar os exercícios à vida real, da altura da cama
-            à escada do sobrado.
-          </p>
-          <p>
-            Sou fisioterapeuta desde 2023 e fiz pós-graduação em Ortopedia e Traumatologia pela São Camilo, para me
-            aprofundar na reabilitação de dores, lesões e cirurgias. Também sou certificada em Pilates, que uso para
-            fortalecer, melhorar a postura e dar ao paciente autonomia para seguir se cuidando entre as sessões.
-          </p>
-          <p>
-            Cada sessão dura 50 minutos e é só sua. Levo o tapete, os acessórios e a maca portátil, e você recebe recibo
-            dos atendimentos para pedir reembolso ao plano de saúde, quando ele oferece.
-          </p>
-        </section>
+        {/* Por que escolhi a fisioterapia: texto curto + fatos em cartões */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-16">
+          <div className="lg:col-span-5 space-y-5">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight leading-tight">
+              Por que escolhi a fisioterapia <span className="text-primary italic">e o atendimento em casa</span>
+            </h2>
+            <p className="text-lg text-[#4A3A3D] leading-relaxed">
+              Escolhi a fisioterapia para acompanhar de perto a evolução de cada pessoa: o primeiro passo sem muleta,
+              a escada subida sem medo, a dor que deixa de mandar na rotina.
+            </p>
+            <p className="text-lg text-[#4A3A3D] leading-relaxed">
+              E escolhi atender em casa porque, para quem acabou de operar, está com dor ou tem dificuldade para sair,
+              o deslocamento já é um obstáculo. No seu ambiente, adapto os exercícios à vida real.
+            </p>
+          </div>
 
-        {/* Credentials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {[
-            { icon: GraduationCap, title: 'Formação', text: 'Fisioterapeuta desde 2023, com pós-graduação em Ortopedia e Traumatologia pelo Centro Universitário São Camilo.' },
-            { icon: Stethoscope, title: 'Experiência', text: 'Foco em Reabilitação Ortopédica e Geriatria, com protocolos baseados em evidências.' },
-            { icon: Home, title: 'Home Care', text: 'Atendimento exclusivo em domicílio na Saúde, Vila Mariana, Jabaquara e bairros próximos.' }
-          ].map((item, i) => (
-            <div key={i} className="bg-white p-8 rounded-[1.75rem] border border-primary/5 shadow-lg group hover:-translate-y-2 transition-all">
-              <div className="w-14 h-14 bg-rose-soft rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                <item.icon size={28} />
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
+            {[
+              { icon: Clock, title: 'Sessões de 50 minutos', text: 'Individuais, com atenção só para você.' },
+              { icon: Backpack, title: 'Eu levo o material', text: 'Tapete, acessórios e maca portátil.' },
+              { icon: ReceiptText, title: 'Recibo para reembolso', text: 'Para pedir ao seu plano de saúde, quando ele oferece.' },
+              { icon: GraduationCap, title: 'Pós em Ortopedia e Traumatologia', text: 'Centro Universitário São Camilo.' },
+              { icon: Sparkles, title: 'Pilates certificado', text: 'Para força, postura e autonomia entre as sessões.' },
+              { icon: Home, title: 'Fisioterapeuta desde 2023', text: 'Atendimento só em domicílio, na zona sul de SP.' },
+            ].map((item) => (
+              <div key={item.title} className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 bg-white p-4 sm:p-5 rounded-[1.25rem] border border-primary/10 shadow-sm">
+                <div className="w-11 h-11 shrink-0 bg-rose-soft rounded-xl flex items-center justify-center text-primary">
+                  <item.icon size={22} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-sans text-[15px] sm:text-base font-bold text-[#2D1A1E] leading-snug tracking-normal">{item.title}</h3>
+                  <p className="text-[13px] sm:text-sm text-[#6E5A5D] leading-snug sm:leading-relaxed mt-1">{item.text}</p>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold font-serif italic text-[#2D1A1E] mb-3">{item.title}</h3>
-              <p className="text-[#6E5A5D] text-sm leading-relaxed opacity-80">{item.text}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
 
         {/* Commitment Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-16">
