@@ -26,11 +26,11 @@ const Services: React.FC = () => {
         
         {/* Header Section */}
         <div className="text-center mb-12 max-w-4xl mx-auto space-y-4 animate-fade-up">
-          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em] shadow-sm">
+          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[13px] font-bold tracking-[0.04em] shadow-sm">
             <Sparkles size={16} />
             <span>Atendimento em domicílio</span>
           </div>
-          <h1 className="text-4xl md:text-[4.5rem] font-black text-[#2D1A1E] tracking-tighter leading-[0.85] text-balance">
+          <h1 className="text-4xl md:text-[4.5rem] font-bold text-[#2D1A1E] tracking-tight leading-[0.85] text-balance">
             Cuidados <span className="text-primary italic font-serif">Sob Medida.</span>
           </h1>
           <p className="text-[#6E5A5D] text-lg font-medium leading-relaxed max-w-2xl mx-auto opacity-80">
@@ -47,11 +47,11 @@ const Services: React.FC = () => {
               className={`scroll-mt-32 flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 items-center animate-fade-up`}
             >
               <div className="w-full lg:w-1/2 relative group">
-                <div className="aspect-[1.3/1] rounded-[3rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white relative">
+                <div className="aspect-[1.3/1] rounded-[1.75rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white relative">
                   <img referrerPolicy="no-referrer" 
                     src={service.image} 
                     alt={service.imageAlt} width={1400} height={1050} loading="lazy" decoding="async"
-                    className="w-full h-full object-cover rounded-[2.5rem] transition-transform duration-[6s] group-hover:scale-105"
+                    className="w-full h-full object-cover rounded-[1.25rem] transition-transform duration-[6s] group-hover:scale-105"
                   />
                 </div>
               </div>
@@ -59,8 +59,8 @@ const Services: React.FC = () => {
               <div className="w-full lg:w-1/2 space-y-5">
                 <div className="space-y-3">
                   <div className="flex items-center gap-4">
-                    <span className="text-4xl font-serif text-primary/10 font-black leading-none">{String(idx + 1).padStart(2, '0')}</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#2D1A1E] font-serif italic tracking-tighter leading-tight">{service.title}</h2>
+                    <span className="text-4xl font-serif text-primary/10 font-bold leading-none">{String(idx + 1).padStart(2, '0')}</span>
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif italic tracking-tight leading-tight">{service.title}</h2>
                   </div>
                   <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium opacity-90">
                     {service.fullDescription}
@@ -69,7 +69,7 @@ const Services: React.FC = () => {
 
                 {service.benefits && (
                   <div className="space-y-2">
-                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Indicado para:</p>
+                    <p className="text-[13px] font-bold tracking-[0.04em] text-primary">Indicado para:</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {service.benefits.map((benefit, i) => (
                         <div key={i} className="flex items-center space-x-3 text-[#2D1A1E] text-xs font-bold bg-rose-soft/60 p-3 rounded-xl border border-primary/5">
@@ -106,8 +106,8 @@ const Services: React.FC = () => {
         </div>
 
         {/* Atendimento por bairro */}
-        <section className="mt-20 rounded-[3rem] bg-rose-soft/60 border border-primary/10 p-8 md:p-12">
-          <h2 className="text-3xl md:text-4xl font-black text-[#2D1A1E] font-serif tracking-tighter mb-3">
+        <section className="mt-20 rounded-[1.75rem] bg-rose-soft/60 border border-primary/10 p-8 md:p-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-3">
             Atendimento em casa <span className="text-primary italic">por bairro</span>
           </h2>
           <p className="text-[#6E5A5D] font-medium mb-6">Veja como funciona o atendimento perto de você.</p>

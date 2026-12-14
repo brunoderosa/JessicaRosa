@@ -14,12 +14,35 @@ import WhatsAppButton from './components/WhatsAppButton';
 import { RoutePath } from './types';
 import { usePageMeta } from './lib/seo';
 
+// Faz os blocos com a classe "reveal" aparecerem suavemente ao rolar a página
+const useReveal = (pathname: string) => {
+  useEffect(() => {
+    (window as any).__reveal = true;
+    const els = document.querySelectorAll('.reveal:not(.is-visible)');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+};
+
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   usePageMeta(pathname);
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
+  useReveal(pathname);
   return null;
 };
 

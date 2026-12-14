@@ -67,11 +67,11 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
         {/* Topo */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-16">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em]">
+            <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[13px] font-bold tracking-[0.04em]">
               {page.kind === 'servico' ? <Sparkles size={16} /> : <MapPin size={16} />}
               <span>{page.eyebrow}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-[#2D1A1E] leading-[0.95] tracking-tighter font-serif text-balance">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif text-balance">
               {page.h1}
             </h1>
             {page.intro.map((p, i) => (
@@ -105,24 +105,24 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
 
           <div className="lg:col-span-5">
             {page.image ? (
-              <div className="aspect-[4/3] rounded-[3rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white">
+              <div className="aspect-[4/3] rounded-[1.75rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white">
                 <img
                   src={page.image.src}
                   alt={page.image.alt}
                   width={1400}
                   height={1050}
                   decoding="async"
-                  className="w-full h-full object-cover rounded-[2.5rem]"
+                  className="w-full h-full object-cover rounded-[1.25rem]"
                 />
               </div>
             ) : (
-              <div className="rounded-[3rem] bg-[#2D1A1E] text-white p-10 shadow-xl space-y-8">
+              <div className="rounded-[1.75rem] bg-[#2D1A1E] text-white p-10 shadow-xl space-y-8">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center">
                     <MapPin size={26} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Atendimento em casa</p>
+                    <p className="text-[13px] font-bold tracking-[0.04em] text-primary">Atendimento em casa</p>
                     <p className="text-2xl font-serif italic font-bold">{page.label}</p>
                   </div>
                 </div>
@@ -141,7 +141,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {page.areaServed.map((a) => (
-                    <span key={a} className="text-[11px] font-bold px-3 py-1 rounded-full border border-white/15 text-white/80">
+                    <span key={a} className="text-[13px] font-bold px-3 py-1 rounded-full border border-white/15 text-white/80">
                       {a}
                     </span>
                   ))}
@@ -154,7 +154,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
         {/* Seções */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {page.sections.map((s) => (
-            <section key={s.heading} className="bg-white p-8 rounded-[2.5rem] border border-primary/10 shadow-sm">
+            <section key={s.heading} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm">
               <h2 className="text-2xl font-bold font-serif italic text-[#2D1A1E] mb-4 leading-tight">{s.heading}</h2>
               {s.paragraphs?.map((p, i) => (
                 <p key={i} className="text-[#6E5A5D] text-[15px] leading-relaxed mb-3 last:mb-0">{p}</p>
@@ -175,7 +175,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
 
         {/* Perguntas frequentes */}
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-black text-[#2D1A1E] font-serif tracking-tighter mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-8 text-center">
             Perguntas <span className="text-primary italic">frequentes</span>
           </h2>
           <div className="space-y-3">
@@ -192,7 +192,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
         </section>
 
         {/* Chamada final */}
-        <div className="rounded-[3rem] bg-[#2D1A1E] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
+        <div className="rounded-[1.75rem] bg-[#2D1A1E] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
           <div className="space-y-2">
             <p className="text-3xl md:text-4xl font-serif italic font-bold text-white leading-tight">Vamos conversar sobre o seu caso?</p>
             <p className="text-white/70">Mande uma mensagem pelo WhatsApp com o que você sente e os horários que funcionam para você.</p>
@@ -210,7 +210,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
 
         {/* Páginas relacionadas */}
         <nav aria-label="Veja também" className="flex flex-wrap items-center gap-3">
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mr-2">Veja também</span>
+          <span className="text-[13px] font-bold tracking-[0.04em] text-primary mr-2">Veja também</span>
           {page.related.map((r) => {
             const rel = LANDING_BY_PATH[r];
             if (!rel) return null;

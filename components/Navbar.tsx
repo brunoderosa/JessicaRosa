@@ -29,27 +29,27 @@ const Navbar: React.FC = () => {
 
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'py-4 glass shadow-sm' : 'py-8 bg-transparent'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'py-3 glass shadow-sm' : 'py-5 md:py-6 bg-transparent'}`}>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center space-x-3">
             <div className="bg-primary p-2 rounded-xl shadow-lg shadow-primary/20">
-               <HeartPulse className="text-white w-6 h-6" />
+               <HeartPulse className="text-white w-5 h-5 md:w-6 md:h-6" />
             </div>
             <div className="flex flex-col">
-              <span className="text-2xl font-black text-primary tracking-tighter leading-none">JESSICA ROSA</span>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-[#6e5559] font-black">Fisioterapeuta</span>
+              <span className="font-serif text-xl md:text-2xl text-[#2D1A1E] leading-none">Jessica Rosa</span>
+              <span className="text-[13px] text-[#6e5559] font-medium mt-1">Fisioterapeuta · CREFITO-3 384266-F</span>
             </div>
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-12">
+          <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`text-sm font-bold tracking-widest uppercase transition-all hover:text-primary ${
-                  isActive(item.path) ? 'text-primary' : 'text-gray-400'
+                className={`text-[15px] font-semibold transition-all hover:text-primary ${
+                  isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
                 }`}
               >
                 {item.label}
@@ -59,9 +59,9 @@ const Navbar: React.FC = () => {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-white px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:shadow-lg hover:bg-[#8a5a64] transition-all"
+              className="bg-dark text-white px-5 py-2.5 rounded-full font-semibold text-[15px] hover:bg-primary transition-all"
             >
-              Agendar Avaliação
+              Agendar avaliação
             </a>
           </div>
 
@@ -82,7 +82,7 @@ const Navbar: React.FC = () => {
               to={item.path}
               onClick={() => setIsOpen(false)}
               className={`block text-2xl font-bold ${
-                isActive(item.path) ? 'text-primary' : 'text-gray-400'
+                isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
               }`}
             >
               {item.label}
