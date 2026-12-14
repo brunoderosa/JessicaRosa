@@ -40,6 +40,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       'Jessica Rosa tem nota 5,0 com mais de 50 avaliações no Google. Veja o que os pacientes dizem sobre o atendimento de fisioterapia e Pilates em casa na zona sul de SP.',
   },
+  [RoutePath.Privacy]: {
+    title: 'Política de Privacidade e Cookies | Jessica Rosa Fisioterapia',
+    description:
+      'Como o site fisiojessicarosa.com.br usa cookies do Google Analytics, quais dados são coletados e como recusar ou mudar sua escolha.',
+  },
   ...Object.fromEntries(
     LANDING_PAGES.map((p) => [p.path, { title: p.title, description: p.description }])
   ),
