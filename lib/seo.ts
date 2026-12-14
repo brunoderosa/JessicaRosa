@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { RoutePath } from '../types';
 import { LANDING_PAGES } from './landing';
+import { BLOG_POSTS, blogPostPath } from './blog';
 
 export const SITE_URL = 'https://fisiojessicarosa.com.br';
 
@@ -45,6 +46,12 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       'Como o site fisiojessicarosa.com.br usa cookies do Google Analytics, quais dados são coletados e como recusar ou mudar sua escolha.',
   },
+  [RoutePath.Blog]: {
+    title: 'Blog | Dicas de Fisioterapia e Pilates em Casa | Jessica Rosa',
+    description:
+      'Artigos da fisioterapeuta Jessica Rosa sobre exercícios para idosos, recuperação de cirurgias, dor nas costas e fisioterapia em casa na zona sul de São Paulo.',
+  },
+  ...Object.fromEntries(BLOG_POSTS.map((p) => [blogPostPath(p.slug), { title: p.title, description: p.description }])),
   ...Object.fromEntries(
     LANDING_PAGES.map((p) => [p.path, { title: p.title, description: p.description }])
   ),
