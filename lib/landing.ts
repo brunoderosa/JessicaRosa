@@ -615,6 +615,222 @@ export const LANDING_PAGES: LandingPage[] = [
     areaServed: ['Moema', 'Indianópolis'],
     related: ['/pilates-em-casa', '/drenagem-linfatica', '/fisioterapia-domiciliar-vila-clementino'],
   },
+  {
+    path: '/fisioterapia-domiciliar-cursino',
+    kind: 'bairro',
+    label: 'Cursino',
+    title: 'Fisioterapia em Casa no Cursino | Jessica Rosa',
+    description:
+      'Fisioterapia domiciliar no Cursino: reabilitação, fisioterapia para idosos e treino de escadas e equilíbrio dentro da sua própria casa. Atendimento particular.',
+    eyebrow: 'Cursino',
+    h1: 'Fisioterapia em casa no Cursino',
+    intro: [
+      'No Cursino há muitas casas e sobrados, e a escada de casa costuma ser o primeiro obstáculo de quem está com dor, se recuperando de uma cirurgia ou perdendo a firmeza nas pernas.',
+      'Atendendo em casa, dá para treinar exatamente a escada, o banheiro e os caminhos que você usa todo dia, e não um ambiente de clínica que você não vai encontrar na sua rotina.',
+    ],
+    highlights: ['Treino na sua escada', 'Bom para sobrados', 'Segunda a sábado'],
+    sections: [
+      {
+        heading: 'O que costumo atender no Cursino',
+        bullets: [
+          'Dificuldade para subir e descer escadas por dor no joelho ou no quadril.',
+          'Recuperação depois de fraturas ou cirurgias ortopédicas.',
+          'Idosos que querem ganhar força e equilíbrio para continuar independentes.',
+          'Dor lombar e cervical do dia a dia.',
+        ],
+      },
+      {
+        heading: 'A casa como parte do tratamento',
+        paragraphs: [
+          'Na avaliação, observo como você se movimenta no seu ambiente: a altura dos degraus, onde há corrimão, como é a entrada do banheiro. Com isso, os exercícios ficam ligados ao que você precisa fazer, e posso sugerir ajustes simples para deixar a casa mais segura.',
+        ],
+      },
+      {
+        heading: 'Também atendo perto daqui',
+        paragraphs: ['Jabaquara, Vila Gumercindo, Vila da Saúde e Praça da Árvore.'],
+      },
+    ],
+    faq: [
+      {
+        q: 'Você atende em todo o Cursino?',
+        a: 'Atendo principalmente a parte do Cursino mais próxima da Saúde e da Praça da Árvore. Mande sua rua pelo WhatsApp que confirmo.',
+      },
+      {
+        q: 'Preciso de algum equipamento em casa?',
+        a: 'Não. Levo o material necessário. Só é preciso um espaço livre do tamanho de um tapete de yoga.',
+      },
+      {
+        q: 'Como agendo?',
+        a: 'Pelo WhatsApp. Conte o que está acontecendo e os horários em que você pode ser atendido.',
+      },
+    ],
+    whatsappMessage: 'Olá Jessica! Moro no Cursino e gostaria de agendar fisioterapia em casa.',
+    serviceType: 'Fisioterapia domiciliar',
+    areaServed: ['Cursino'],
+    related: ['/fisioterapia-domiciliar-jabaquara', '/fisioterapia-para-idosos', '/fisioterapia-domiciliar'],
+  },
+  {
+    path: '/fisioterapia-domiciliar-chacara-inglesa',
+    kind: 'bairro',
+    label: 'Chácara Inglesa',
+    title: 'Fisioterapia e Pilates em Casa na Chácara Inglesa | Jessica Rosa',
+    description:
+      'Fisioterapia e Mat Pilates em casa na Chácara Inglesa, para dores de quem passa o dia sentado, home office e postura. Atendimento individual e particular.',
+    eyebrow: 'Chácara Inglesa',
+    h1: 'Fisioterapia e Pilates em casa na Chácara Inglesa',
+    intro: [
+      'A Chácara Inglesa é um bairro tranquilo e residencial, com muita gente que trabalha de casa ou passa boa parte do dia sentada. É comum que as dores no pescoço, nos ombros e na lombar apareçam aos poucos, junto com a rotina.',
+      'Com o atendimento em casa, a sessão entra no seu dia sem trânsito, e dá para olhar também a cadeira, a mesa e a posição do computador que você usa todo dia.',
+    ],
+    highlights: ['Dores de quem trabalha sentado', 'Mat Pilates individual', 'Horário que cabe na rotina'],
+    sections: [
+      {
+        heading: 'Quem costuma procurar',
+        bullets: [
+          'Quem tem dor cervical, nos ombros ou na lombar ligada ao trabalho sentado.',
+          'Quem quer fazer Mat Pilates individual, sem depender dos horários de um estúdio.',
+          'Pessoas com tendinites e dores no punho ou no cotovelo.',
+          'Quem quer voltar a se exercitar com orientação depois de um tempo parado.',
+        ],
+      },
+      {
+        heading: 'Olhar o seu espaço de trabalho',
+        paragraphs: [
+          'Quando faz sentido, observo como você trabalha e sugiro ajustes simples no posto de trabalho. Junto com os exercícios, isso ajuda a entender o que pode estar contribuindo para a dor.',
+        ],
+      },
+      {
+        heading: 'Também atendo perto daqui',
+        paragraphs: ['Vila Mariana, Praça da Árvore, Vila da Saúde e Mirandópolis.'],
+      },
+    ],
+    faq: [
+      {
+        q: 'Dá para fazer a sessão no horário de almoço?',
+        a: 'Depende da agenda da semana. Mande pelo WhatsApp os horários em que você está livre que eu vejo o que encaixa.',
+      },
+      {
+        q: 'Preciso ter aparelhos de Pilates em casa?',
+        a: 'Não. O Mat Pilates é feito no solo, e eu levo os acessórios, como bola, faixa elástica e anel.',
+      },
+      {
+        q: 'O atendimento é por convênio?',
+        a: 'O atendimento é particular, com recibo. Se o seu plano tem reembolso para fisioterapia, você pode solicitá-lo conforme as regras dele.',
+      },
+    ],
+    whatsappMessage: 'Olá Jessica! Moro na Chácara Inglesa e gostaria de saber sobre fisioterapia ou Pilates em casa.',
+    serviceType: 'Fisioterapia domiciliar',
+    areaServed: ['Chácara Inglesa'],
+    related: ['/pilates-em-casa', '/fisioterapia-domiciliar-vila-mariana', '/fisioterapia-domiciliar'],
+  },
+  {
+    path: '/fisioterapia-domiciliar-vila-gumercindo',
+    kind: 'bairro',
+    label: 'Vila Gumercindo',
+    title: 'Fisioterapia para Idosos em Casa na Vila Gumercindo | Jessica Rosa',
+    description:
+      'Fisioterapia domiciliar na Vila Gumercindo, com foco em idosos: força, equilíbrio e prevenção de quedas em casa, com orientação para a família.',
+    eyebrow: 'Vila Gumercindo',
+    h1: 'Fisioterapia em casa na Vila Gumercindo',
+    intro: [
+      'Muitas famílias da Vila Gumercindo me procuram por causa de um pai, uma mãe ou um avô que começou a andar com menos firmeza, teve uma queda ou passou um tempo internado.',
+      'O atendimento em casa evita o deslocamento, que nessa fase costuma ser cansativo, e permite trabalhar o equilíbrio nos lugares onde o risco de queda realmente existe.',
+    ],
+    highlights: ['Foco em idosos', 'Prevenção de quedas', 'Orientação à família'],
+    sections: [
+      {
+        heading: 'Como é o acompanhamento',
+        bullets: [
+          'Avaliação da força, do equilíbrio e da marcha, no ambiente da casa.',
+          'Exercícios para levantar da cadeira, caminhar e subir degraus com mais segurança.',
+          'Orientações para a casa, como tapetes, iluminação e barras de apoio.',
+          'Orientação à família ou ao cuidador sobre como ajudar sem tirar a autonomia.',
+        ],
+      },
+      {
+        heading: 'A família faz parte',
+        paragraphs: [
+          'Sempre que possível, alguém da família participa de parte da sessão. Assim, os exercícios e os cuidados continuam nos outros dias da semana, entre uma visita e outra.',
+        ],
+      },
+      {
+        heading: 'Também atendo perto daqui',
+        paragraphs: ['Vila da Saúde, Bosque da Saúde, Cursino e Praça da Árvore.'],
+      },
+    ],
+    faq: [
+      {
+        q: 'Meu pai não quer sair de casa. A fisioterapia em casa é indicada?',
+        a: 'É uma boa opção justamente nesses casos. A avaliação é feita no ambiente dele, no ritmo dele, e o plano é montado a partir do que ele precisa fazer no dia a dia.',
+      },
+      {
+        q: 'Precisa de pedido médico?',
+        a: 'Não é obrigatório, mas se houver relatório, exames ou orientações do médico, eles ajudam na avaliação.',
+      },
+      {
+        q: 'Posso agendar em nome de um familiar?',
+        a: 'Pode. Pelo WhatsApp, conte um pouco da situação e o bairro, e combinamos o melhor horário para a família.',
+      },
+    ],
+    whatsappMessage: 'Olá Jessica! Moro na Vila Gumercindo e gostaria de agendar fisioterapia em casa para um familiar.',
+    serviceType: 'Fisioterapia domiciliar',
+    areaServed: ['Vila Gumercindo'],
+    related: ['/fisioterapia-para-idosos', '/fisioterapia-domiciliar-saude', '/fisioterapia-domiciliar-cursino'],
+  },
+  {
+    path: '/fisioterapia-domiciliar-planalto-paulista',
+    kind: 'bairro',
+    label: 'Planalto Paulista',
+    title: 'Fisioterapia e Drenagem em Casa no Planalto Paulista | Jessica Rosa',
+    description:
+      'Fisioterapia domiciliar no Planalto Paulista: reabilitação ortopédica, drenagem linfática pós-operatória com maca portátil e Mat Pilates individual em casa.',
+    eyebrow: 'Planalto Paulista',
+    h1: 'Fisioterapia em casa no Planalto Paulista',
+    intro: [
+      'O Planalto Paulista é um bairro de casas e ruas calmas, vizinho da Praça da Árvore, onde fica a base do meu atendimento. Por isso costuma ser mais fácil encontrar horários aqui.',
+      'Os pedidos mais comuns no bairro são reabilitação depois de cirurgias e drenagem linfática no pós-operatório, que em casa evitam o deslocamento num momento em que se mexer ainda incomoda.',
+    ],
+    highlights: ['Perto da base da Jessica', 'Drenagem pós-operatória', 'Maca portátil'],
+    sections: [
+      {
+        heading: 'O que mais procuram no Planalto Paulista',
+        bullets: [
+          'Drenagem linfática no pós-operatório, conforme a liberação do cirurgião.',
+          'Reabilitação depois de cirurgias de joelho, ombro, quadril e coluna.',
+          'Mat Pilates individual em casa.',
+          'Fisioterapia para idosos, com foco em força e equilíbrio.',
+        ],
+      },
+      {
+        heading: 'Pós-operatório em casa',
+        paragraphs: [
+          'Levo a maca portátil e o material necessário. Antes de começar, vejo com você as orientações da equipe médica, e o plano acompanha cada fase da recuperação.',
+        ],
+      },
+      {
+        heading: 'Também atendo perto daqui',
+        paragraphs: ['Praça da Árvore, Mirandópolis, Vila Clementino e Moema.'],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quanto espaço precisa para a maca?',
+        a: 'Mais ou menos o tamanho de uma cama de solteiro, com um pouco de espaço em volta para eu circular.',
+      },
+      {
+        q: 'Quando posso começar a drenagem depois da cirurgia?',
+        a: 'Quem define é o seu cirurgião. Com a liberação, combinamos a primeira sessão. Se quiser, entre em contato antes da cirurgia para já deixar reservado.',
+      },
+      {
+        q: 'Como agendo?',
+        a: 'Pelo WhatsApp. Conte o tipo de atendimento que procura e os horários em que você pode ser atendido.',
+      },
+    ],
+    whatsappMessage: 'Olá Jessica! Moro no Planalto Paulista e gostaria de agendar um atendimento em casa.',
+    serviceType: 'Fisioterapia domiciliar',
+    areaServed: ['Planalto Paulista'],
+    related: ['/drenagem-linfatica', '/fisioterapia-domiciliar-praca-da-arvore', '/fisioterapia-domiciliar'],
+  },
 ];
 
 export const LANDING_BY_PATH: Record<string, LandingPage> = Object.fromEntries(

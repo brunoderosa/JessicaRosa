@@ -6,8 +6,13 @@ import { whatsappLink } from '../lib/whatsapp';
 import { RoutePath } from '../types';
 import { NEIGHBORHOOD_LANDINGS } from '../lib/landing';
 
+// Vila da Saúde fica na página "Saúde e Bosque da Saúde"
+const NEARBY_PAGE: Record<string, string> = {
+  'Vila da Saúde': '/fisioterapia-domiciliar-saude',
+};
+
 const neighborhoodPage = (bairro: string) =>
-  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || (bairro === 'Vila da Saúde' && p.path.endsWith('-saude')));
+  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || p.path === NEARBY_PAGE[bairro]);
 
 const TRUST = [
   { icon: BadgeCheck, title: 'CREFITO-3 384266-F', text: 'Registro profissional' },
