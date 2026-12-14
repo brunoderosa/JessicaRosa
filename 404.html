@@ -27,6 +27,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://fisiojessicarosa.com.br/" />
 
+    <!-- Google Analytics 4 com Modo de Consentimento: sem cookies até a pessoa aceitar (LGPD) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var escolhaCookies = null;
+      try { escolhaCookies = localStorage.getItem('cookies'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: escolhaCookies === 'aceito' ? 'granted' : 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-7R48T916FY');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R48T916FY"></script>
     <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__reveal)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-visible')})},3000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,8 +100,8 @@
       }
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-Dq0heeip.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DivhHrav.css">
+    <script type="module" crossorigin src="/assets/index-ADdSHCvb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CpyaXVqb.css">
   </head>
   <body>
     <div id="root"><!--app-html--></div>
