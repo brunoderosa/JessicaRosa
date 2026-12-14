@@ -23,10 +23,14 @@ const Navbar: React.FC = () => {
     { label: 'Início', path: RoutePath.Home },
     { label: 'Sobre', path: RoutePath.About },
     { label: 'Serviços', path: RoutePath.Services },
+    { label: 'Blog', path: RoutePath.Blog },
     { label: 'Contato', path: RoutePath.Contact },
   ];
 
-  const isActive = (path: string) => normalizePath(location.pathname) === path;
+  const isActive = (path: string) => {
+    const current = normalizePath(location.pathname);
+    return current === path || (path === RoutePath.Blog && current.startsWith(`${RoutePath.Blog}/`));
+  };
 
 
   return (

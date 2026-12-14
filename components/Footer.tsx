@@ -59,6 +59,7 @@ const Footer: React.FC = () => {
                 { label: 'Serviços', path: RoutePath.Services },
                 { label: 'Como funciona', path: RoutePath.HowItWorks },
                 { label: 'Avaliações', path: RoutePath.Reviews },
+                { label: 'Blog', path: RoutePath.Blog },
                 { label: 'Contato', path: RoutePath.Contact },
                 { label: 'Privacidade e cookies', path: RoutePath.Privacy }
               ].map((link) => (

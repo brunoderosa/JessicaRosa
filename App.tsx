@@ -10,6 +10,9 @@ import Landing from './pages/Landing';
 import HowItWorks from './pages/HowItWorks';
 import Reviews from './pages/Reviews';
 import Privacy from './pages/Privacy';
+import Blog from './pages/Blog';
+import BlogPostPage from './pages/BlogPost';
+import { BLOG_POSTS, blogPostPath } from './lib/blog';
 import CookieBanner from './components/CookieBanner';
 import { trackWhatsappClicks } from './lib/analytics';
 import { LANDING_PAGES } from './lib/landing';
@@ -65,6 +68,12 @@ const App: React.FC = () => {
             <Route path={RoutePath.HowItWorks} element={<HowItWorks />} />
             <Route path={RoutePath.Reviews} element={<Reviews />} />
             <Route path={RoutePath.Privacy} element={<Privacy />} />
+            <Route path={RoutePath.Blog} element={<Blog />} />
+            {BLOG_POSTS.map((p) => (
+              <React.Fragment key={p.slug}>
+                <Route path={blogPostPath(p.slug)} element={<BlogPostPage slug={p.slug} />} />
+              </React.Fragment>
+            ))}
             {LANDING_PAGES.map((p) => (
               <React.Fragment key={p.path}>
                 <Route path={p.path} element={<Landing path={p.path} />} />
