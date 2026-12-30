@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react';
 import LogoFull from './LogoFull';
 import { RoutePath } from '../types';
 import { whatsappLink } from '../lib/whatsapp';
-import { normalizePath } from '../lib/seo';
+import { normalizePath, pageHref } from '../lib/seo';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -46,7 +46,7 @@ const Navbar: React.FC = () => {
             {navItems.map((item) => (
               <Link
                 key={item.path}
-                to={item.path}
+                to={pageHref(item.path)}
                 className={`text-[15px] font-semibold transition-all hover:text-primary ${
                   isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
                 }`}
@@ -78,7 +78,7 @@ const Navbar: React.FC = () => {
           {navItems.map((item) => (
             <Link
               key={item.path}
-              to={item.path}
+              to={pageHref(item.path)}
               onClick={() => setIsOpen(false)}
               className={`block text-2xl font-bold ${
                 isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'

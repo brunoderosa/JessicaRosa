@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
 import LogoFull from './LogoFull';
 import { CONTACT_INFO, SERVICES_DATA } from '../constants';
+import { pageHref } from '../lib/seo';
 import { RoutePath } from '../types';
 import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING } from '../lib/landing';
 
@@ -64,7 +65,7 @@ const Footer: React.FC = () => {
                 { label: 'Privacidade e cookies', path: RoutePath.Privacy }
               ].map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors flex items-center group">
+                  <Link to={pageHref(link.path)} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors flex items-center group">
                     <ArrowUpRight size={14} className="mr-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                     {link.label}
                   </Link>
@@ -79,7 +80,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               {SERVICES_DATA.slice(0, 4).map((service) => (
                 <li key={service.id}>
-                  <Link to={SERVICE_ID_TO_LANDING[service.id] ? `${SERVICE_ID_TO_LANDING[service.id]}/` : `${RoutePath.Services}#${service.id}`} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors block">
+                  <Link to={SERVICE_ID_TO_LANDING[service.id] ? `${SERVICE_ID_TO_LANDING[service.id]}/` : `${pageHref(RoutePath.Services)}#${service.id}`} className="text-white/60 hover:text-[#E9C4CB] font-bold text-sm transition-colors block">
                     {service.title}
                   </Link>
                 </li>

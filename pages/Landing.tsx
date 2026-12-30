@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, Clock, MapPin, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import { CONTACT_INFO } from '../constants';
 import { LANDING_BY_PATH, LandingPage } from '../lib/landing';
-import { SITE_URL } from '../lib/seo';
+import { pageHref, SITE_URL } from '../lib/seo';
 import { whatsappLink } from '../lib/whatsapp';
 import { RoutePath } from '../types';
 
@@ -58,7 +58,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
         <nav aria-label="Você está em" className="text-xs font-bold text-[#6E5A5D] mb-8 flex flex-wrap items-center gap-2">
           <Link to={RoutePath.Home} className="hover:text-primary">Início</Link>
           <span aria-hidden="true">/</span>
-          <Link to={RoutePath.Services} className="hover:text-primary">
+          <Link to={pageHref(RoutePath.Services)} className="hover:text-primary">
             {page.kind === 'servico' ? 'Serviços' : 'Atendimento em casa'}
           </Link>
           <span aria-hidden="true">/</span>
