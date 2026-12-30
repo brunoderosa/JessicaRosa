@@ -34,7 +34,7 @@ const routes = Object.keys(PAGE_META);
 for (const route of routes) {
   let html = withMeta(template, route).replace('<!--app-html-->', () => render(route));
   // Na página inicial, a foto da abertura vem antes de tudo.
-  if (route === '/') html = html.replace('<!-- Google Analytics', '<link rel="preload" as="image" type="image/webp" href="/images/jessica-rosa-fisioterapeuta-recorte.webp" fetchpriority="high" />\n    <!-- Google Analytics');
+  if (route === '/') html = html.replace('<!-- Google Analytics', '<link rel="preload" as="image" type="image/webp" href="/images/jessica-rosa-fisioterapeuta-abertura.webp" imagesrcset="/images/jessica-rosa-fisioterapeuta-abertura-900.webp 900w, /images/jessica-rosa-fisioterapeuta-abertura.webp 1500w" imagesizes="(max-width: 699px) 300px, 54vw" fetchpriority="high" />\n    <!-- Google Analytics');
   const outDir = route === '/' ? dist : path.join(dist, route);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);

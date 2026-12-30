@@ -1,5 +1,6 @@
 import React from 'react';
 import { Chamada, LinhaLink, Perguntas, Reembolso } from '../components/Blocos';
+import Foto from '../components/Foto';
 import { CONTACT_INFO } from '../constants';
 import { pageHref, SITE_URL } from '../lib/seo';
 import { whatsappLink } from '../lib/whatsapp';
@@ -79,9 +80,16 @@ const HowItWorks: React.FC = () => (
   <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <section className="pag">
-      <span className="olho">Atendimento em casa</span>
-      <h1>Como funciona <em>o atendimento</em></h1>
-      <p className="intro">Do primeiro contato às sessões na sua casa: tudo o que você precisa saber antes de agendar.</p>
+      <div className="duo comfoto">
+        <div>
+          <span className="olho">Atendimento em casa</span>
+          <h1>Como funciona <em>o atendimento</em></h1>
+          <p className="intro">Do primeiro contato às sessões na sua casa: tudo o que você precisa saber antes de agendar.</p>
+        </div>
+        <div className="foto p32">
+          <Foto src="/images/jessica-rosa-planejando-atendimento.webp" width={1400} height={933} principal alt="Jessica Rosa sorrindo à mesa, escrevendo em um caderno" />
+        </div>
+      </div>
       <ol className="passos4">
         {STEPS.map((s) => <li key={s.title}><h2>{s.title}</h2><p>{s.text}</p></li>)}
       </ol>

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BotaoWhats, LinhaLink, Perguntas, Reembolso } from '../components/Blocos';
+import Depoimentos from '../components/Depoimentos';
 import Foto from '../components/Foto';
 import { Seta } from '../components/Icones';
 import LazyVideo from '../components/LazyVideo';
@@ -11,7 +12,6 @@ import { NEIGHBORHOOD_LANDINGS } from '../lib/landing';
 import { whatsappDaPagina } from '../lib/mensagens';
 import { pageHref } from '../lib/seo';
 import { RoutePath } from '../types';
-import { GOOGLE_REVIEWS } from './Reviews';
 
 // Vila da Saúde fica na página "Saúde e Bosque da Saúde"
 const PAGINA_VIZINHA: Record<string, string> = { 'Vila da Saúde': '/fisioterapia-domiciliar-saude' };
@@ -49,7 +49,6 @@ const DUVIDAS = [
 ];
 
 const FRASE = 'Meu objetivo não é apenas tratar uma dor, mas devolver a liberdade do movimento a cada paciente.';
-const ORDEM_AVALIACOES = [4, 1, 0, 2, 3, 5];
 const atraso = (i: number) => ({ '--i': i }) as React.CSSProperties;
 
 const Home: React.FC = () => {
@@ -71,7 +70,7 @@ const Home: React.FC = () => {
 
   return (
     <>
-      {/* Abertura. Para trocar a foto: recorte sem fundo, da cabeça ao quadril, com cerca de 530x1180 (WebP). */}
+      {/* Abertura. Para trocar a foto: imagem de 1500 px e outra de 900 px, com parede clara no tom do site e a pessoa no centro. */}
       <section className="hero" id="inicio">
         <div className="abre">
           <p className="nome" id="nm">Jessica Rosa</p>
@@ -85,7 +84,7 @@ const Home: React.FC = () => {
           </p>
         </div>
         <div className="pessoa">
-          <img id="ps" src="/images/jessica-rosa-fisioterapeuta-recorte.webp" width={470} height={1224} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+          <img id="ps" src="/images/jessica-rosa-fisioterapeuta-abertura.webp" srcSet="/images/jessica-rosa-fisioterapeuta-abertura-900.webp 900w, /images/jessica-rosa-fisioterapeuta-abertura.webp 1500w" sizes="(max-width: 699px) 300px, 54vw" width={1500} height={1667} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo de braços cruzados, de jaleco branco" />
         </div>
       </section>
 
@@ -116,7 +115,7 @@ const Home: React.FC = () => {
       <section id="quem-sou">
         <div className="dois">
           <div className="moldura r">
-            <img src="/images/jessica-rosa-fisioterapeuta-jaleco.webp" width={733} height={900} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+            <img src="/images/jessica-rosa-fisioterapeuta-de-perto.webp" width={960} height={1201} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
           </div>
           <div className="r">
             <h2 className="sou">Jessica Rosa, <em>fisioterapeuta em casa.</em></h2>
@@ -160,28 +159,7 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      <section className="aval" id="avaliacoes">
-        <div className="avt r">
-          <img className="nota" src="/images/nota-5-google.webp" width={720} height={540} loading="lazy" decoding="async" alt="Nota 5,0 no Google, com cinco estrelas" />
-          <div>
-            <h2>O que dizem <em>os pacientes</em></h2>
-            <p>Mais de 50 avaliações no Google, escritas pelos próprios pacientes.</p>
-            <div className="acao">
-              <a className="gg" href={CONTACT_INFO.googleMapsReviewUrl} target="_blank" rel="noopener noreferrer">Ler todas no Google</a>
-              <Link className="lnk" to={pageHref(RoutePath.Reviews)}>Ver a página de avaliações</Link>
-            </div>
-          </div>
-        </div>
-        <ul className="rv" tabIndex={0} aria-label="Avaliações do Google">
-          {ORDEM_AVALIACOES.map((n) => GOOGLE_REVIEWS[n]).map((r, i) => (
-            <li key={r.name} className="r" style={atraso(i % 4)}>
-              <span className="est" aria-hidden="true">★★★★★</span>
-              <span>{r.text}</span>
-              <small>{r.name}<em>avaliação no Google</em></small>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Depoimentos />
 
       <section className="leva" id="como-funciona">
         <div className="lv">
