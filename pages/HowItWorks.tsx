@@ -52,6 +52,10 @@ export const HOW_IT_WORKS_FAQ = [
     a: 'Saúde, Bosque da Saúde, Praça da Árvore, Mirandópolis, Vila Mariana, Vila Clementino, Jabaquara, Cursino, Chácara Inglesa, Vila Gumercindo, Planalto Paulista, Moema e arredores. Para outros bairros, consulte pelo WhatsApp.',
   },
   {
+    q: 'Quanto custa a fisioterapia em casa?',
+    a: 'O valor depende do tipo de atendimento (fisioterapia, Pilates, drenagem ou massagem), da frequência das sessões e do bairro. Me conte pelo WhatsApp o que você precisa e onde mora, e eu passo o valor antes de marcarmos a avaliação. Cada sessão é individual, dura 50 minutos e já inclui o deslocamento e o material que eu levo. O atendimento é particular, com recibo para você pedir reembolso, se o seu plano oferecer.',
+  },
+  {
     q: 'O atendimento é por convênio?',
     a: 'Não. O atendimento é particular. Se o seu plano de saúde reembolsa fisioterapia, você recebe recibo dos atendimentos e pode solicitar o reembolso diretamente ao plano, de acordo com as regras dele.',
   },
