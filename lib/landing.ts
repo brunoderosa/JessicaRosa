@@ -56,7 +56,7 @@ export const LANDING_PAGES: LandingPage[] = [
       alt: 'Imagem ilustrativa: fisioterapeuta dobra o joelho de um paciente deitado no tapete da sala, com parede de tijolos e poltrona amarela ao fundo',
     },
     videos: [
-      { src: '/videos/panturrilha-espuma.mp4', poster: '/videos/panturrilha-espuma.jpg', caption: 'Fortalecimento da panturrilha sobre a espuma, que também treina o equilíbrio.' },
+      { src: '/videos/treino-degrau-espuma.mp4', poster: '/videos/treino-degrau-espuma.jpg', caption: 'Subir e descer do degrau de espuma, para ganhar força e segurança nas escadas.' },
       { src: '/videos/equilibrio-com-cone.mp4', poster: '/videos/equilibrio-com-cone.jpg', caption: 'Equilíbrio com cone, usando o que existe na casa como apoio.' },
     ],
     highlights: ['Avaliação no seu ambiente', 'Plano individual', 'Sem deslocamento para você'],
@@ -317,7 +317,7 @@ export const LANDING_PAGES: LandingPage[] = [
     },
     videos: [
       { src: '/videos/pos-operatorio-caneleira-cone.mp4', poster: '/videos/pos-operatorio-caneleira-cone.jpg', caption: 'Depois da liberação do médico para apoiar o peso: treino com caneleira e cone.' },
-      { src: '/videos/panturrilha-espuma.mp4', poster: '/videos/panturrilha-espuma.jpg', caption: 'Fortalecimento da panturrilha sobre a espuma.' },
+      { src: '/videos/treino-degrau-espuma.mp4', poster: '/videos/treino-degrau-espuma.jpg', caption: 'Subir e descer do degrau de espuma, para voltar a usar escadas com segurança.' },
     ],
     highlights: ['Segue as orientações do cirurgião', 'Sem deslocamento no pós-operatório', 'Treino na sua casa real'],
     sections: [

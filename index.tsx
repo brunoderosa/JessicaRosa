@@ -23,7 +23,7 @@ if (window.location.hash.startsWith('#/')) {
   );
 
   // Páginas pré-renderizadas no build são hidratadas; o 404.html é renderizado do zero.
-  if (rootElement.hasChildNodes()) {
+  if (rootElement.firstElementChild) {
     ReactDOM.hydrateRoot(rootElement, app);
   } else {
     ReactDOM.createRoot(rootElement).render(app);

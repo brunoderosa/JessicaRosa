@@ -1,235 +1,267 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Star, ExternalLink, BadgeCheck, GraduationCap, CalendarDays, Home as HomeIcon } from 'lucide-react';
-import { SERVICES_DATA, CONTACT_INFO, NEIGHBORHOODS } from '../constants';
-import { whatsappLink } from '../lib/whatsapp';
-import { RoutePath } from '../types';
-import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING } from '../lib/landing';
+import { BotaoWhats, LinhaLink, Perguntas, Reembolso } from '../components/Blocos';
+import Foto from '../components/Foto';
+import { Seta } from '../components/Icones';
+import LazyVideo from '../components/LazyVideo';
+import { BotoesRedes, PostsInstagram } from '../components/Redes';
+import { CONTACT_INFO, NEIGHBORHOODS } from '../constants';
+import { BLOG_POSTS, blogPostPath } from '../lib/blog';
+import { NEIGHBORHOOD_LANDINGS } from '../lib/landing';
+import { whatsappDaPagina } from '../lib/mensagens';
 import { pageHref } from '../lib/seo';
+import { RoutePath } from '../types';
+import { GOOGLE_REVIEWS } from './Reviews';
 
 // Vila da Saúde fica na página "Saúde e Bosque da Saúde"
-const NEARBY_PAGE: Record<string, string> = {
-  'Vila da Saúde': '/fisioterapia-domiciliar-saude',
-};
+const PAGINA_VIZINHA: Record<string, string> = { 'Vila da Saúde': '/fisioterapia-domiciliar-saude' };
+const paginaDoBairro = (bairro: string) =>
+  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || p.path === PAGINA_VIZINHA[bairro]);
 
-const neighborhoodPage = (bairro: string) =>
-  NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || p.path === NEARBY_PAGE[bairro]);
-
-const TRUST = [
-  { icon: BadgeCheck, title: 'CREFITO-3 384266-F', text: 'Registro profissional' },
-  { icon: GraduationCap, title: 'Pós em Ortopedia', text: 'e Traumatologia · São Camilo' },
-  { icon: CalendarDays, title: 'Fisioterapeuta desde 2023', text: 'Seg–Sex 7h–20h · Sáb 7h–12h' },
-  { icon: HomeIcon, title: 'Vai até você', text: 'Atendimento individual em casa' },
+const SERVICOS = [
+  { quando: 'Sinto dor', nome: 'Fisioterapia ortopédica', texto: 'Coluna, joelho, ombro e outras dores que atrapalham a rotina.', para: '/fisioterapia-domiciliar/', foto: 'fisioterapia-joelho-em-casa', alt: 'mãos da fisioterapeuta avaliando o joelho de um paciente no sofá' },
+  { quando: 'Fiz uma cirurgia', nome: 'Fisioterapia pós-operatória', texto: 'Reabilitação em casa, seguindo as orientações do seu cirurgião.', para: '/fisioterapia-pos-operatoria/', foto: 'fisioterapia-ortopedica-joelho-tapete-sala', alt: 'fisioterapeuta dobra o joelho de um paciente deitado no tapete da sala' },
+  { quando: 'Cuido de um idoso', nome: 'Fisioterapia para idosos', texto: 'Força, equilíbrio e prevenção de quedas, no ritmo de cada um.', para: '/fisioterapia-para-idosos/', foto: 'exercicio-idoso-faixa-elastica', alt: 'idoso faz exercício com faixa elástica na poltrona de casa' },
+  { quando: 'Quero Pilates', nome: 'Mat Pilates em casa', texto: 'Aulas individuais no solo, para força, flexibilidade e consciência corporal.', para: '/pilates-em-casa/', foto: 'pilates-ponte-com-bola', alt: 'exercício de ponte com bola de Pilates em um terraço' },
+  { quando: 'Estou com inchaço', nome: 'Drenagem linfática', texto: 'Técnica manual, feita na maca portátil que eu levo.', para: '/drenagem-linfatica/', foto: 'drenagem-linfatica', alt: 'drenagem linfática em maca portátil, no quarto do paciente' },
+  { quando: 'Preciso relaxar', nome: 'Massagem relaxante', texto: 'Para aliviar tensões, sem sair de casa.', para: '/servicos/#massagem', foto: 'massagem-relaxante', alt: 'massagem relaxante nas costas, em maca portátil na varanda' },
 ];
 
-const STEPS = [
-  { title: 'Você manda uma mensagem', text: 'Pelo WhatsApp, conte o que está sentindo, seu bairro e os horários em que pode ser atendido.' },
-  { title: 'Avaliação na sua casa', text: 'Jessica avalia seus movimentos no seu ambiente e define com você os objetivos.' },
-  { title: 'Plano e acompanhamento', text: 'Sessões individuais, com orientações para os outros dias e o plano revisto conforme a evolução.' },
+const VIDEOS = [
+  { arquivo: 'treino-degrau-espuma', legenda: 'Subir e descer do degrau de espuma, para ganhar força e segurança nas escadas.' },
+  { arquivo: 'equilibrio-com-cone', legenda: 'Treino de equilíbrio com cone, apoiado no móvel da sala.' },
+  { arquivo: 'alcance-cones-argolas', legenda: 'Alcance com cones e argolas, em pé, no meio da sala.' },
+  { arquivo: 'pos-operatorio-caneleira-cone', legenda: 'Depois da liberação do médico para apoiar o peso: caneleira e cone.' },
 ];
+
+const PASSOS = [
+  { titulo: 'Você manda uma mensagem', texto: 'Conte pelo WhatsApp o que está sentindo e o seu bairro. Você já fica sabendo o valor antes de marcar.' },
+  { titulo: 'Avaliação na sua casa', texto: 'Basta um espaço livre do tamanho de um tapete. Avalio seus movimentos e definimos juntos os objetivos.' },
+  { titulo: 'Plano e acompanhamento', texto: 'Eu levo o material para cada sessão, e o plano é revisto conforme a sua evolução.' },
+];
+
+const DUVIDAS = [
+  { q: 'Quanto custa?', a: 'O valor depende do tipo de atendimento, da frequência das sessões e do bairro. Me conte pelo WhatsApp o que você precisa e onde mora, e eu passo o valor antes de marcarmos a avaliação. O deslocamento e o material já estão incluídos.' },
+  { q: 'O que eu preciso ter em casa?', a: 'Só um espaço livre do tamanho de um tapete de yoga, com um pouco de folga em volta. Para a drenagem e a massagem, um espaço para a maca portátil.' },
+  { q: 'O atendimento é por convênio?', a: 'Não, é particular. Se o seu plano reembolsa fisioterapia, você recebe recibo e pode pedir o reembolso, de acordo com as regras dele.' },
+  { q: 'Preciso de pedido médico?', a: 'Não é obrigatório para fazer a avaliação. Se você tiver pedido, laudos ou exames, separe para a primeira sessão. Alguns planos exigem o pedido para reembolsar.' },
+  { q: 'E se eu precisar desmarcar?', a: 'Avise pelo WhatsApp com a maior antecedência possível, para remarcarmos.' },
+];
+
+const FRASE = 'Meu objetivo não é apenas tratar uma dor, mas devolver a liberdade do movimento a cada paciente.';
+const ORDEM_AVALIACOES = [4, 1, 0, 2, 3, 5];
+const atraso = (i: number) => ({ '--i': i }) as React.CSSProperties;
 
 const Home: React.FC = () => {
-  const whatsappHref = whatsappLink('Olá Jessica! Vi seu site e gostaria de mais informações sobre o atendimento de fisioterapia em casa.');
+  const wa = whatsappDaPagina(RoutePath.Home);
 
-  const featuredServices = SERVICES_DATA.slice(0, 3);
+  useEffect(() => {
+    let parar: (() => void) | undefined;
+    let saiu = false;
+    const avisar = (id: string) => window.dispatchEvent(new CustomEvent('etapa', { detail: id }));
+    import('../lib/cenas').then(({ iniciarCenas }) => {
+      if (!saiu) parar = iniciarCenas(avisar);
+    });
+    return () => {
+      saiu = true;
+      parar?.();
+      avisar('');
+    };
+  }, []);
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="hero-gradient pt-28 md:pt-36 pb-12 md:pb-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div className="lg:col-span-5 lg:order-2">
-            <div className="relative max-w-sm sm:max-w-md mx-auto lg:max-w-none">
-              <div className="aspect-[4/3] sm:aspect-[4/4] lg:aspect-[4/5] rounded-[1.75rem] overflow-hidden shadow-[0_30px_60px_-25px_rgba(120,60,70,0.45)]">
-                {/* No celular a foto aparece cortada em 4:3: versão já recortada e mais leve */}
-                <picture>
-                  <source media="(max-width: 639px)" srcSet="/images/jessica-rosa-fisioterapeuta-celular.webp" width={768} height={576} />
-                  <img
-                    src="/images/jessica-rosa-fisioterapeuta.webp" width={853} height={1280}
-                    alt="Jessica Rosa, fisioterapeuta"
-                    fetchPriority="high"
-                    className="w-full h-full object-cover object-[50%_15%]"
-                  />
-                </picture>
-              </div>
-              <div className="hidden sm:flex absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl px-5 py-4 items-center gap-3">
-                <BadgeCheck size={26} className="text-primary" aria-hidden="true" />
-                <div className="leading-tight">
-                  <p className="font-bold text-[#2D1A1E]">CREFITO-3</p>
-                  <p className="text-sm text-[#6E5A5D]">384266-F</p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <>
+      {/* Abertura. Para trocar a foto: recorte sem fundo, da cabeça ao quadril, com cerca de 530x1180 (WebP). */}
+      <section className="hero" id="inicio">
+        <div className="abre">
+          <p className="nome" id="nm">Jessica Rosa</p>
+          <span className="olho">Fisioterapia em casa · Zona Sul de São Paulo</span>
+          <h1>Fisioterapia e Pilates <em>no conforto da sua casa.</em></h1>
+          <p className="apoio">Fisioterapia, Mat Pilates e Terapias Manuais com a fisioterapeuta Jessica Rosa, na Saúde, Vila Mariana, Jabaquara e região.</p>
+          <BotaoWhats href={wa} id="cta-abertura">Agendar pelo WhatsApp</BotaoWhats>
+          <p className="prova">
+            <span className="est" aria-hidden="true">★★★★★</span>
+            <span><Link className="lnk" to={pageHref(RoutePath.Reviews)}>5,0 no Google</Link>, com mais de 50 avaliações</span>
+          </p>
+        </div>
+        <div className="pessoa">
+          <img id="ps" src="/images/jessica-rosa-fisioterapeuta-recorte.webp" width={470} height={1224} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+        </div>
+      </section>
 
-          <div className="lg:col-span-7 lg:order-1">
-            <span className="inline-block bg-rose-light text-primary font-semibold text-sm px-4 py-2 rounded-full">
-              Fisioterapia em casa · Zona Sul de SP
-            </span>
-            <h1 className="mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4rem] text-[#2D1A1E] text-balance">
-              Fisioterapia e Pilates <em className="text-primary">no conforto da sua casa.</em>
-            </h1>
-            <p className="mt-6 text-lg md:text-xl text-[#6E5A5D] leading-relaxed max-w-xl">
-              <strong className="text-[#3D2B2E] font-semibold">Fisioterapia</strong>, <strong className="text-[#3D2B2E] font-semibold">Mat Pilates</strong> e <strong className="text-[#3D2B2E] font-semibold">Terapias Manuais</strong> com a fisioterapeuta Jessica Rosa, na Saúde, Vila Mariana, Jabaquara e região.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa justify-center">
-                <MessageCircle size={22} aria-hidden="true" /> Agendar avaliação
-              </a>
-              <Link to={pageHref(RoutePath.Services)} className="btn-outline justify-center">
-                Ver serviços
+      <section className="serv" id="servicos">
+        <div className="cab r">
+          <div>
+            <h2>Como posso <em>te ajudar?</em></h2>
+            <p>Sessões individuais de 50 minutos, na sua casa e planejadas para a sua rotina.</p>
+          </div>
+          <LinhaLink para={pageHref(RoutePath.Services)}>Ver todos os serviços</LinhaLink>
+        </div>
+        <ul className="cards">
+          {SERVICOS.map((s, i) => (
+            <li key={s.nome} className="r" style={atraso(i % 3)}>
+              <Link className="card" to={s.para}>
+                <i><Foto src={`/images/${s.foto}.webp`} alt={`Imagem ilustrativa: ${s.alt}`} width={800} height={600} pequena /></i>
+                <div><small>{s.quando}</small><h3>{s.nome}</h3><p>{s.texto}</p><b>Saiba mais<Seta /></b></div>
               </Link>
-            </div>
-            <Link to={pageHref(RoutePath.Reviews)} className="mt-6 inline-flex items-center gap-2 text-[#6E5A5D] hover:text-primary transition-colors">
-              <span className="text-[#E0A800] tracking-[0.1em]" aria-hidden="true">★★★★★</span>
-              <span><strong className="text-[#3D2B2E]">5,0 no Google</strong> · mais de 50 avaliações</span>
-            </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="duvida">
+          <p>Não sabe qual é o seu caso? Me conte o que está sentindo.</p>
+          <BotaoWhats href={wa}>Falar com a Jessica</BotaoWhats>
+        </div>
+      </section>
+
+      <section id="quem-sou">
+        <div className="dois">
+          <div className="moldura r">
+            <img src="/images/jessica-rosa-fisioterapeuta-jaleco.webp" width={733} height={900} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+          </div>
+          <div className="r">
+            <h2 className="sou">Jessica Rosa, <em>fisioterapeuta em casa.</em></h2>
+            <blockquote className="cita">“Acredito que o verdadeiro movimento começa quando o paciente se sente compreendido em sua totalidade.”</blockquote>
+            <p>Escolhi a fisioterapia para acompanhar de perto a evolução de cada pessoa: o primeiro passo sem muleta, a escada subida sem medo, a dor que deixa de mandar na rotina.</p>
+            <p>E escolhi atender em casa porque, para quem acabou de operar, está com dor ou tem dificuldade para sair, o deslocamento já é um obstáculo.</p>
+            <ul className="fatos">
+              <li><b>Pós-graduada pela São Camilo</b>Ortopedia e Traumatologia</li>
+              <li><b>Fisioterapeuta desde 2023</b>CREFITO-3 <span style={{ whiteSpace: 'nowrap' }}>384266-F</span></li>
+              <li><b>Pilates certificado</b>Mat Pilates, no solo</li>
+              <li><b>Recibo para reembolso</b>Atendimento particular</li>
+            </ul>
+            <div className="txtlinks"><Link to={pageHref(RoutePath.About)}>Conheça a Jessica <Seta /></Link></div>
           </div>
         </div>
       </section>
 
-      {/* Faixa de confiança */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 -mt-2 mb-20 md:mb-28">
-        <ul className="reveal bg-white rounded-[1.5rem] shadow-[0_15px_40px_-25px_rgba(120,60,70,0.45)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 p-6 md:p-8">
-          {TRUST.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex items-start gap-3">
-              <span className="shrink-0 w-10 h-10 rounded-full bg-rose-light text-primary flex items-center justify-center">
-                <Icon size={20} aria-hidden="true" />
-              </span>
-              <span className="leading-snug">
-                <strong className="block text-[#2D1A1E] font-semibold">{title}</strong>
-                <span className="text-sm text-[#6E5A5D]">{text}</span>
-              </span>
+      <section className="flor">
+        <div className="trilho" id="tf">
+          <div className="gruda">
+            <div>
+              <blockquote className="frase" id="frase">
+                {FRASE.split(' ').map((p, i) => <React.Fragment key={i}><span>{p}</span> </React.Fragment>)}
+              </blockquote>
+              <p>Jessica Rosa, {CONTACT_INFO.crefito}</p>
+            </div>
+            <div className="l3" id="l3" role="img" aria-label="O logo da Jessica Rosa se desenhando: o caule vira o aro e a rosa aparece dentro" />
+          </div>
+        </div>
+      </section>
+
+      <section className="mov" id="na-pratica">
+        <div className="cab r"><h2>Na <em>prática</em></h2><p>Atendimentos reais, na casa dos pacientes.</p></div>
+        <div className="clips">
+          {VIDEOS.map((v, i) => (
+            <figure key={v.arquivo} className="r" style={atraso(i)}>
+              <div><LazyVideo src={`/videos/${v.arquivo}.mp4`} poster={`/videos/${v.arquivo}.jpg`} label={v.legenda} /></div>
+              <figcaption>{v.legenda}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="aval" id="avaliacoes">
+        <div className="avt r">
+          <img className="nota" src="/images/nota-5-google.webp" width={720} height={540} loading="lazy" decoding="async" alt="Nota 5,0 no Google, com cinco estrelas" />
+          <div>
+            <h2>O que dizem <em>os pacientes</em></h2>
+            <p>Mais de 50 avaliações no Google, escritas pelos próprios pacientes.</p>
+            <div className="acao">
+              <a className="gg" href={CONTACT_INFO.googleMapsReviewUrl} target="_blank" rel="noopener noreferrer">Ler todas no Google</a>
+              <Link className="lnk" to={pageHref(RoutePath.Reviews)}>Ver a página de avaliações</Link>
+            </div>
+          </div>
+        </div>
+        <ul className="rv" tabIndex={0} aria-label="Avaliações do Google">
+          {ORDEM_AVALIACOES.map((n) => GOOGLE_REVIEWS[n]).map((r, i) => (
+            <li key={r.name} className="r" style={atraso(i % 4)}>
+              <span className="est" aria-hidden="true">★★★★★</span>
+              <span>{r.text}</span>
+              <small>{r.name}<em>avaliação no Google</em></small>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Sobre */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 mb-20 md:mb-28">
-        <div className="reveal grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="leva" id="como-funciona">
+        <div className="lv">
+          <div className="r">
+            <h2>Como <em>funciona</em></h2>
+            <p className="simples">Simples, sem deslocamento e sem sala de espera.</p>
+            <ol className="fases" id="passos">
+              {PASSOS.map((p) => <li key={p.titulo}><b>{p.titulo}</b><p>{p.texto}</p></li>)}
+            </ol>
+          </div>
+          <canvas id="tap" role="img" aria-label="Um tapete de Pilates se desenrola e recebe cones, espuma, rolo, bola e halter" />
+        </div>
+      </section>
+
+      <section className="faqh">
+        <div className="duv">
+          <div className="lado r">
+            <h2>Dúvidas <em>comuns</em></h2>
+            <Reembolso />
+            <div className="txtlinks"><Link to={pageHref(RoutePath.HowItWorks)}>Ver todas as dúvidas <Seta /></Link></div>
+          </div>
+          <Perguntas itens={DUVIDAS} primeiraAberta />
+        </div>
+      </section>
+
+      <section id="blog" className="blog">
+        <div className="cab r">
           <div>
-            <p className="eyebrow">Sobre a especialista</p>
-            <h2 className="text-4xl md:text-5xl text-[#2D1A1E] leading-tight">
-              Dra. <em className="text-primary">Jessica Rosa</em>
-            </h2>
-            <p className="mt-5 text-lg text-[#6E5A5D] leading-relaxed">
-              Fisioterapeuta desde 2023, pós-graduada em Ortopedia e Traumatologia pela São Camilo, com prática clínica desde o estágio. Transformo o cuidado tradicional em uma experiência personalizada de <strong className="text-[#3D2B2E]">reabilitação e bem-estar.</strong>
-            </p>
-            <Link to={pageHref(RoutePath.About)} className="mt-6 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
-              Conheça a Jessica <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <h2>Dicas de fisioterapia <br />e <em>Pilates em casa</em></h2>
+            <p>Textos curtos para você entender melhor o seu corpo e se cuidar no dia a dia.</p>
           </div>
-          <blockquote className="bg-rose-light rounded-[1.75rem] p-8 md:p-10">
-            <p className="font-serif italic text-2xl md:text-3xl text-[#2D1A1E] leading-snug">
-              "Meu objetivo não é apenas tratar uma dor, mas devolver a liberdade do movimento a cada paciente."
-            </p>
-            <footer className="mt-5 text-[#6E5A5D] font-semibold">Jessica Rosa · Fisioterapeuta</footer>
-          </blockquote>
+          <LinhaLink para={pageHref(RoutePath.Blog)}>Ver todos os textos</LinhaLink>
         </div>
-      </section>
-
-      {/* Serviços */}
-      <section className="bg-rose-soft py-20 md:py-28">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="reveal flex flex-col md:flex-row justify-between md:items-end gap-4 mb-10">
-            <div>
-              <p className="eyebrow">Especialidades</p>
-              <h2 className="text-4xl md:text-5xl text-[#2D1A1E] leading-tight">Como posso te ajudar</h2>
-              <p className="mt-3 text-lg text-[#6E5A5D]">Tratamentos individuais, planejados para a sua rotina.</p>
-            </div>
-            <Link to={pageHref(RoutePath.Services)} className="btn-outline self-start md:self-auto">
-              Ver todos os serviços <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredServices.map((service) => (
-              <Link
-                key={service.id}
-                to={pageHref(SERVICE_ID_TO_LANDING[service.id])}
-                className="reveal card-lift group bg-white rounded-[1.5rem] p-3 pb-6 flex flex-col"
-              >
-                <div className="aspect-[4/3] overflow-hidden rounded-[1.1rem]">
-                  <img src={service.cardImage ?? service.image} alt={service.cardImageAlt ?? service.imageAlt} width={1200} height={900} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-                <h3 className="mt-5 mx-3 text-2xl text-[#2D1A1E] group-hover:text-primary transition-colors">{service.title}</h3>
-                <p className="mt-2 mx-3 text-[#6E5A5D] leading-relaxed">{service.description}</p>
-                <span className="mt-4 mx-3 inline-flex items-center gap-2 text-primary font-semibold">
-                  Saiba mais <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </span>
+        <ul className="posts">
+          {BLOG_POSTS.slice(0, 4).map((p, i) => (
+            <li key={p.slug} className="r" style={atraso(i % 2)}>
+              <Link className="card" to={`${blogPostPath(p.slug)}/`}>
+                <i><Foto src={p.image.src} alt={p.image.alt} width={1000} height={563} pequena /></i>
+                <div><small>{p.category}<span>{p.readingMinutes} min de leitura</span></small><h3>{p.h1}</h3><p>{p.excerpt}</p><b>Ler artigo<Seta /></b></div>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Como funciona */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
-        <div className="reveal mb-10">
-          <p className="eyebrow">Passo a passo</p>
-          <h2 className="text-4xl md:text-5xl text-[#2D1A1E] leading-tight">Como funciona</h2>
-          <p className="mt-3 text-lg text-[#6E5A5D]">Simples, sem deslocamento e sem sala de espera.</p>
-        </div>
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="reveal">
-              <span className="w-11 h-11 rounded-full bg-rose-light text-primary font-bold flex items-center justify-center">{i + 1}</span>
-              <h3 className="mt-4 text-xl font-sans font-semibold tracking-normal text-[#2D1A1E]">{s.title}</h3>
-              <p className="mt-2 text-[#6E5A5D] leading-relaxed">{s.text}</p>
             </li>
           ))}
-        </ol>
-        <Link to={pageHref(RoutePath.HowItWorks)} className="reveal mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
-          Ver detalhes e dúvidas frequentes <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        </ul>
       </section>
 
-      {/* Google + região */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 md:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
-          <div className="reveal card-lift lg:col-span-2 bg-white rounded-[1.75rem] p-8 md:p-10 shadow-[0_15px_40px_-25px_rgba(120,60,70,0.45)] flex flex-col">
-            <Star size={30} className="text-[#E0A800]" fill="currentColor" aria-hidden="true" />
-            <p className="mt-4 font-serif text-6xl text-[#2D1A1E] leading-none">5,0</p>
-            <p className="mt-2 text-[#6E5A5D] font-semibold">Mais de 50 avaliações no Google</p>
-            <p className="mt-4 text-[#6E5A5D] leading-relaxed flex-grow">Veja o que os pacientes contam sobre o atendimento, escrito por eles no perfil do Google.</p>
-            <div className="mt-6 flex flex-col sm:flex-row lg:flex-col gap-3">
-              <Link to={pageHref(RoutePath.Reviews)} className="btn-dark justify-center">Ver avaliações</Link>
-              <a href={CONTACT_INFO.googleMapsReviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-primary font-semibold py-2">
-                Abrir no Google <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            </div>
+      <section className="redesec">
+        <div className="cab r">
+          <div>
+            <h2>Me acompanhe <em>nas redes</em></h2>
+            <p>Dicas de exercícios e um pouco do dia a dia dos atendimentos.</p>
           </div>
+          <BotoesRedes />
+        </div>
+        <PostsInstagram />
+      </section>
 
-          <div className="reveal lg:col-span-3 bg-dark text-white rounded-[1.75rem] p-8 md:p-10 flex flex-col gap-6">
-            <div>
-              <p className="text-[#E9C4CB] font-semibold">Bairros atendidos</p>
-              <h2 className="mt-1 text-3xl md:text-4xl leading-tight">Atendo perto de você</h2>
-            </div>
-            <ul className="flex flex-wrap gap-2">
-              {NEIGHBORHOODS.map((bairro) => {
-                const page = neighborhoodPage(bairro);
-                return (
-                  <li key={bairro}>
-                    {page ? (
-                      <Link to={`${page.path}/`} className="inline-block px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-semibold hover:bg-white/20 transition-colors">{bairro}</Link>
-                    ) : (
-                      <span className="inline-block px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-semibold">{bairro}</span>
-                    )}
-                  </li>
-                );
+      <section className="fim" id="contato">
+        <div className="dois">
+          <div className="r">
+            <h2>Atendo <em>perto de você</em></h2>
+            <p>Atendo a partir da Praça da Árvore. Mora em outro bairro? Consulte pelo WhatsApp.</p>
+            <ul className="bai">
+              {NEIGHBORHOODS.map((b) => {
+                const pagina = paginaDoBairro(b);
+                return <li key={b}>{pagina ? <Link to={`${pagina.path}/`}>{b}</Link> : <span>{b}</span>}</li>;
               })}
             </ul>
-            <div className="mt-auto flex flex-col sm:flex-row sm:items-center gap-4">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa justify-center">
-                <MessageCircle size={22} aria-hidden="true" /> Agendar pelo WhatsApp
-              </a>
-              <span className="text-white/75 text-sm">Mora em outro bairro? Consulte pelo WhatsApp.</span>
-            </div>
           </div>
+          <canvas id="maca" role="img" aria-label="Maca portátil" />
+        </div>
+        <div className="cta r">
+          <div>
+            <h2>Vamos marcar <em>sua avaliação?</em></h2>
+            <p>Segunda a sexta, das 7h às 20h. Sábado, das 7h às 12h. As mensagens são respondidas todos os dias.</p>
+            <div className="txtlinks"><Link to={pageHref(RoutePath.Contact)}>Prefere preencher uma ficha? <Seta /></Link></div>
+          </div>
+          <BotaoWhats href={wa}>(11) 99250-1384</BotaoWhats>
         </div>
       </section>
-    </div>
+    </>
   );
 };
 
