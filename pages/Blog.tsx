@@ -25,10 +25,10 @@ const Blog: React.FC = () => (
   <div className="pt-28 md:pt-32 pb-16 bg-white">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <div className="max-w-6xl mx-auto px-5 sm:px-8">
-      <nav aria-label="Você está em" className="text-xs font-bold text-[#5C5758] mb-8 flex flex-wrap items-center gap-2">
+      <nav aria-label="Você está em" className="text-xs font-bold text-[#6E5A5D] mb-8 flex flex-wrap items-center gap-2">
         <Link to={RoutePath.Home} className="hover:text-primary">Início</Link>
         <span aria-hidden="true">/</span>
-        <span className="text-[#242122]">Blog</span>
+        <span className="text-[#2D1A1E]">Blog</span>
       </nav>
 
       <header className="max-w-3xl mb-12 space-y-5">
@@ -36,10 +36,10 @@ const Blog: React.FC = () => (
           <BookOpen size={16} />
           <span>Blog</span>
         </div>
-        <h1 className="text-4xl md:text-6xl font-bold text-[#242122] leading-[1.02] tracking-tight font-serif text-balance">
+        <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[1.02] tracking-tight font-serif text-balance">
           Dicas de fisioterapia e <span className="text-primary italic">Pilates em casa</span>
         </h1>
-        <p className="text-lg text-[#5C5758] leading-relaxed">
+        <p className="text-lg text-[#6E5A5D] leading-relaxed">
           Textos curtos para você entender melhor o seu corpo e se cuidar no dia a dia. As orientações são gerais e não
           substituem uma avaliação individual.
         </p>
@@ -50,7 +50,7 @@ const Blog: React.FC = () => (
           <Link
             key={p.slug}
             to={`${blogPostPath(p.slug)}/`}
-            className="group card-lift bg-white rounded border border-primary/10 shadow-sm overflow-hidden flex flex-col"
+            className="group card-lift bg-white rounded-[1.5rem] border border-primary/10 shadow-sm overflow-hidden flex flex-col"
           >
             <div className="aspect-[16/10] overflow-hidden bg-rose-soft">
               <img
@@ -64,14 +64,14 @@ const Blog: React.FC = () => (
               />
             </div>
             <div className="p-7 flex flex-col gap-3 flex-grow">
-              <div className="flex flex-wrap items-center gap-3 text-[13px] font-bold text-[#5C5758]">
+              <div className="flex flex-wrap items-center gap-3 text-[13px] font-bold text-[#6E5A5D]">
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary">{p.category}</span>
                 <span className="inline-flex items-center gap-1"><Clock size={14} /> {p.readingMinutes} min de leitura</span>
               </div>
-              <h2 className="text-2xl font-bold font-serif text-[#242122] leading-tight group-hover:text-primary transition-colors">
+              <h2 className="text-2xl font-bold font-serif text-[#2D1A1E] leading-tight group-hover:text-primary transition-colors">
                 {p.h1}
               </h2>
-              <p className="text-[#5C5758] text-[15px] leading-relaxed flex-grow">{p.excerpt}</p>
+              <p className="text-[#6E5A5D] text-[15px] leading-relaxed flex-grow">{p.excerpt}</p>
               <span className="inline-flex items-center gap-2 text-primary font-bold text-[15px] pt-1">
                 Ler artigo <ArrowRight size={16} />
               </span>

@@ -7,7 +7,7 @@ const ROSE_LINE_PATH =
 
 export const RoseLine: React.FC<{ className?: string; color?: string }> = ({ className = 'h-12 w-auto', color = '#A95E6C' }) => (
   <svg viewBox="0 0 303 636" className={className} aria-hidden="true" focusable="false">
-    <path d={ROSE_LINE_PATH} fill={color} fillRule="evenodd" />
+    <path d={ROSE_LINE_PATH} fill={color} stroke={color} strokeWidth={0} pathLength={1} fillRule="evenodd" />
   </svg>
 );
 
@@ -18,7 +18,7 @@ const LogoFull: React.FC<{ dark?: boolean; size?: 'sm' | 'md' }> = ({ dark = fal
     <span className="flex items-center gap-2.5">
       <RoseLine className={big ? 'h-16 w-auto shrink-0' : 'h-11 md:h-14 w-auto shrink-0'} color={dark ? '#E9C4CB' : '#A95E6C'} />
       <span className="flex flex-col">
-        <span className={`logo-name leading-none ${big ? 'text-3xl' : 'text-[1.4rem] md:text-[1.7rem]'} ${dark ? 'text-white' : 'text-[#242122]'}`}>
+        <span className={`font-serif leading-none ${big ? 'text-3xl' : 'text-[1.4rem] md:text-[1.7rem]'} ${dark ? 'text-white' : 'text-[#2D1A1E]'}`}>
           Jessica Rosa
         </span>
         <span className={`mt-1.5 text-[11px] md:text-xs font-semibold tracking-[0.28em] ${dark ? 'text-[#E9C4CB]' : 'text-primary'}`}>

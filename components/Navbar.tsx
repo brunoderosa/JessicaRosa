@@ -34,8 +34,8 @@ const Navbar: React.FC = () => {
 
 
   return (
-    <nav className={`fixed w-full z-50 bg-white py-3 border-b transition-colors duration-300 ${scrolled || isOpen ? 'border-[#E3E0DE]' : 'border-transparent'}`}>
-      <div className="max-w-6xl mx-auto px-5">
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'py-3 glass shadow-sm' : 'py-5 md:py-6 bg-transparent'}`}>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex justify-between items-center">
           <Link to="/" aria-label="Jessica Rosa, fisioterapeuta - início">
             <LogoFull />
@@ -47,8 +47,8 @@ const Navbar: React.FC = () => {
               <Link
                 key={item.path}
                 to={pageHref(item.path)}
-                className={`text-[15px] font-semibold transition-colors hover:text-[#242122] ${
-                  isActive(item.path) ? 'text-[#242122]' : 'text-[#5C5758]'
+                className={`text-[15px] font-semibold transition-all hover:text-primary ${
+                  isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
                 }`}
               >
                 {item.label}
@@ -58,14 +58,14 @@ const Navbar: React.FC = () => {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-dark text-white px-5 py-2.5 rounded-full font-semibold text-[15px] hover:opacity-85 transition-opacity"
+              className="bg-dark text-white px-5 py-2.5 rounded-full font-semibold text-[15px] hover:bg-primary transition-all"
             >
               Agendar avaliação
             </a>
           </div>
 
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-[#242122] p-2 -mr-2" aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isOpen}>
+            <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2" aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isOpen}>
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -74,14 +74,14 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white py-6 px-5 space-y-5">
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 py-8 px-8 space-y-6 shadow-2xl animate-in slide-in-from-top duration-300">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={pageHref(item.path)}
               onClick={() => setIsOpen(false)}
-              className={`block text-xl font-semibold ${
-                isActive(item.path) ? 'text-[#242122]' : 'text-[#5C5758]'
+              className={`block text-2xl font-bold ${
+                isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
               }`}
             >
               {item.label}
@@ -91,7 +91,7 @@ const Navbar: React.FC = () => {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="block w-full bg-dark text-white py-4 rounded text-center font-semibold text-lg"
+            className="block w-full bg-primary text-white py-5 rounded-2xl text-center font-bold text-lg"
           >
             Fazer Agendamento
           </a>
