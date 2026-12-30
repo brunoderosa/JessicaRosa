@@ -94,6 +94,10 @@ export const LANDING_PAGES: LandingPage[] = [
         a: 'Não. Basta um espaço livre para se movimentar. Eu levo o material necessário para cada sessão.',
       },
       {
+        q: 'Quanto custa a fisioterapia em casa?',
+        a: 'O valor depende do tipo de atendimento (fisioterapia, Pilates, drenagem ou massagem), da frequência das sessões e do bairro. Me conte pelo WhatsApp o que você precisa e onde mora, e eu passo o valor antes de marcarmos a avaliação. Cada sessão é individual, dura 50 minutos e já inclui o deslocamento e o material que eu levo. O atendimento é particular, com recibo para você pedir reembolso, se o seu plano oferecer.',
+      },
+      {
         q: 'O atendimento é por convênio?',
         a: 'O atendimento é particular, e você recebe recibo dos atendimentos. Se o seu plano de saúde oferece reembolso para fisioterapia, é só apresentar o recibo conforme as regras dele.',
       },
