@@ -33,13 +33,13 @@ const About: React.FC = () => (
         </div>
         <div className="foto p45">
           <img
-            src="/images/jessica-rosa-fisioterapeuta.webp"
-            srcSet="/images/jessica-rosa-fisioterapeuta-640.webp 640w, /images/jessica-rosa-fisioterapeuta.webp 853w"
+            src="/images/jessica-rosa-fisioterapeuta-abertura.webp"
+            srcSet="/images/jessica-rosa-fisioterapeuta-abertura-900.webp 900w, /images/jessica-rosa-fisioterapeuta-abertura.webp 1500w"
             sizes="(max-width: 900px) 92vw, 540px"
-            width={853}
-            height={1280}
+            width={1500}
+            height={1667}
             fetchPriority="high"
-            alt="Jessica Rosa, fisioterapeuta"
+            alt="Jessica Rosa, fisioterapeuta, sorrindo de braços cruzados, de jaleco branco"
           />
         </div>
       </div>

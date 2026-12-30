@@ -138,7 +138,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
             <h2>Perguntas <em>frequentes</em></h2>
             <Reembolso />
           </div>
-          <Perguntas itens={page.faq} primeiraAberta />
+          <Perguntas itens={page.faq} />
         </div>
       </section>
 

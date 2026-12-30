@@ -102,7 +102,7 @@ const HowItWorks: React.FC = () => (
           <Reembolso />
           <div className="mais"><LinhaLink para={pageHref(RoutePath.Services)}>Ver serviços</LinhaLink></div>
         </div>
-        <Perguntas itens={HOW_IT_WORKS_FAQ} primeiraAberta />
+        <Perguntas itens={HOW_IT_WORKS_FAQ} />
       </div>
     </section>
 

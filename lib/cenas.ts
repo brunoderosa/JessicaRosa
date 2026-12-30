@@ -11,7 +11,7 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const alvos=['servicos','quem-sou','na-pratica','avaliacoes','como-funciona','blog','contato'].map($);
 let at=-2;const marca=()=>{let k=-1,m=-1e9;alvos.forEach((s,i)=>{const t=s.getBoundingClientRect().top-innerHeight*.45;if(t<=0&&t>m){m=t;k=i}});if(k==at)return;at=k;aoMudarEtapa(k<0?'':alvos[k].id)};
 // no celular, a barra do WhatsApp some enquanto um botão igual a ela está na tela (na abertura e no fim)
-const botoes=new Set();const vb=obs(e=>{e.forEach(x=>botoes[x.intersectionRatio>.8?'add':'delete'](x.target));document.documentElement.classList.toggle('cta-visivel',botoes.size>0)},{threshold:[0,.85]});vb.observe($('cta-abertura'));vb.observe(document.querySelector('.marcar .btn'));
+const botoes=new Set();const vb=obs(e=>{e.forEach(x=>botoes[x.intersectionRatio>.3?'add':'delete'](x.target));document.documentElement.classList.toggle('cta-visivel',botoes.size>0)},{threshold:[0,.35]});vb.observe($('cta-abertura'));vb.observe(document.querySelector('.marcar .btn'));
 
 // ponteiro
 let ate=performance.now()+3500,girando=false;const acorda=(ms=1100)=>{if(signal.aborted)return;ate=Math.max(ate,performance.now()+ms);if(!girando){girando=true;requestAnimationFrame(quadro)}};for(const e of['scroll','resize','touchmove'])addEventListener(e,()=>acorda(),{passive:true,signal});addEventListener('load',()=>acorda(),{signal});

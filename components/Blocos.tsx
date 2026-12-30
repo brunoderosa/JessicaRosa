@@ -27,10 +27,10 @@ export const BotaoWhats: React.FC<{ href: string; id?: string; children: React.R
   </a>
 );
 
-export const Perguntas: React.FC<{ itens: { q: string; a: string }[]; primeiraAberta?: boolean }> = ({ itens, primeiraAberta }) => (
+export const Perguntas: React.FC<{ itens: { q: string; a: string }[] }> = ({ itens }) => (
   <div>
-    {itens.map((i, n) => (
-      <details key={i.q} open={primeiraAberta && n === 0}>
+    {itens.map((i) => (
+      <details key={i.q}>
         <summary>{i.q}<Mais /></summary>
         <p>{i.a}</p>
       </details>
