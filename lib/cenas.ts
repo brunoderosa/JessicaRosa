@@ -65,7 +65,7 @@ function tapete(T){const r=tc.getBoundingClientRect();if(!tok||r.bottom<-60||r.t
  if(tm<1){const n=Math.min(TN-1,Math.round(j)),C=TP.e[n];D('r'+n,(E[0]+E[2]-C[0]-C[2])/2,(E[1]+E[3]-C[1]-C[3])/2,clamp((1-tm)*25,0,1))}
  PC.slice(2).forEach(peca);tx.globalAlpha=1}
 const nm=$('nm'),pe=$('ps');
-function quadro(T){if(signal.aborted)return;const y=scrollY;marca();
+function quadro(T){if(signal.aborted||!$('tf'))return;const y=scrollY;marca();
  seqs.forEach(s=>s.passo(T));logo();passos();tapete(T);
  const p=clamp((innerHeight*.5-$('tf').getBoundingClientRect().top)/(innerHeight*1.15),0,1);sp.forEach((s,i)=>s.classList.toggle('on',calm||i/sp.length<p));
  if(!calm&&y<innerHeight*1.1){sx+=(mx-sx)*.06;sy+=(my-sy)*.06;const dx=sx-.5,dy=sy-.5,s=y/innerHeight;
