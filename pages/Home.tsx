@@ -116,7 +116,7 @@ const Home: React.FC = () => {
       <section id="quem-sou">
         <div className="dois">
           <div className="moldura r">
-            <Foto src="/images/fisioterapeuta-atendimento-domiciliar.webp" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 720px" alt="Imagem ilustrativa: fisioterapeuta chega para o atendimento na casa da paciente, com tapete e materiais" />
+            <Foto src="/images/fisioterapeuta-atendimento-domiciliar.webp" width={1400} height={1050} sizes="(max-width: 900px) 60vw, 640px" alt="Imagem ilustrativa: fisioterapeuta chega para o atendimento na casa da paciente, com tapete e materiais" />
           </div>
           <div className="r">
             <h2 className="sou">Jessica Rosa, <em>fisioterapeuta em casa.</em></h2>
