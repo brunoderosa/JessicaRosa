@@ -2,7 +2,7 @@
 // Cenas da página inicial: abertura, logo que se desenha, tapete e maca em 3D.
 // Só carrega na página inicial, e o laço de animação dorme quando nada se mexe.
 import TAPETE from './tapete.json';
-import { LOGO_TRACOS } from './logoTracos';
+import { CAMADAS, TRACOS } from './logoTracos';
 
 export const iniciarCenas = (aoMudarEtapa: (id: string) => void) => {
 const fim=new AbortController(),signal=fim.signal,vigias=[];
@@ -10,8 +10,8 @@ const obs=(f,o)=>{const v=new IntersectionObserver(f,o);vigias.push(v);return v}
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const alvos=['servicos','quem-sou','na-pratica','avaliacoes','como-funciona','blog','contato'].map($);
 let at=-2;const marca=()=>{let k=-1,m=-1e9;alvos.forEach((s,i)=>{const t=s.getBoundingClientRect().top-innerHeight*.45;if(t<=0&&t>m){m=t;k=i}});if(k==at)return;at=k;aoMudarEtapa(k<0?'':alvos[k].id)};
-// no celular, a barra do WhatsApp espera o botão da abertura sair da tela
-obs(e=>document.documentElement.classList.toggle('cta-visivel',e[e.length-1].intersectionRatio>.8),{threshold:[0,.85]}).observe($('cta-abertura'));
+// no celular, a barra do WhatsApp some enquanto um botão igual a ela está na tela (na abertura e no fim)
+const botoes=new Set();const vb=obs(e=>{e.forEach(x=>botoes[x.intersectionRatio>.8?'add':'delete'](x.target));document.documentElement.classList.toggle('cta-visivel',botoes.size>0)},{threshold:[0,.85]});vb.observe($('cta-abertura'));vb.observe(document.querySelector('.marcar .btn'));
 
 // ponteiro
 let ate=performance.now()+3500,girando=false;const acorda=(ms=1100)=>{if(signal.aborted)return;ate=Math.max(ate,performance.now()+ms);if(!girando){girando=true;requestAnimationFrame(quadro)}};for(const e of['scroll','resize','touchmove'])addEventListener(e,()=>acorda(),{passive:true,signal});addEventListener('load',()=>acorda(),{signal});
@@ -33,19 +33,20 @@ class Seq{constructor(id,dir,n,pick,suave=.14){this.c=$(id);this.x=this.c.getCon
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1)},vis=r=>clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
 const seqs=[new Seq('maca','maca',17,(T,r)=>toque?vis(r):mx*.6+vis(r)*.4,.07)];
 
-// logo em 3D que se desenha sozinho, em 2 segundos, assim que aparece: o mesmo traço em camadas, da sombra ao brilho
-const l3=$('l3'),ls=(l3.innerHTML=LOGO_TRACOS,l3.firstElementChild),tp=[...$('tr').children],U=1.4,NC=5;
-$('cam').innerHTML=[...Array(NC).keys()].map(i=>`<g style="stroke:#CC8A98;color:#CC8A98"><use href="#tr"/><use href="#ch" class="ch"/></g>`).join('')+'<g style="stroke:url(#gr);color:#DDA0AA"><use href="#tr"/><use href="#ch" class="ch"/></g><g style="stroke:#FBE9EC;--k:.2" class="br"><use href="#tr"/></g>';
-const cam=[...$('cam').children],cor=[...document.querySelectorAll('.l3 .ch')];let lp=calm?1:0,lf=-1,lg=9;
-let t0=0;const DES=2000;
-function logo(T){const r=l3.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(!t0&&!calm&&r.top+r.height*.35<innerHeight){t0=T;acorda(DES+600)}
+// a rosa do logo se desenha sozinha em 2 segundos, assim que aparece; depois as pétalas se preenchem, em camadas
+const l3=$('l3'),fr=$('frase'),DES=2000;let lp=calm?1:0,lf=-1,lg=9,t0=0,lx=0;
+const grad=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+l3.innerHTML=`<svg viewBox="-3 -3 146 146" aria-hidden="true"><defs>${grad('p1','#F6DCE1','#FDF3F5')}${grad('p2','#FDF1F3','#F3D3D9')}${grad('p3','#FCEAED','#EFC4CC')}${grad('p4','#F7DADF','#ECBDC6')}${grad('p5','#E5A9B4','#F0C8CF')}<linearGradient id="gr" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D995A1"/><stop offset="1" stop-color="#C67C8B"/></linearGradient><radialGradient id="ha"><stop offset="0" stop-color="#F6D9DE"/><stop offset=".55" stop-color="#FAE9EC" stop-opacity=".75"/><stop offset="1" stop-color="#FDFBFB" stop-opacity="0"/></radialGradient></defs><circle class="ha" cx="70" cy="70" r="63" fill="url(#ha)"/>`
+ +CAMADAS.map((c,k)=>`<g>${c.pet.map(([i,t])=>`<path class="pt" style="--i:${k}" d="${TRACOS[i]}Z" fill="url(#${t})"/>`).join('')}${c.tr.map(i=>`<path class="so" data-i="${i}" pathLength="1" d="${TRACOS[i]}"/>`).join('')}${c.tr.map(i=>`<path class="tr${i?'':' aro'}" data-i="${i}" pathLength="1" d="${TRACOS[i]}"/>`).join('')}</g>`).join('')
+ +(calm?'':[[36,74,0],[98,72,1],[76,92,2]].map(([x,y,i])=>`<g transform="translate(${x} ${y})"><g class="cai c${i}"><path d="M0 0C2.6-3.4 7.6-4.6 12.4-2.6C11.6 2 8.2 5.2 3.8 5C1.4 4.8-.6 2.6 0 0Z" fill="url(#p4)" stroke="#D08B99" stroke-width=".45"/></g></g>`).join(''))+'</svg>';
+const ls=l3.firstElementChild,cam=[...ls.children].filter(g=>g.tagName=='g').slice(0,CAMADAS.length),tp=[...ls.querySelectorAll('[data-i]')].map(p=>[p,+p.dataset.i/TRACOS.length*.45]);
+if(!calm)fr.parentElement.classList.add('espera');
+function logo(T){const r=l3.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(!t0&&!calm&&r.top+r.height*.35<innerHeight){t0=T;acorda(DES+900)}
  if(t0&&lp<1){const x=clamp((T-t0)/DES,0,1);lp=x<.5?2*x*x:1-2*(1-x)*(1-x)}
- const g=calm?-12:-34+lp*24+(toque?0:(sx-.5)*22);if(!toque&&!calm&&scrollY>innerHeight*1.1){sx+=(mx-sx)*.06}
- if(lp!=lf){lf=lp;const n=tp.length;tp.forEach((p,i)=>{const v=clamp((lp-i/n*.45)/.55,0,1);p.style.strokeDashoffset=(1-v).toFixed(4);p.style.opacity=v>0?1:0});const o=clamp((lp-.82)/.16,0,1);cor.forEach(c=>c.style.opacity=o)}
- if(Math.abs(g-lg)>.05){lg=g;ls.style.transform=`rotateY(${g.toFixed(2)}deg) rotateX(7deg)`;const d=Math.sin(g*Math.PI/180);cam.forEach((c,i)=>{const z=i<NC?(NC-i):0;c.setAttribute('transform',i>NC?`translate(${-.32*U} ${-.38*U})`:`translate(${(d*z*.85*U).toFixed(3)} ${(z*.24*U).toFixed(3)})`)})}}
-
-
-const fr=$('frase');const sp=[...fr.children];
+ if(lp!=lf){lf=lp;tp.forEach(([p,a])=>{const v=clamp((lp-a)/.55,0,1);p.style.strokeDashoffset=(1-v).toFixed(4);p.style.opacity=v>0?'':0});if(lp>.86)l3.classList.add('cheia');if(lp>.12)fr.parentElement.classList.add('veio')}
+ // profundidade: as camadas da frente andam um pouco mais que as de trás
+ const alvo=calm?0:toque?clamp((r.top+r.height/2)/innerHeight-.5,-.5,.5):mx-.5;lx+=(alvo-lx)*.08;if(Math.abs(alvo-lx)>.002&&!calm)acorda(200);
+ if(Math.abs(lx-lg)>.0015){lg=lx;ls.style.transform=`rotateY(${(lx*16).toFixed(2)}deg) rotateX(3deg)`;cam.forEach((c,i)=>c.setAttribute('transform',`translate(${(lx*CAMADAS[i].z*2.6).toFixed(3)} ${(toque?lx*CAMADAS[i].z*1.4:0).toFixed(3)})`))}}
 const fs=$('passos'),fl=[...fs.children];let fp=-1;function passos(){const r=fs.getBoundingClientRect();if(r.bottom<-80||r.top>innerHeight+80)return;const y=calm?1e6:Math.round(innerHeight*.6-r.top);if(y==fp)return;fp=y;fl.forEach(l=>{l.classList.toggle('on',y>=l.offsetTop+26);l.style.setProperty('--p',clamp((y-l.offsetTop-52)/(l.offsetHeight-52),0,1).toFixed(3))})}
 // tapete 3D: desenrola com o passo 1; as peças pousam nos passos 2 e 3
 const TP=TAPETE,tc=$('tap'),tx=tc.getContext('2d'),ti=new Image(),TN=TP.e.length-1;let tok=false,tm=calm?1:0,tT=0,tv='';
@@ -69,7 +70,6 @@ function tapete(T){const r=tc.getBoundingClientRect();if(!tok||r.bottom<-60||r.t
 const nm=$('nm'),pe=$('ps');
 function quadro(T){if(signal.aborted||!$('tf'))return;const y=scrollY;marca();
  seqs.forEach(s=>s.passo(T));logo(T);passos();tapete(T);
- sp.forEach((s,i)=>s.classList.toggle('on',calm||i/sp.length<lp*1.1));
  if(!calm&&y<innerHeight*1.1){sx+=(mx-sx)*.06;sy+=(my-sy)*.06;const dx=sx-.5,dy=sy-.5,s=y/innerHeight;
 nm.style.transform=`translate(${dx*12}px,${dy*6}px)`;pe.style.transform=`translate(${dx*-18}px,${dy*-6}px) scale(${1+s*.04})`}
  if(T<ate)requestAnimationFrame(quadro);else girando=false}

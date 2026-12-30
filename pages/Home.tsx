@@ -48,7 +48,10 @@ const DUVIDAS = [
   { q: 'E se eu precisar desmarcar?', a: 'Avise pelo WhatsApp com a maior antecedência possível, para remarcarmos.' },
 ];
 
-const FRASE = 'Meu objetivo não é apenas tratar uma dor, mas devolver a liberdade do movimento a cada paciente.';
+// Partes da frase; a segunda entra em itálico rosé, como nos títulos.
+const FRASE = ['Meu objetivo não é apenas tratar uma dor, mas devolver a', 'liberdade do movimento', 'a cada paciente.'];
+const palavras = (trecho: string, inicio: number) =>
+  trecho.split(' ').map((p, i) => <React.Fragment key={i}>{i > 0 && ' '}<span style={{ '--i': inicio + i } as React.CSSProperties}>{p}</span></React.Fragment>);
 const atraso = (i: number) => ({ '--i': i }) as React.CSSProperties;
 
 const Home: React.FC = () => {
@@ -138,11 +141,11 @@ const Home: React.FC = () => {
           <div className="gruda">
             <div>
               <blockquote className="frase" id="frase">
-                {FRASE.split(' ').map((p, i) => <React.Fragment key={i}><span>{p}</span> </React.Fragment>)}
+                {palavras(FRASE[0], 0)} <em>{palavras(FRASE[1], 10)}</em> {palavras(FRASE[2], 13)}
               </blockquote>
-              <p>Jessica Rosa, {CONTACT_INFO.crefito}</p>
+              <p className="assina"><b>Jessica Rosa</b><small>{CONTACT_INFO.crefito}</small></p>
             </div>
-            <div className="l3" id="l3" role="img" aria-label="O logo da Jessica Rosa se desenhando: o caule vira o aro e a rosa aparece dentro" />
+            <div className="l3" id="l3" role="img" aria-label="Rosa do logo da Jessica Rosa, dentro de um aro" />
           </div>
         </div>
       </section>
@@ -230,13 +233,20 @@ const Home: React.FC = () => {
           </div>
           <canvas id="maca" role="img" aria-label="Maca portátil" />
         </div>
-        <div className="cta r">
-          <div>
+        <div className="marcar">
+          <Foto src="/images/jessica-rosa-planejando-atendimento.webp" width={1400} height={933} className="r" alt="Jessica Rosa sorrindo à mesa, anotando em um caderno, com flores cor-de-rosa ao lado" />
+          <div className="r" style={atraso(1)}>
             <h2>Vamos marcar <em>sua avaliação?</em></h2>
-            <p>Segunda a sexta, das 7h às 20h. Sábado, das 7h às 12h. As mensagens são respondidas todos os dias.</p>
+            <p>Me conte pelo WhatsApp o que você está sentindo.</p>
+            <BotaoWhats href={wa}>Agendar pelo WhatsApp</BotaoWhats>
+            <p className="num">(11) 99250-1384</p>
+            <dl>
+              <div><dt>Segunda a sexta</dt><dd>7h às 20h</dd></div>
+              <div><dt>Sábado</dt><dd>7h às 12h</dd></div>
+            </dl>
+            <p className="obs">As mensagens são respondidas todos os dias.</p>
             <div className="txtlinks"><Link to={pageHref(RoutePath.Contact)}>Prefere preencher uma ficha? <Seta /></Link></div>
           </div>
-          <BotaoWhats href={wa}>(11) 99250-1384</BotaoWhats>
         </div>
       </section>
     </>

@@ -26,9 +26,7 @@ const Cartao: React.FC<{ n: number; copia?: boolean }> = ({ n, copia }) => {
 const Depoimentos: React.FC = () => {
   const secao = useRef<HTMLElement>(null);
   const fila = useRef<HTMLUListElement>(null);
-  const espera = useRef(0);
   const [animada, setAnimada] = useState(false);
-  const [parada, setParada] = useState(false);
 
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAnimada(true);
@@ -43,15 +41,16 @@ const Depoimentos: React.FC = () => {
 
   useEffect(() => {
     const el = fila.current;
-    if (!el || !animada || parada) return;
+    if (!el || !animada) return;
     let quadro = 0;
     let antes = 0;
     let pos = el.scrollLeft;
     let segura = false;
+    let espera = 0;
     const andar = (t: number) => {
       const dt = Math.min(50, t - antes);
       antes = t;
-      if (segura || t < espera.current || Math.abs(el.scrollLeft - pos) > 3) {
+      if (segura || t < espera || Math.abs(el.scrollLeft - pos) > 3) {
         pos = el.scrollLeft;
       } else {
         pos += (VELOCIDADE * dt) / 1000;
@@ -68,13 +67,14 @@ const Depoimentos: React.FC = () => {
     const fim = new AbortController();
     const op = { signal: fim.signal, passive: true };
     const pausar = () => { segura = true; };
-    const seguir = () => { segura = false; espera.current = performance.now() + 2500; };
+    const seguir = () => { segura = false; espera = performance.now() + 2500; };
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausar(); }, op);
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') seguir(); }, op);
     el.addEventListener('touchstart', pausar, op);
     el.addEventListener('touchend', seguir, op);
     el.addEventListener('touchcancel', seguir, op);
-    el.addEventListener('focus', pausar, op);
+    // Só no foco pelo teclado: um clique ou toque também foca, e a fileira ficaria parada.
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) pausar(); }, op);
     el.addEventListener('blur', seguir, op);
     // Só anda enquanto a fileira está na tela.
     const olho = new IntersectionObserver((e) => {
@@ -90,17 +90,7 @@ const Depoimentos: React.FC = () => {
       olho.disconnect();
       cancelAnimationFrame(quadro);
     };
-  }, [animada, parada]);
-
-  const passar = (lado: 1 | -1) => {
-    const el = fila.current;
-    if (!el) return;
-    espera.current = performance.now() + 7000;
-    const passo = (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
-    const metade = passo * ORDEM.length;
-    if (animada && lado < 0 && el.scrollLeft < passo) el.scrollLeft += metade;
-    el.scrollBy({ left: passo * lado, behavior: animada ? 'smooth' : 'auto' });
-  };
+  }, [animada]);
 
   return (
     <section className="aval" id="avaliacoes" ref={secao}>
@@ -114,19 +104,6 @@ const Depoimentos: React.FC = () => {
         <div>
           <h2>O que dizem <em>os pacientes</em></h2>
           <p>Mais de 50 avaliações no Google, escritas pelos próprios pacientes.</p>
-        </div>
-        <div className="setas">
-          <button type="button" onClick={() => passar(-1)} aria-label="Avaliação anterior">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          {animada && (
-            <button type="button" onClick={() => setParada(!parada)} aria-label={parada ? 'Continuar o movimento' : 'Pausar o movimento'}>
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d={parada ? 'M8 5l11 7-11 7z' : 'M9 6v12M15 6v12'} /></svg>
-            </button>
-          )}
-          <button type="button" onClick={() => passar(1)} aria-label="Próxima avaliação">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
         </div>
       </div>
       <ul className="fila" ref={fila} tabIndex={0} aria-label="Avaliações do Google">
