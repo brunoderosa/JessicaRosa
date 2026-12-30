@@ -4,7 +4,8 @@ import { ArrowRight, MessageCircle, Star, ExternalLink, BadgeCheck, GraduationCa
 import { SERVICES_DATA, CONTACT_INFO, NEIGHBORHOODS } from '../constants';
 import { whatsappLink } from '../lib/whatsapp';
 import { RoutePath } from '../types';
-import { NEIGHBORHOOD_LANDINGS } from '../lib/landing';
+import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING } from '../lib/landing';
+import { pageHref } from '../lib/seo';
 
 // Vila da Saúde fica na página "Saúde e Bosque da Saúde"
 const NEARBY_PAGE: Record<string, string> = {
@@ -75,11 +76,11 @@ const Home: React.FC = () => {
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa justify-center">
                 <MessageCircle size={22} aria-hidden="true" /> Agendar avaliação
               </a>
-              <Link to={RoutePath.Services} className="btn-outline justify-center">
+              <Link to={pageHref(RoutePath.Services)} className="btn-outline justify-center">
                 Ver serviços
               </Link>
             </div>
-            <Link to={RoutePath.Reviews} className="mt-6 inline-flex items-center gap-2 text-[#6E5A5D] hover:text-primary transition-colors">
+            <Link to={pageHref(RoutePath.Reviews)} className="mt-6 inline-flex items-center gap-2 text-[#6E5A5D] hover:text-primary transition-colors">
               <span className="text-[#E0A800] tracking-[0.1em]" aria-hidden="true">★★★★★</span>
               <span><strong className="text-[#3D2B2E]">5,0 no Google</strong> · mais de 50 avaliações</span>
             </Link>
@@ -115,7 +116,7 @@ const Home: React.FC = () => {
             <p className="mt-5 text-lg text-[#6E5A5D] leading-relaxed">
               Fisioterapeuta desde 2023, pós-graduada em Ortopedia e Traumatologia pela São Camilo, com prática clínica desde o estágio. Transformo o cuidado tradicional em uma experiência personalizada de <strong className="text-[#3D2B2E]">reabilitação e bem-estar.</strong>
             </p>
-            <Link to={RoutePath.About} className="mt-6 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
+            <Link to={pageHref(RoutePath.About)} className="mt-6 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
               Conheça a Jessica <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
@@ -137,7 +138,7 @@ const Home: React.FC = () => {
               <h2 className="text-4xl md:text-5xl text-[#2D1A1E] leading-tight">Como posso te ajudar</h2>
               <p className="mt-3 text-lg text-[#6E5A5D]">Tratamentos individuais, planejados para a sua rotina.</p>
             </div>
-            <Link to={RoutePath.Services} className="btn-outline self-start md:self-auto">
+            <Link to={pageHref(RoutePath.Services)} className="btn-outline self-start md:self-auto">
               Ver todos os serviços <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
@@ -146,7 +147,7 @@ const Home: React.FC = () => {
             {featuredServices.map((service) => (
               <Link
                 key={service.id}
-                to={`${RoutePath.Services}#${service.id}`}
+                to={pageHref(SERVICE_ID_TO_LANDING[service.id])}
                 className="reveal card-lift group bg-white rounded-[1.5rem] p-3 pb-6 flex flex-col"
               >
                 <div className="aspect-[4/3] overflow-hidden rounded-[1.1rem]">
@@ -179,7 +180,7 @@ const Home: React.FC = () => {
             </li>
           ))}
         </ol>
-        <Link to={RoutePath.HowItWorks} className="reveal mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
+        <Link to={pageHref(RoutePath.HowItWorks)} className="reveal mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
           Ver detalhes e dúvidas frequentes <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </section>
@@ -193,7 +194,7 @@ const Home: React.FC = () => {
             <p className="mt-2 text-[#6E5A5D] font-semibold">Mais de 50 avaliações no Google</p>
             <p className="mt-4 text-[#6E5A5D] leading-relaxed flex-grow">Veja o que os pacientes contam sobre o atendimento, escrito por eles no perfil do Google.</p>
             <div className="mt-6 flex flex-col sm:flex-row lg:flex-col gap-3">
-              <Link to={RoutePath.Reviews} className="btn-dark justify-center">Ver avaliações</Link>
+              <Link to={pageHref(RoutePath.Reviews)} className="btn-dark justify-center">Ver avaliações</Link>
               <a href={CONTACT_INFO.googleMapsReviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-primary font-semibold py-2">
                 Abrir no Google <ExternalLink size={16} aria-hidden="true" />
               </a>

@@ -37,8 +37,8 @@ export const SERVICES_DATA: Service[] = [
   {
     id: 'drenagem',
     title: 'Terapias Manuais – Drenagem Linfática',
-    description: 'Técnica manual para eliminação de toxinas e redução de inchaços.',
-    fullDescription: 'A drenagem linfática é uma técnica manual que estimula o sistema linfático, ajudando na eliminação de toxinas, redução de inchaços e melhora da circulação. Além de promover sensação de leveza, contribui para a recuperação pós-operatória e favorece a saúde da pele.',
+    description: 'Técnica manual para redução de inchaços.',
+    fullDescription: 'A drenagem linfática é uma técnica manual que estimula o sistema linfático, ajudando na redução de inchaços e na melhora da circulação. Além de promover sensação de leveza, contribui para a recuperação pós-operatória e favorece a saúde da pele.',
     image: '/images/drenagem-linfatica.webp',
     imageAlt: 'Imagem ilustrativa: drenagem linfática em maca portátil, no quarto do paciente',
     benefits: ['Recuperação pós-operatória', 'Combate à retenção de líquidos', 'Melhora da circulação']

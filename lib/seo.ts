@@ -60,6 +60,9 @@ export const PAGE_META: Record<string, PageMeta> = {
 /** "/sobre/" e "/sobre" são a mesma página. */
 export const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
 
+/** Endereço oficial para links internos, com barra no final (evita o redirecionamento do GitHub Pages). */
+export const pageHref = (path: string) => (path === '/' ? '/' : `${normalizePath(path)}/`);
+
 /** Atualiza título, descrição e canonical ao navegar no navegador. */
 export const usePageMeta = (path: string) => {
   useEffect(() => {
