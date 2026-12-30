@@ -33,13 +33,15 @@ class Seq{constructor(id,dir,n,pick,suave=.14){this.c=$(id);this.x=this.c.getCon
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1)},vis=r=>clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
 const seqs=[new Seq('maca','maca',17,(T,r)=>toque?vis(r):mx*.6+vis(r)*.4,.07)];
 
-// logo em 3D que se desenha: o mesmo traço em camadas, da sombra ao brilho
-const l3=$('l3'),ls=(l3.innerHTML=LOGO_TRACOS,l3.firstElementChild),tp=[...$('tr').children],tl=tp.map(p=>p.getTotalLength()),ts=tl.reduce((a,b)=>a+b,0),U=1.4,NC=5;
+// logo em 3D que se desenha sozinho, em 2 segundos, assim que aparece: o mesmo traço em camadas, da sombra ao brilho
+const l3=$('l3'),ls=(l3.innerHTML=LOGO_TRACOS,l3.firstElementChild),tp=[...$('tr').children],U=1.4,NC=5;
 $('cam').innerHTML=[...Array(NC).keys()].map(i=>`<g style="stroke:#CC8A98;color:#CC8A98"><use href="#tr"/><use href="#ch" class="ch"/></g>`).join('')+'<g style="stroke:url(#gr);color:#DDA0AA"><use href="#tr"/><use href="#ch" class="ch"/></g><g style="stroke:#FBE9EC;--k:.2" class="br"><use href="#tr"/></g>';
 const cam=[...$('cam').children],cor=[...document.querySelectorAll('.l3 .ch')];let lp=calm?1:0,lf=-1,lg=9;
-function logo(){const r=$('tf').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const alvo=calm?1:clamp((innerHeight*.55-r.top)/(r.height-innerHeight*.72),0,1);lp+=(alvo-lp)*(calm?1:.12);if(Math.abs(alvo-lp)<.0008)lp=alvo;
+let t0=0;const DES=2000;
+function logo(T){const r=l3.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(!t0&&!calm&&r.top+r.height*.35<innerHeight){t0=T;acorda(DES+600)}
+ if(t0&&lp<1){const x=clamp((T-t0)/DES,0,1);lp=x<.5?2*x*x:1-2*(1-x)*(1-x)}
  const g=calm?-12:-34+lp*24+(toque?0:(sx-.5)*22);if(!toque&&!calm&&scrollY>innerHeight*1.1){sx+=(mx-sx)*.06}
- if(lp!=lf){lf=lp;const e=lp*1.04*ts;let s=0;tp.forEach((p,i)=>{p.style.strokeDashoffset=clamp(1-(e-s)/tl[i],0,1).toFixed(4);p.style.opacity=e>s?1:0;s+=tl[i]});const o=clamp((lp-.82)/.16,0,1);cor.forEach(c=>c.style.opacity=o)}
+ if(lp!=lf){lf=lp;const n=tp.length;tp.forEach((p,i)=>{const v=clamp((lp-i/n*.45)/.55,0,1);p.style.strokeDashoffset=(1-v).toFixed(4);p.style.opacity=v>0?1:0});const o=clamp((lp-.82)/.16,0,1);cor.forEach(c=>c.style.opacity=o)}
  if(Math.abs(g-lg)>.05){lg=g;ls.style.transform=`rotateY(${g.toFixed(2)}deg) rotateX(7deg)`;const d=Math.sin(g*Math.PI/180);cam.forEach((c,i)=>{const z=i<NC?(NC-i):0;c.setAttribute('transform',i>NC?`translate(${-.32*U} ${-.38*U})`:`translate(${(d*z*.85*U).toFixed(3)} ${(z*.24*U).toFixed(3)})`)})}}
 
 
@@ -66,8 +68,8 @@ function tapete(T){const r=tc.getBoundingClientRect();if(!tok||r.bottom<-60||r.t
  PC.slice(2).forEach(peca);tx.globalAlpha=1}
 const nm=$('nm'),pe=$('ps');
 function quadro(T){if(signal.aborted||!$('tf'))return;const y=scrollY;marca();
- seqs.forEach(s=>s.passo(T));logo();passos();tapete(T);
- const p=clamp((innerHeight*.5-$('tf').getBoundingClientRect().top)/(innerHeight*1.15),0,1);sp.forEach((s,i)=>s.classList.toggle('on',calm||i/sp.length<p));
+ seqs.forEach(s=>s.passo(T));logo(T);passos();tapete(T);
+ sp.forEach((s,i)=>s.classList.toggle('on',calm||i/sp.length<lp*1.1));
  if(!calm&&y<innerHeight*1.1){sx+=(mx-sx)*.06;sy+=(my-sy)*.06;const dx=sx-.5,dy=sy-.5,s=y/innerHeight;
 nm.style.transform=`translate(${dx*12}px,${dy*6}px)`;pe.style.transform=`translate(${dx*-18}px,${dy*-6}px) scale(${1+s*.04})`}
  if(T<ate)requestAnimationFrame(quadro);else girando=false}

@@ -66,8 +66,8 @@ const About: React.FC = () => (
 
     <section className="semtopo">
       <div className="dois">
-        <div className="foto corpo r">
-          <img src="/images/jessica-rosa-fisioterapeuta-corpo-inteiro.webp" width={800} height={1476} loading="lazy" decoding="async" alt="Jessica Rosa em pé, de jaleco, calça e tênis brancos" />
+        <div className="foto p45 r">
+          <img src="/images/jessica-rosa-fisioterapeuta-maos-unidas.webp" width={1000} height={1251} loading="lazy" decoding="async" alt="Jessica Rosa sentada à mesa, sorrindo, com as mãos unidas" />
         </div>
         <div className="r">
           <h2>Qualidade de vida em <em>cada detalhe.</em></h2>
