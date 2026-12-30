@@ -111,7 +111,7 @@ details{border-bottom:1px solid #E5DCDE}summary{display:flex;justify-content:spa
 @keyframes pulso{0%{transform:scale(1);opacity:.55}62%,100%{transform:scale(1.36);opacity:0}}
 
 @media(max-width:1160px){.mb{display:grid;place-items:center;width:46px;height:46px;background:none;border:0;color:var(--cacau)}
-.menu{position:fixed;inset:74px 0 auto;background:var(--b);flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--g) 28px;font-size:1.3125rem;box-shadow:0 30px 40px -20px rgba(74,42,48,.2);visibility:hidden;opacity:0;transform:translateY(-8px);transition:.25s}.menu.on{visibility:visible;opacity:1;transform:none}.menu a.ag{margin-top:14px;align-self:stretch;padding:16px;border-radius:16px;text-align:center;font-size:1.1875rem;background:#A95E6C}}
+.menu{position:fixed;inset:74px 0 auto;background:var(--b);flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--g) 28px;font-size:1.3125rem;box-shadow:0 30px 40px -20px rgba(74,42,48,.2);max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-8px);transition:.25s}.menu a{flex:none}.menu.on{visibility:visible;opacity:1;transform:none}.menu a.ag{margin-top:14px;align-self:stretch;padding:16px;border-radius:16px;text-align:center;font-size:1.1875rem;background:#A95E6C}}
 @media(min-width:901px) and (max-width:1160px){.card>div{padding:16px 8px 10px}.card h3{font-size:1.4375rem}.rodape{grid-template-columns:1fr 1fr!important}.rv li:nth-child(n+3){grid-column:span 6}.clips{grid-template-columns:1.25fr 1fr 1fr;gap:14px;height:540px}.clips figcaption{padding:50px 14px 14px;font-size:1.0625rem}}
 @media(max-width:900px){
 .moldura{outline-offset:9px}
@@ -173,7 +173,7 @@ button,input,select,textarea{font:inherit;color:inherit}main{display:block}
 @media(max-width:900px){.pag{padding-top:96px}.duo,.reais,.linha,.tres{grid-template-columns:minmax(0,1fr)}.linha:nth-child(even) .foto{order:0}.passos4{grid-template-columns:1fr;gap:34px}.reais .par{gap:12px}.exs{grid-template-columns:1fr}.fatos.seis{gap:22px 20px}.foto.p45{max-width:460px}.nota5 .gg{width:100%;justify-content:center}.form{grid-template-columns:1fr}}
 @media(min-width:620px) and (max-width:900px){.tres,.passos4,.exs,.form{grid-template-columns:1fr 1fr}.duo.pe{grid-template-columns:1fr 1fr}.nota5 .gg{width:auto}}
 @media(min-width:901px) and (max-width:1160px){.tres{gap:16px}}
-@media(max-width:350px){.nota5>div{flex-direction:column;align-items:flex-start;gap:12px}.cookies button{padding:0 10px}.fatos.seis{grid-template-columns:1fr}}
+@media(max-width:350px){.cookies button{padding:0 10px}.fatos.seis{grid-template-columns:1fr}}
 
 /* Redes sociais */
 .redesec .cab{align-items:center;margin-bottom:0}.perfis{display:flex;flex-wrap:wrap;gap:12px}.perfis a{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 26px 10px 20px;border-radius:18px;background:#fff;color:#A95E6C;text-decoration:none;line-height:1.3;box-shadow:0 0 0 1px rgba(169,94,108,.16),0 14px 28px -20px rgba(169,94,108,.5);transition:transform .3s,box-shadow .3s}.perfis a:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--blush),0 20px 32px -20px rgba(169,94,108,.6)}.perfis span{font-size:1.0625rem;color:var(--texto)}.perfis b{display:block;font-weight:600;font-size:1.125rem;color:var(--cacau)}.perfis svg{flex:none}
@@ -190,6 +190,7 @@ button,input,select,textarea{font:inherit;color:inherit}main{display:block}
 @media(max-width:900px){.rv.todas{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.rv.todas li:nth-child(n){grid-column:auto;padding:26px}}
 @media(min-width:620px) and (max-width:900px){.rv.todas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.rv.todas li:nth-child(1){grid-column:1/-1}.rv.todas li:last-child{grid-column:1/-1}}
 @media(min-width:901px) and (max-width:1160px){.rv.todas li:nth-child(n+3){grid-column:span 6}}
+@media(max-width:699px){.nota5>div{flex-wrap:wrap;gap:12px 20px}.nota5 b{flex:none}.nota5 p{flex:1 1 9em}.form .btn{white-space:normal;text-align:center}}
 @media(max-width:430px){.nota5 b{font-size:3.75rem}.nota5 .est{font-size:1.1875rem;letter-spacing:1px}}
 /* Fileiras que deslizam para o lado: sem rolagem vertical própria, para não prender o dedo e travar a página no celular */
 /* Abertura no celular: foto da mesa de ponta a ponta, título, nota do Google, formação e botão na primeira tela */

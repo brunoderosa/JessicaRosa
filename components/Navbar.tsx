@@ -38,7 +38,13 @@ const Navbar: React.FC = () => {
 
   useEffect(() => setAberto(false), [pathname]);
 
-  const rolarAte = (e: React.MouseEvent, id: string) => {
+  const rolarAte = (e: React.MouseEvent, id: string, atual = false) => {
+    // Já está na página do item: só fecha o menu e volta ao topo.
+    if (atual && !inicio) {
+      setAberto(false);
+      window.scrollTo({ top: 0 });
+      return;
+    }
     if (!inicio || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const alvo = document.getElementById(id);
     if (!alvo) return;
@@ -66,7 +72,7 @@ const Navbar: React.FC = () => {
               to={i.pagina ? pageHref(i.pagina) : `/#${i.etapa}`}
               className={atual ? 'at' : undefined}
               aria-current={atual ? (inicio ? 'true' : 'page') : undefined}
-              onClick={(e) => rolarAte(e, i.etapa)}
+              onClick={(e) => rolarAte(e, i.etapa, !!i.pagina && rota === i.pagina)}
             >
               {i.nome}
             </Link>
