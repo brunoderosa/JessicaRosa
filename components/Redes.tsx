@@ -4,8 +4,6 @@ import { POSTS_INSTAGRAM } from '../lib/instagram';
 
 export const PERFIS: { nome: string; marca: Marca; arroba: string; href: string }[] = [
   { nome: 'Instagram', marca: 'instagram', arroba: '@fisiojessicarosa', href: 'https://instagram.com/fisiojessicarosa' },
-  { nome: 'TikTok', marca: 'tiktok', arroba: '@fisiojessicarosa', href: 'https://www.tiktok.com/@fisiojessicarosa' },
-  { nome: 'Facebook', marca: 'facebook', arroba: 'fisiojessicarosa', href: 'https://www.facebook.com/fisiojessicarosa' },
 ];
 
 /** Botões com o ícone, o nome da rede e o arroba. */

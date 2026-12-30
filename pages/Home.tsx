@@ -230,7 +230,7 @@ const Home: React.FC = () => {
       <section className="redesec">
         <div className="cab r">
           <div>
-            <h2>Me acompanhe <em>nas redes</em></h2>
+            <h2>Me acompanhe <em>no Instagram</em></h2>
             <p>Dicas de exercícios e um pouco do dia a dia dos atendimentos.</p>
           </div>
           <BotoesRedes />

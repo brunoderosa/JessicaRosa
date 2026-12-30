@@ -81,7 +81,7 @@ const Contact: React.FC = () => {
         </div>
       </section>
       <section className="semtopo redesec">
-        <div className="cab"><h2>Me acompanhe <em>nas redes</em></h2><BotoesRedes /></div>
+        <div className="cab"><h2>Me acompanhe <em>no Instagram</em></h2><BotoesRedes /></div>
       </section>
     </>
   );
