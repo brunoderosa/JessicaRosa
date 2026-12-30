@@ -1,7 +1,8 @@
 import React from 'react';
-import { ExternalLink, MessageCircle, Star } from 'lucide-react';
+import { BotaoWhats } from '../components/Blocos';
 import { CONTACT_INFO } from '../constants';
-import { whatsappLink } from '../lib/whatsapp';
+import { whatsappDaPagina } from '../lib/mensagens';
+import { RoutePath } from '../types';
 
 export interface GoogleReview {
   name: string; // só o primeiro nome
@@ -46,76 +47,36 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
   },
 ];
 
-const Stars: React.FC<{ n: number; size?: number }> = ({ n, size = 18 }) => (
-  <div className="flex gap-1" aria-label={`${n} de 5 estrelas`}>
-    {Array.from({ length: 5 }).map((_, i) => (
-      <Star key={i} size={size} className={i < n ? 'text-amber-400 fill-amber-400' : 'text-primary/20'} />
-    ))}
-  </div>
-);
-
 const Reviews: React.FC = () => {
-  const reviewsUrl = CONTACT_INFO.googleMapsReviewUrl;
+  const noGoogle = { href: CONTACT_INFO.googleMapsReviewUrl, target: '_blank', rel: 'noopener noreferrer' };
   return (
-    <div className="pt-28 md:pt-32 pb-16 bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-5 mb-12">
-          <div className="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-primary/10 text-primary text-[13px] font-bold tracking-[0.04em]">
-            <Star size={16} />
-            <span>Avaliações no Google</span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif">
-            O que dizem no <span className="text-primary italic">Google</span>
-          </h1>
-          <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium">
-            As avaliações ficam no perfil da Jessica Rosa no Google, escritas pelos próprios pacientes.
-          </p>
+    <section className="pag aval">
+      <span className="olho">Avaliações no Google</span>
+      <h1>O que dizem no <em>Google</em></h1>
+      <p className="intro">As avaliações ficam no perfil da Jessica Rosa no Google, escritas pelos próprios pacientes.</p>
+      <div className="nota5">
+        <div>
+          <b>5,0</b>
+          <p><span className="est" role="img" aria-label="5 de 5 estrelas">★★★★★</span><br />Mais de 50 avaliações no Google</p>
         </div>
-
-        <div className="rounded-[1.75rem] bg-rose-soft/60 border border-primary/10 p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
-          <div className="flex items-center gap-6">
-            <p className="text-7xl font-serif font-bold text-[#2D1A1E] leading-none">5,0</p>
-            <div className="space-y-2">
-              <Stars n={5} size={22} />
-              <p className="text-[#6E5A5D] font-bold">Mais de 50 avaliações no Google</p>
-            </div>
-          </div>
-          <a
-            href={reviewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-[#3D2B2E] text-white px-8 py-4 rounded-xl font-bold hover:bg-primary transition-all shadow-xl"
-          >
-            Ler as avaliações no Google <ExternalLink size={18} />
-          </a>
-        </div>
-
-        {GOOGLE_REVIEWS.length > 0 && (
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-            {GOOGLE_REVIEWS.map((r) => (
-              <li key={r.name} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm space-y-4">
-                <Stars n={r.stars} />
-                <p className="text-[#2D1A1E] leading-relaxed">“{r.text}”</p>
-                <p className="text-sm font-bold text-[#6E5A5D]">{r.name}{r.date ? ` · ${r.date}` : ''} · avaliação no Google</p>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="text-center space-y-4">
-          <p className="text-[#6E5A5D] font-medium">Já foi atendido pela Jessica? Sua avaliação no Google ajuda outras pessoas a encontrarem o atendimento.</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-bold hover:underline">
-              Deixar uma avaliação <ExternalLink size={16} />
-            </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#2D1A1E] font-bold hover:text-primary">
-              <MessageCircle size={16} /> Agendar pelo WhatsApp
-            </a>
-          </div>
-          <p className="text-xs font-bold text-[#6E5A5D]/80 pt-4">Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}</p>
-        </div>
+        <a className="gg" {...noGoogle}>Ler as avaliações no Google</a>
       </div>
-    </div>
+      <ul className="rv todas">
+        {[4, 1, 0, 2, 3, 5].map((n) => GOOGLE_REVIEWS[n]).map((r) => (
+          <li key={r.name}>
+            <span className="est" role="img" aria-label={`${r.stars} de 5 estrelas`}>★★★★★</span>
+            <span>{r.text}</span>
+            <small>{r.name}<em>{r.date ? `${r.date}, ` : ''}avaliação no Google</em></small>
+          </li>
+        ))}
+      </ul>
+      <div className="meio">
+        <BotaoWhats href={whatsappDaPagina(RoutePath.Reviews)}>Agendar pelo WhatsApp</BotaoWhats>
+        <p className="mais">Já foi atendido pela Jessica? Sua avaliação no Google ajuda outras pessoas a encontrarem o atendimento.</p>
+        <div className="txtlinks"><a {...noGoogle}>Deixar uma avaliação</a></div>
+        <p>Jessica Rosa, fisioterapeuta, {CONTACT_INFO.crefito}</p>
+      </div>
+    </section>
   );
 };
 

@@ -20,23 +20,23 @@ import WhatsAppButton from './components/WhatsAppButton';
 import { RoutePath } from './types';
 import { usePageMeta } from './lib/seo';
 
-// Faz os blocos com a classe "reveal" aparecerem suavemente ao rolar a página
+// Faz os blocos com a classe "r" aparecerem suavemente ao rolar a página
 const useReveal = (pathname: string) => {
   useEffect(() => {
     (window as any).__reveal = true;
-    const els = document.querySelectorAll('.reveal:not(.is-visible)');
+    const els = document.querySelectorAll('.r:not(.v)');
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'));
+      els.forEach((el) => el.classList.add('v'));
       return;
     }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+          entry.target.classList.add('v');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [pathname]);
@@ -46,7 +46,8 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   usePageMeta(pathname);
   useEffect(() => {
-    if (!hash) window.scrollTo(0, 0);
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
+    else document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }, [pathname, hash]);
   useReveal(pathname);
   useEffect(() => trackWhatsappClicks(), []);
@@ -57,35 +58,33 @@ const App: React.FC = () => {
   return (
     <>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-white overflow-x-hidden">
-        <Navbar />
-        <main className="flex-grow">
-          <Routes>
-            <Route path={RoutePath.Home} element={<Home />} />
-            <Route path={RoutePath.About} element={<About />} />
-            <Route path={RoutePath.Services} element={<Services />} />
-            <Route path={RoutePath.Contact} element={<Contact />} />
-            <Route path={RoutePath.HowItWorks} element={<HowItWorks />} />
-            <Route path={RoutePath.Reviews} element={<Reviews />} />
-            <Route path={RoutePath.Privacy} element={<Privacy />} />
-            <Route path={RoutePath.Blog} element={<Blog />} />
-            {BLOG_POSTS.map((p) => (
-              <React.Fragment key={p.slug}>
-                <Route path={blogPostPath(p.slug)} element={<BlogPostPage slug={p.slug} />} />
-              </React.Fragment>
-            ))}
-            {LANDING_PAGES.map((p) => (
-              <React.Fragment key={p.path}>
-                <Route path={p.path} element={<Landing path={p.path} />} />
-              </React.Fragment>
-            ))}
-            <Route path="*" element={<Home />} />
-          </Routes>
-        </main>
-        <Footer />
-        <WhatsAppButton />
-        <CookieBanner />
-      </div>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path={RoutePath.Home} element={<Home />} />
+          <Route path={RoutePath.About} element={<About />} />
+          <Route path={RoutePath.Services} element={<Services />} />
+          <Route path={RoutePath.Contact} element={<Contact />} />
+          <Route path={RoutePath.HowItWorks} element={<HowItWorks />} />
+          <Route path={RoutePath.Reviews} element={<Reviews />} />
+          <Route path={RoutePath.Privacy} element={<Privacy />} />
+          <Route path={RoutePath.Blog} element={<Blog />} />
+          {BLOG_POSTS.map((p) => (
+            <React.Fragment key={p.slug}>
+              <Route path={blogPostPath(p.slug)} element={<BlogPostPage slug={p.slug} />} />
+            </React.Fragment>
+          ))}
+          {LANDING_PAGES.map((p) => (
+            <React.Fragment key={p.path}>
+              <Route path={p.path} element={<Landing path={p.path} />} />
+            </React.Fragment>
+          ))}
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
+      <Footer />
+      <WhatsAppButton />
+      <CookieBanner />
     </>
   );
 };

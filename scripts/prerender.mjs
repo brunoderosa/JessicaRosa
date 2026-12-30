@@ -5,7 +5,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8');
+// O CSS vai dentro do HTML: a primeira tela aparece sem esperar outro arquivo.
+const template = fs
+  .readFileSync(path.join(dist, 'index.html'), 'utf-8')
+  .replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/, (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf-8')}</style>`);
 const { render, PAGE_META, SITE_URL } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 );
@@ -29,7 +32,7 @@ const withMeta = (html, route) => {
 
 const routes = Object.keys(PAGE_META);
 for (const route of routes) {
-  const html = withMeta(template, route).replace('<!--app-html-->', render(route));
+  const html = withMeta(template, route).replace('<!--app-html-->', () => render(route));
   const outDir = route === '/' ? dist : path.join(dist, route);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);

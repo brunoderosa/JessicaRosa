@@ -1,103 +1,80 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
 import LogoFull from './LogoFull';
-import { RoutePath } from '../types';
-import { whatsappLink } from '../lib/whatsapp';
+import { whatsappDaPagina } from '../lib/mensagens';
 import { normalizePath, pageHref } from '../lib/seo';
+import { RoutePath } from '../types';
+
+// Na página inicial o menu rola até a etapa; nas outras, abre a página completa do assunto.
+const ITENS = [
+  { nome: 'Serviços', etapa: 'servicos', pagina: RoutePath.Services },
+  { nome: 'Quem sou', etapa: 'quem-sou', pagina: RoutePath.About },
+  { nome: 'Na prática', etapa: 'na-pratica' },
+  { nome: 'Avaliações', etapa: 'avaliacoes', pagina: RoutePath.Reviews },
+  { nome: 'Como funciona', etapa: 'como-funciona', pagina: RoutePath.HowItWorks },
+  { nome: 'Blog', etapa: 'blog', pagina: RoutePath.Blog },
+  { nome: 'Contato', etapa: 'contato', pagina: RoutePath.Contact },
+];
 
 const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [aberto, setAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
+  const [etapa, setEtapa] = useState('');
+  const rota = normalizePath(pathname);
+  const inicio = rota === '/';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const aoRolar = () => setRolou(window.scrollY > 30);
+    const aoMudar = (e: Event) => setEtapa((e as CustomEvent<string>).detail);
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    window.addEventListener('etapa', aoMudar);
+    return () => {
+      window.removeEventListener('scroll', aoRolar);
+      window.removeEventListener('etapa', aoMudar);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { label: 'Início', path: RoutePath.Home },
-    { label: 'Sobre', path: RoutePath.About },
-    { label: 'Serviços', path: RoutePath.Services },
-    { label: 'Blog', path: RoutePath.Blog },
-    { label: 'Contato', path: RoutePath.Contact },
-  ];
+  useEffect(() => setAberto(false), [pathname]);
 
-  const isActive = (path: string) => {
-    const current = normalizePath(location.pathname);
-    return current === path || (path === RoutePath.Blog && current.startsWith(`${RoutePath.Blog}/`));
+  const rolarAte = (e: React.MouseEvent, id: string) => {
+    if (!inicio || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const alvo = document.getElementById(id);
+    if (!alvo) return;
+    e.preventDefault();
+    setAberto(false);
+    alvo.scrollIntoView();
   };
 
-
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'py-3 glass shadow-sm' : 'py-5 md:py-6 bg-transparent'}`}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex justify-between items-center">
-          <Link to="/" aria-label="Jessica Rosa, fisioterapeuta - início">
-            <LogoFull />
-          </Link>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={pageHref(item.path)}
-                className={`text-[15px] font-semibold transition-all hover:text-primary ${
-                  isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-dark text-white px-5 py-2.5 rounded-full font-semibold text-[15px] hover:bg-primary transition-all"
-            >
-              Agendar avaliação
-            </a>
-          </div>
-
-          <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2" aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isOpen}>
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 py-8 px-8 space-y-6 shadow-2xl animate-in slide-in-from-top duration-300">
-          {navItems.map((item) => (
+    <header className={`topo${rolou ? ' on' : ''}${aberto ? ' ab' : ''}`}>
+      <Link className="logo" to="/" aria-label="Jessica Rosa, fisioterapeuta, início" onClick={(e) => rolarAte(e, 'inicio')}>
+        <LogoFull />
+      </Link>
+      <button className="mb" type="button" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+        <svg width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+          <path d={aberto ? 'M5 5l16 16M21 5L5 21' : 'M3 9h20M3 17h20'} />
+        </svg>
+      </button>
+      <nav className={`menu${aberto ? ' on' : ''}`} aria-label="Menu principal">
+        {ITENS.map((i) => {
+          const atual = inicio ? etapa === i.etapa : !!i.pagina && (rota === i.pagina || rota.startsWith(`${i.pagina}/`));
+          return (
             <Link
-              key={item.path}
-              to={pageHref(item.path)}
-              onClick={() => setIsOpen(false)}
-              className={`block text-2xl font-bold ${
-                isActive(item.path) ? 'text-primary' : 'text-[#6E5A5D]'
-              }`}
+              key={i.etapa}
+              to={i.pagina ? pageHref(i.pagina) : `/#${i.etapa}`}
+              className={atual ? 'at' : undefined}
+              aria-current={atual ? (inicio ? 'true' : 'page') : undefined}
+              onClick={(e) => rolarAte(e, i.etapa)}
             >
-              {item.label}
+              {i.nome}
             </Link>
-          ))}
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block w-full bg-primary text-white py-5 rounded-2xl text-center font-bold text-lg"
-          >
-            Fazer Agendamento
-          </a>
-        </div>
-      )}
-    </nav>
+          );
+        })}
+        <a className="ag" href={whatsappDaPagina(pathname)} target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
+      </nav>
+    </header>
   );
 };
 
