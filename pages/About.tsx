@@ -1,6 +1,5 @@
 import React from 'react';
 import { Chamada } from '../components/Blocos';
-import Foto from '../components/Foto';
 import { Certo } from '../components/Icones';
 import { CONTACT_INFO } from '../constants';
 import { whatsappDaPagina } from '../lib/mensagens';
@@ -67,8 +66,8 @@ const About: React.FC = () => (
 
     <section className="semtopo">
       <div className="dois">
-        <div className="foto p43 r">
-          <Foto src="/images/fisioterapeuta-atendimento-domiciliar.webp" width={1400} height={1050} alt="Imagem ilustrativa: fisioterapeuta chega para o atendimento na casa da paciente, com tapete e materiais" />
+        <div className="foto corpo r">
+          <img src="/images/jessica-rosa-fisioterapeuta-corpo-inteiro.webp" width={800} height={1476} loading="lazy" decoding="async" alt="Jessica Rosa em pé, de jaleco, calça e tênis brancos" />
         </div>
         <div className="r">
           <h2>Qualidade de vida em <em>cada detalhe.</em></h2>
