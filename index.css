@@ -165,7 +165,27 @@ h1 em, h2 em { font-style: italic; }
 @keyframes rosa-traco { from { stroke-dashoffset: 1; stroke-width: 9px; } 75% { stroke-width: 9px; } to { stroke-dashoffset: 0; stroke-width: 0; } }
 @keyframes rosa-cor { from { fill-opacity: 0; } to { fill-opacity: 1; } }
 
+/* Botão do WhatsApp: dois anéis crescem e somem em volta, a cada 2 segundos. No celular, em volta da barra. */
+.zap-icone { display: none; }
+.fx-zap .zap-icone { display: block; }
+.fx-zap .zap-antes { display: none; }
+.fx-zap .wa-float { width: 68px; height: 68px; padding: 0; border: 0; box-shadow: none; background: #14C27B; }
+.fx-zap .wa-float::before, .fx-zap .wa-float::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #14C27B; opacity: 0;
+  animation: anel 2s linear infinite;
+}
+.fx-zap .wa-float::after { animation-delay: .5s; }
+@keyframes anel { 0% { transform: scale(1); opacity: .6; } 25% { transform: scale(1.22); opacity: .3; } 50%, 100% { transform: scale(1.32); opacity: 0; } }
+@media (max-width: 767px) {
+  .fx-zap .wa-bar::before, .fx-zap .wa-bar::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: anel-barra 2s linear infinite;
+  }
+  .fx-zap .wa-bar::after { animation-delay: .5s; }
+}
+@keyframes anel-barra { 0% { box-shadow: 0 0 0 0 rgba(20,194,123,.6); } 50%, 100% { box-shadow: 0 0 0 11px rgba(20,194,123,0); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .fx-zap .wa-float::before, .fx-zap .wa-float::after, .fx-zap .wa-bar::before, .fx-zap .wa-bar::after { animation: none; }
   .fx-foto .hero-photo img, .fx-foto .hero-photo > div:last-child { transform: none; }
   .fx-rosa nav a svg path { animation: none; }
 }

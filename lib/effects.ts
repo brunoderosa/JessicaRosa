@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 /**
  * Efeitos discretos do Início. Cada um só funciona se a página tiver a classe dele no <html>:
- * fx-foto, fx-cards, fx-numeros e fx-rosa (este último é só CSS, em index.css).
+ * fx-foto, fx-cards, fx-numeros, fx-rosa e fx-zap (os dois últimos são só CSS, em index.css).
  */
 const root = () => document.documentElement;
 const on = (name: string) => root().classList.contains(`fx-${name}`);
