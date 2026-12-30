@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#2D1A1E] text-white pt-24 pb-12 relative overflow-hidden">
+    <footer className="bg-[#2E0A18] text-white pt-24 pb-12 relative overflow-hidden">
       {/* Decorative Top Border */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
       
