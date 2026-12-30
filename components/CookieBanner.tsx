@@ -18,15 +18,15 @@ const CookieBanner: React.FC = () => {
 
   return (
     <div role="dialog" aria-live="polite" aria-label="Aviso de cookies" className="cookie-banner">
-      <p className="text-[13px] md:text-sm text-[#3D2B2E] leading-snug md:leading-relaxed">
+      <p className="text-[13px] md:text-sm text-[#242122] leading-snug md:leading-relaxed">
         Uso cookies do Google Analytics só para contar visitas e ver quais páginas ajudam mais. Nenhum dado de saúde é coletado.{' '}
         <Link to={`${RoutePath.Privacy}/`} className="text-primary font-bold underline">Saiba mais</Link>
       </p>
       <div className="flex gap-3 shrink-0">
-        <button type="button" onClick={() => setCookieChoice('recusado')} className="flex-1 md:flex-none px-5 py-2.5 rounded-xl border border-[#3D2B2E]/25 text-sm font-bold text-[#3D2B2E] hover:bg-rose-soft">
+        <button type="button" onClick={() => setCookieChoice('recusado')} className="flex-1 md:flex-none px-5 py-2.5 rounded-xl border border-[#242122]/25 text-sm font-bold text-[#242122] hover:bg-rose-soft">
           Recusar
         </button>
-        <button type="button" onClick={() => setCookieChoice('aceito')} className="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-[#3D2B2E] text-white text-sm font-bold hover:bg-primary">
+        <button type="button" onClick={() => setCookieChoice('aceito')} className="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-[#242122] text-white text-sm font-bold hover:bg-primary">
           Aceitar
         </button>
       </div>

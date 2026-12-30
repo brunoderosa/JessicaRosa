@@ -1,13 +1,11 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, ExternalLink, BadgeCheck, GraduationCap, CalendarDays, Home as HomeIcon } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { SERVICES_DATA, CONTACT_INFO, NEIGHBORHOODS } from '../constants';
 import { whatsappLink } from '../lib/whatsapp';
 import { RoutePath } from '../types';
 import { NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_LANDING } from '../lib/landing';
 import { pageHref } from '../lib/seo';
-import { usePointerDepth, useScrollFx } from '../lib/fx';
-import { ROSE_LINE_PATH } from '../components/LogoFull';
 import LazyVideo from '../components/LazyVideo';
 import { GOOGLE_REVIEWS } from './Reviews';
 
@@ -20,10 +18,10 @@ const neighborhoodPage = (bairro: string) =>
   NEIGHBORHOOD_LANDINGS.find((p) => p.label.includes(bairro) || p.path === NEARBY_PAGE[bairro]);
 
 const TRUST = [
-  { icon: BadgeCheck, title: 'CREFITO-3 384266-F', text: 'Registro profissional' },
-  { icon: GraduationCap, title: 'Pós em Ortopedia', text: 'e Traumatologia · São Camilo' },
-  { icon: CalendarDays, title: 'Fisioterapeuta desde 2023', text: 'Seg–Sex 7h–20h · Sáb 7h–12h' },
-  { icon: HomeIcon, title: 'Vai até você', text: 'Atendimento individual em casa' },
+  { title: 'CREFITO-3 384266-F', text: 'Registro profissional' },
+  { title: 'Pós em Ortopedia', text: 'e Traumatologia · São Camilo' },
+  { title: 'Fisioterapeuta desde 2023', text: 'Seg–Sex 7h–20h · Sáb 7h–12h' },
+  { title: 'Vai até você', text: 'Atendimento individual em casa' },
 ];
 
 const STEPS = [
@@ -40,140 +38,84 @@ const CLIPS = [
   { name: 'pos-operatorio-caneleira-cone', caption: 'Treino com caneleira e cone' },
 ];
 
-const QUOTE = 'Meu objetivo não é apenas tratar uma dor, mas devolver a liberdade do movimento a cada paciente.'.split(' ');
-
-const PETALS = Array.from({ length: 9 }, (_, i) => i);
-
-const Rose: React.FC<{ className?: string; viewBox?: string }> = ({ className, viewBox = '0 0 303 636' }) => (
-  <svg viewBox={viewBox} className={className} aria-hidden="true" focusable="false">
-    <path d={ROSE_LINE_PATH} pathLength={1} fillRule="evenodd" />
-  </svg>
-);
-
-const Stars = () => (
-  <span className="fx-stars" aria-hidden="true">
-    {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ '--i': i } as React.CSSProperties}>★</span>)}
-  </span>
-);
-
 const Home: React.FC = () => {
   const whatsappHref = whatsappLink('Olá Jessica! Vi seu site e gostaria de mais informações sobre o atendimento de fisioterapia em casa.');
-  const hero = useRef<HTMLElement>(null);
-  useScrollFx();
-  usePointerDepth(hero);
 
   return (
     <div className="home">
-      {/* Topo */}
-      <section ref={hero} className="hero">
-        <Rose className="hero-rose" />
-        <div className="petals" aria-hidden="true">
-          {PETALS.map((i) => <i key={i} />)}
-        </div>
-        <div className="wrap hero-grid">
-          <div className="hero-photo">
-            <img
-              src="/images/jessica-rosa-fisioterapeuta-recorte.webp" width={476} height={1010}
-              alt="Jessica Rosa, fisioterapeuta"
-              fetchPriority="high"
-            />
+      <section className="top">
+        <div className="wrap top-grid">
+          <div className="top-photo">
+            <picture>
+              <source media="(max-width: 639px)" srcSet="/images/jessica-rosa-fisioterapeuta-celular.webp" width={768} height={576} />
+              <img src="/images/jessica-rosa-fisioterapeuta.webp" width={853} height={1280} alt="Jessica Rosa, fisioterapeuta" fetchPriority="high" />
+            </picture>
           </div>
-          <div className="hero-text">
-            <p className="hero-tag">Fisioterapia em casa · Zona Sul de SP</p>
-            <h1>
-              <span className="line"><span>Fisioterapia e Pilates</span></span>{' '}
-              <span className="line"><em>no conforto da sua casa.</em></span>
-            </h1>
-            <p className="hero-lead">
+          <div className="top-text">
+            <h1>Fisioterapia e Pilates no conforto da sua casa.</h1>
+            <p className="top-lead">
               <strong>Fisioterapia</strong>, <strong>Mat Pilates</strong> e <strong>Terapias Manuais</strong> com a fisioterapeuta Jessica Rosa, na Saúde, Vila Mariana, Jabaquara e região.
             </p>
-            <div className="hero-cta">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa shine justify-center">
-                <MessageCircle size={22} aria-hidden="true" /> Agendar avaliação
+            <div className="top-cta">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa">
+                <MessageCircle size={20} aria-hidden="true" /> Agendar avaliação
               </a>
-              <Link to={pageHref(RoutePath.Services)} className="btn-ghost justify-center">Ver serviços</Link>
+              <Link to={pageHref(RoutePath.Services)} className="link">Ver serviços</Link>
             </div>
-            <Link to={pageHref(RoutePath.Reviews)} className="hero-rating">
-              <Stars />
-              <span><strong>5,0 no Google</strong> · mais de 50 avaliações</span>
-            </Link>
+            <p className="top-google"><strong>5,0 no Google</strong>, com <Link to={pageHref(RoutePath.Reviews)} className="underline underline-offset-4 decoration-1">mais de 50 avaliações</Link></p>
           </div>
         </div>
       </section>
 
-      {/* Faixa de confiança */}
-      <section className="trust">
-        <ul className="wrap">
-          {TRUST.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Icon size={26} aria-hidden="true" />
-              <span><strong>{title}</strong>{text}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="facts">
+        <div className="wrap">
+          <ul>
+            {TRUST.map(({ title, text }) => <li key={title}><strong>{title}</strong>{text}</li>)}
+          </ul>
+        </div>
       </section>
 
-      {/* Sobre */}
-      <section className="about">
-        <div className="wrap about-grid">
-          <blockquote data-fx>
-            <p>
-              {QUOTE.map((w, i) => (
-                <React.Fragment key={i}>
-                  <span style={{ '--o': `clamp(.22, calc(var(--p, 1) * ${QUOTE.length + 3} - ${i}), 1)` } as React.CSSProperties}>
-                    {i === 0 ? '“' : ''}{w}{i === QUOTE.length - 1 ? '”' : ''}
-                  </span>{' '}
-                </React.Fragment>
-              ))}
-            </p>
-          </blockquote>
-          <div className="reveal about-text">
-            <h2>Dra. <em>Jessica Rosa</em></h2>
+      <section>
+        <div className="wrap two reveal">
+          <h2>Dra. Jessica Rosa</h2>
+          <div className="about-text">
             <p>
               Fisioterapeuta desde 2023, pós-graduada em Ortopedia e Traumatologia pela São Camilo, com prática clínica desde o estágio. Transformo o cuidado tradicional em uma experiência personalizada de <strong>reabilitação e bem-estar.</strong>
             </p>
-            <Link to={pageHref(RoutePath.About)} className="more">Conheça a Jessica <ArrowRight size={18} aria-hidden="true" /></Link>
+            <p>Meu objetivo não é apenas tratar uma dor, mas devolver a liberdade do movimento a cada paciente.</p>
+            <Link to={pageHref(RoutePath.About)} className="link">Conheça a Jessica</Link>
           </div>
         </div>
       </section>
 
-      {/* Serviços: painéis que se abrem ao passar o mouse; no celular, deslizam para o lado */}
-      <section className="services">
-        <div className="wrap section-head reveal">
-          <div>
+      <section className="grey">
+        <div className="wrap two">
+          <div className="side reveal">
             <h2>Como posso te ajudar</h2>
             <p>Tratamentos individuais, planejados para a sua rotina.</p>
+            <Link to={pageHref(RoutePath.Services)} className="link">Ver todos os serviços</Link>
           </div>
-          <Link to={pageHref(RoutePath.Services)} className="more">Ver todos os serviços <ArrowRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <div className="panels reveal">
-          {SERVICES_DATA.map((service) => (
-            <Link
-              key={service.id}
-              to={SERVICE_ID_TO_LANDING[service.id] ? pageHref(SERVICE_ID_TO_LANDING[service.id]) : `${pageHref(RoutePath.Services)}#${service.id}`}
-              className="panel"
-            >
-              <img src={service.cardImage ?? service.image} alt={service.cardImageAlt ?? service.imageAlt} width={1200} height={900} loading="lazy" decoding="async" />
-              <div className="panel-text">
-                <h3>{service.title}</h3>
-                <div className="panel-more">
+          <ul className="services-list reveal">
+            {SERVICES_DATA.map((service) => (
+              <li key={service.id}>
+                <Link to={SERVICE_ID_TO_LANDING[service.id] ? pageHref(SERVICE_ID_TO_LANDING[service.id]) : `${pageHref(RoutePath.Services)}#${service.id}`} className="service">
+                  <h3>{service.title}</h3>
                   <p>{service.description}</p>
-                  <span>Saiba mais <ArrowRight size={18} aria-hidden="true" /></span>
-                </div>
-              </div>
-            </Link>
-          ))}
+                  <ArrowRight size={20} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Vídeos reais */}
-      <section className="practice" data-fx>
-        <div className="wrap practice-grid">
-          <div className="practice-text reveal">
+      <section>
+        <div className="wrap">
+          <div className="reveal">
             <h2>Como é na prática</h2>
-            <p>Trechos de atendimentos reais, na casa dos pacientes.</p>
+            <p className="mt-2">Trechos de atendimentos reais, na casa dos pacientes.</p>
           </div>
-          <ul className="clips">
+          <ul className="clips reveal">
             {CLIPS.map((c) => (
               <li key={c.name}>
                 <figure>
@@ -186,82 +128,59 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Como funciona: o caule cresce conforme a página rola */}
-      <section className="how">
-        <div className="wrap how-grid">
-          <div className="how-side reveal">
+      <section className="grey">
+        <div className="wrap two">
+          <div className="side reveal">
             <h2>Como funciona</h2>
             <p>Simples, sem deslocamento e sem sala de espera.</p>
-            <img src="/images/fisioterapeuta-atendimento-domiciliar.webp" width={1400} height={1050} loading="lazy" decoding="async"
-              alt="Imagem ilustrativa: paciente abre a porta de casa para a fisioterapeuta, que chega com tapete e bolsa" />
+            <Link to={pageHref(RoutePath.HowItWorks)} className="link">Ver detalhes e dúvidas frequentes</Link>
           </div>
-          <div className="how-steps" data-fx>
-            <svg className="stem" viewBox="0 0 60 600" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M30 0C52 70 8 130 30 200S52 330 30 400S14 540 30 600" />
-            </svg>
-            <ol>
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="reveal">
-                  <b>{i + 1}</b>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="how-end">
-              <Rose className="bloom" viewBox="60 0 243 250" />
-              <Link to={pageHref(RoutePath.HowItWorks)} className="more">Ver detalhes e dúvidas frequentes <ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
+          <ol className="steps reveal">
+            {STEPS.map((s, i) => (
+              <li key={s.title}>
+                <h3>{i + 1}. {s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap two">
+          <div className="side reveal">
+            <h2>5,0 no Google</h2>
+            <p>Mais de 50 avaliações no Google, escritas pelos próprios pacientes.</p>
+            <Link to={pageHref(RoutePath.Reviews)} className="link">Ver avaliações</Link><br />
+            <a href={CONTACT_INFO.googleMapsReviewUrl} target="_blank" rel="noopener noreferrer" className="link !mt-0">Abrir no Google</a>
+          </div>
+          <div className="reviews reveal">
+            {GOOGLE_REVIEWS.slice(0, 4).map((r) => (
+              <blockquote key={r.name}>
+                <p>{r.text}</p>
+                <footer>{r.name}</footer>
+              </blockquote>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Google */}
-      <section className="google">
-        <div className="wrap google-head reveal">
-          <p className="score">5,0</p>
-          <div>
-            <Stars />
-            <p className="google-title">Mais de 50 avaliações no Google</p>
-            <p>Veja o que os pacientes contam sobre o atendimento, escrito por eles no perfil do Google.</p>
-          </div>
-          <div className="google-links">
-            <Link to={pageHref(RoutePath.Reviews)} className="btn-dark justify-center">Ver avaliações</Link>
-            <a href={CONTACT_INFO.googleMapsReviewUrl} target="_blank" rel="noopener noreferrer" className="more">
-              Abrir no Google <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-        <div className="belt">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1 || undefined}>
-              {GOOGLE_REVIEWS.map((r) => (
-                <li key={r.name}>
-                  <p>“{r.text}”</p>
-                  <strong>{r.name}</strong>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
-
-      {/* Bairros e convite final */}
-      <section className="near">
-        <Rose className="near-rose" />
-        <div className="wrap">
+      <section className="grey">
+        <div className="wrap two">
           <h2 className="reveal">Atendo perto de você</h2>
-          <ul className="reveal">
-            {NEIGHBORHOODS.map((bairro) => {
-              const page = neighborhoodPage(bairro);
-              return <li key={bairro}>{page ? <Link to={`${page.path}/`}>{bairro}</Link> : <span>{bairro}</span>}</li>;
-            })}
-          </ul>
-          <div className="near-cta reveal">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa shine justify-center">
-              <MessageCircle size={22} aria-hidden="true" /> Agendar pelo WhatsApp
-            </a>
-            <span>Mora em outro bairro? Consulte pelo WhatsApp.</span>
+          <div className="reveal">
+            <ul className="areas">
+              {NEIGHBORHOODS.map((bairro) => {
+                const page = neighborhoodPage(bairro);
+                return <li key={bairro}>{page ? <Link to={`${page.path}/`} className="link">{bairro}</Link> : bairro}</li>;
+              })}
+            </ul>
+            <div className="near-cta">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-wa">
+                <MessageCircle size={20} aria-hidden="true" /> Agendar pelo WhatsApp
+              </a>
+              <span>Mora em outro bairro? Consulte pelo WhatsApp.</span>
+            </div>
           </div>
         </div>
       </section>

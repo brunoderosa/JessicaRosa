@@ -11,9 +11,9 @@ const WhatsAppButton: React.FC = () => (
       rel="noopener noreferrer"
       aria-label="Agendar avaliação pelo WhatsApp"
       title="Fale no WhatsApp"
-      className="wa-float fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all flex items-center justify-center border-4 border-white"
+      className="wa-float fixed bottom-6 right-6 z-50 bg-[#177A40] text-white p-3.5 rounded hover:bg-[#10602F] transition-colors flex items-center justify-center"
     >
-      <MessageCircle size={32} fill="currentColor" aria-hidden="true" />
+      <MessageCircle size={26} aria-hidden="true" />
     </a>
     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="wa-bar">
       <MessageCircle size={22} aria-hidden="true" /> Agendar avaliação pelo WhatsApp

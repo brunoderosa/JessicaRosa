@@ -55,14 +55,14 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Trilha */}
-        <nav aria-label="Você está em" className="text-xs font-bold text-[#6E5A5D] mb-8 flex flex-wrap items-center gap-2">
+        <nav aria-label="Você está em" className="text-xs font-bold text-[#5C5758] mb-8 flex flex-wrap items-center gap-2">
           <Link to={RoutePath.Home} className="hover:text-primary">Início</Link>
           <span aria-hidden="true">/</span>
           <Link to={pageHref(RoutePath.Services)} className="hover:text-primary">
             {page.kind === 'servico' ? 'Serviços' : 'Atendimento em casa'}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[#2D1A1E]">{page.label}</span>
+          <span className="text-[#242122]">{page.label}</span>
         </nav>
 
         {/* Topo */}
@@ -72,11 +72,11 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
               {page.kind === 'servico' ? <Sparkles size={16} /> : <MapPin size={16} />}
               <span>{page.eyebrow}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif text-balance">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#242122] leading-[0.95] tracking-tight font-serif text-balance">
               {page.h1}
             </h1>
             {page.intro.map((p, i) => (
-              <p key={i} className="text-lg text-[#6E5A5D] leading-relaxed font-medium">
+              <p key={i} className="text-lg text-[#5C5758] leading-relaxed font-medium">
                 {p}
               </p>
             ))}
@@ -84,7 +84,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
               {page.highlights.map((h) => (
                 <li key={h} className="flex items-center gap-2 px-4 py-2.5 bg-white rounded-xl border border-primary/15 shadow-sm">
                   <Check size={14} className="text-primary" strokeWidth={3} />
-                  <span className="text-xs font-bold text-[#2D1A1E]">{h}</span>
+                  <span className="text-xs font-bold text-[#242122]">{h}</span>
                 </li>
               ))}
             </ul>
@@ -93,12 +93,12 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 bg-[#3D2B2E] text-white px-8 py-4 rounded-xl font-bold hover:bg-primary transition-all shadow-xl"
+                className="inline-flex items-center justify-center gap-3 bg-[#242122] text-white px-8 py-4 rounded-xl font-bold hover:bg-primary transition-all shadow-xl"
               >
                 <MessageCircle size={18} />
                 Agendar pelo WhatsApp
               </a>
-              <span className="text-xs font-bold text-[#6E5A5D]">
+              <span className="text-xs font-bold text-[#5C5758]">
                 Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}
               </span>
             </div>
@@ -106,18 +106,18 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
 
           <div className="lg:col-span-5">
             {page.image ? (
-              <div className="aspect-[4/3] rounded-[1.75rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white">
+              <div className="aspect-[4/3] rounded overflow-hidden shadow-lg border border-primary/20 p-2 bg-white">
                 <img
                   src={page.image.src}
                   alt={page.image.alt}
                   width={1400}
                   height={1050}
                   decoding="async"
-                  className="w-full h-full object-cover rounded-[1.25rem]"
+                  className="w-full h-full object-cover rounded"
                 />
               </div>
             ) : (
-              <div className="rounded-[1.75rem] bg-[#2D1A1E] text-white p-10 shadow-xl space-y-8">
+              <div className="rounded bg-[#242122] text-white p-10 shadow-xl space-y-8">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center">
                     <MapPin size={26} />
@@ -156,10 +156,10 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
         {page.videos && page.videos.length > 0 && (
           <section className="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#242122] font-serif tracking-tight">
                 Como é <span className="text-primary italic">na prática</span>
               </h2>
-              <p className="text-[#6E5A5D] text-lg leading-relaxed">
+              <p className="text-[#5C5758] text-lg leading-relaxed">
                 Trechos de atendimentos em casa, mostrados com autorização dos pacientes. Os exercícios usam o espaço e os
                 móveis da própria casa, com o material que eu levo.
               </p>
@@ -182,7 +182,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
             </div>
             <div className="lg:col-span-7 grid grid-cols-2 gap-4 md:gap-6">
               {page.videos.map((v) => (
-                <div key={v.src} className="aspect-[9/16] max-h-[560px] w-full rounded-[1.25rem] overflow-hidden bg-rose-soft border border-primary/10 shadow-sm">
+                <div key={v.src} className="aspect-[9/16] max-h-[560px] w-full rounded overflow-hidden bg-rose-soft border border-primary/10 shadow-sm">
                   <LazyVideo src={v.src} poster={v.poster} label={v.caption} />
                 </div>
               ))}
@@ -193,15 +193,15 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
         {/* Seções */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {page.sections.map((s) => (
-            <section key={s.heading} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm">
-              <h2 className="text-2xl font-bold font-serif italic text-[#2D1A1E] mb-4 leading-tight">{s.heading}</h2>
+            <section key={s.heading} className="bg-white p-8 rounded border border-primary/10 shadow-sm">
+              <h2 className="text-2xl font-bold font-serif italic text-[#242122] mb-4 leading-tight">{s.heading}</h2>
               {s.paragraphs?.map((p, i) => (
-                <p key={i} className="text-[#6E5A5D] text-[15px] leading-relaxed mb-3 last:mb-0">{p}</p>
+                <p key={i} className="text-[#5C5758] text-[15px] leading-relaxed mb-3 last:mb-0">{p}</p>
               ))}
               {s.bullets && (
                 <ul className="space-y-3">
                   {s.bullets.map((b) => (
-                    <li key={b} className="flex gap-3 text-[#6E5A5D] text-[15px] leading-relaxed">
+                    <li key={b} className="flex gap-3 text-[#5C5758] text-[15px] leading-relaxed">
                       <Check size={16} className="text-primary mt-1 shrink-0" strokeWidth={3} />
                       <span>{b}</span>
                     </li>
@@ -214,24 +214,24 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
 
         {/* Perguntas frequentes */}
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#242122] font-serif tracking-tight mb-8 text-center">
             Perguntas <span className="text-primary italic">frequentes</span>
           </h2>
           <div className="space-y-3">
             {page.faq.map((item) => (
               <details key={item.q} className="group bg-white rounded-2xl border border-primary/15 px-6 py-5 shadow-sm">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#2D1A1E]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#242122]">
                   {item.q}
                   <ChevronDown size={18} className="text-primary shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="text-[#6E5A5D] leading-relaxed mt-3">{item.a}</p>
+                <p className="text-[#5C5758] leading-relaxed mt-3">{item.a}</p>
               </details>
             ))}
           </div>
         </section>
 
         {/* Chamada final */}
-        <div className="rounded-[1.75rem] bg-[#2D1A1E] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
+        <div className="rounded bg-[#242122] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
           <div className="space-y-2">
             <p className="text-3xl md:text-4xl font-serif italic font-bold text-white leading-tight">Vamos conversar sobre o seu caso?</p>
             <p className="text-white/70">Mande uma mensagem pelo WhatsApp com o que você sente e os horários que funcionam para você.</p>
@@ -240,7 +240,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#2D1A1E] transition-all shrink-0"
+            className="inline-flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#242122] transition-all shrink-0"
           >
             <MessageCircle size={18} />
             Falar com a Jessica
@@ -257,7 +257,7 @@ const Landing: React.FC<{ path: string }> = ({ path }) => {
               <Link
                 key={r}
                 to={`${r}/`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-sm font-bold text-[#2D1A1E] hover:bg-primary hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-sm font-bold text-[#242122] hover:bg-primary hover:text-white transition-colors"
               >
                 {rel.kind === 'bairro' ? `Atendimento em ${rel.label}` : rel.label}
                 <ArrowRight size={14} />

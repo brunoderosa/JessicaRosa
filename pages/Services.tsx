@@ -30,10 +30,10 @@ const Services: React.FC = () => {
             <Sparkles size={16} />
             <span>Atendimento em domicílio</span>
           </div>
-          <h1 className="text-4xl md:text-[4.5rem] font-bold text-[#2D1A1E] tracking-tight leading-[0.85] text-balance">
+          <h1 className="text-4xl md:text-[4.5rem] font-bold text-[#242122] tracking-tight leading-[0.85] text-balance">
             Fisioterapia e Pilates <span className="text-primary italic font-serif">em casa.</span>
           </h1>
-          <p className="text-[#6E5A5D] text-lg font-medium leading-relaxed max-w-2xl mx-auto opacity-80">
+          <p className="text-[#5C5758] text-lg font-medium leading-relaxed max-w-2xl mx-auto opacity-80">
             Tratamentos baseados em evidências científicas, na sua casa, na Saúde, Vila Mariana e região.
           </p>
         </div>
@@ -47,11 +47,11 @@ const Services: React.FC = () => {
               className={`scroll-mt-32 flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 items-center animate-fade-up`}
             >
               <div className="w-full lg:w-1/2 relative group">
-                <div className="aspect-[1.3/1] rounded-[1.75rem] overflow-hidden shadow-lg border border-primary/20 p-2 bg-white relative">
+                <div className="aspect-[1.3/1] rounded overflow-hidden shadow-lg border border-primary/20 p-2 bg-white relative">
                   <img referrerPolicy="no-referrer" 
                     src={service.image} 
                     alt={service.imageAlt} width={1400} height={1050} loading="lazy" decoding="async"
-                    className="w-full h-full object-cover rounded-[1.25rem] transition-transform duration-[6s] group-hover:scale-105"
+                    className="w-full h-full object-cover rounded transition-transform duration-[6s] group-hover:scale-105"
                   />
                 </div>
               </div>
@@ -60,9 +60,9 @@ const Services: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center gap-4">
                     <span className="text-4xl font-serif text-primary/10 font-bold leading-none">{String(idx + 1).padStart(2, '0')}</span>
-                    <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif italic tracking-tight leading-tight">{service.title}</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#242122] font-serif italic tracking-tight leading-tight">{service.title}</h2>
                   </div>
-                  <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium opacity-90">
+                  <p className="text-lg text-[#5C5758] leading-relaxed font-medium opacity-90">
                     {service.fullDescription}
                   </p>
                 </div>
@@ -72,7 +72,7 @@ const Services: React.FC = () => {
                     <p className="text-[13px] font-bold tracking-[0.04em] text-primary">Indicado para:</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {service.benefits.map((benefit, i) => (
-                        <div key={i} className="flex items-center space-x-3 text-[#2D1A1E] text-xs font-bold bg-rose-soft/60 p-3 rounded-xl border border-primary/5">
+                        <div key={i} className="flex items-center space-x-3 text-[#242122] text-xs font-bold bg-rose-soft/60 p-3 rounded-xl border border-primary/5">
                           <Check className="text-primary shrink-0" size={14} strokeWidth={3} />
                           <span>{benefit}</span>
                         </div>
@@ -86,7 +86,7 @@ const Services: React.FC = () => {
                     href={whatsappLink(`Olá Jessica! Vi seu site e gostaria de saber mais sobre ${service.title} em casa.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#3D2B2E] text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-primary transition-all shadow-xl group"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#242122] text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-primary transition-all shadow-xl group"
                   >
                     Solicitar Orçamento <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-2 transition-transform" />
                   </a>
@@ -115,17 +115,17 @@ const Services: React.FC = () => {
         </div>
 
         {/* Atendimento por bairro */}
-        <section className="mt-20 rounded-[1.75rem] bg-rose-soft/60 border border-primary/10 p-8 md:p-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-3">
+        <section className="mt-20 rounded bg-rose-soft/60 border border-primary/10 p-8 md:p-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#242122] font-serif tracking-tight mb-3">
             Atendimento em casa <span className="text-primary italic">por bairro</span>
           </h2>
-          <p className="text-[#6E5A5D] font-medium mb-6">Veja como funciona o atendimento perto de você.</p>
+          <p className="text-[#5C5758] font-medium mb-6">Veja como funciona o atendimento perto de você.</p>
           <div className="flex flex-wrap gap-3">
             {NEIGHBORHOOD_LANDINGS.map((p) => (
               <Link
                 key={p.path}
                 to={`${p.path}/`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-primary/20 text-sm font-bold text-[#2D1A1E] hover:bg-primary hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-primary/20 text-sm font-bold text-[#242122] hover:bg-primary hover:text-white transition-colors"
               >
                 {p.label} <ArrowRight size={14} />
               </Link>
@@ -136,7 +136,7 @@ const Services: React.FC = () => {
         {/* Quote Section */}
         <div className="mt-16 text-center animate-fade-up pb-4">
            <Quote className="text-primary/10 mx-auto mb-4" size={40} />
-           <p className="text-2xl md:text-3xl font-serif italic font-bold text-[#2D1A1E] max-w-4xl mx-auto leading-tight px-4">
+           <p className="text-2xl md:text-3xl font-serif italic font-bold text-[#242122] max-w-4xl mx-auto leading-tight px-4">
              “Reconecte-se com seu bem-estar. Cuide do seu corpo com tratamentos personalizados”
            </p>
         </div>

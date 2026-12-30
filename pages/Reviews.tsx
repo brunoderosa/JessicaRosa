@@ -64,27 +64,27 @@ const Reviews: React.FC = () => {
             <Star size={16} />
             <span>Avaliações no Google</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#242122] leading-[0.95] tracking-tight font-serif">
             O que dizem no <span className="text-primary italic">Google</span>
           </h1>
-          <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium">
+          <p className="text-lg text-[#5C5758] leading-relaxed font-medium">
             As avaliações ficam no perfil da Jessica Rosa no Google, escritas pelos próprios pacientes.
           </p>
         </div>
 
-        <div className="rounded-[1.75rem] bg-rose-soft/60 border border-primary/10 p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+        <div className="rounded bg-rose-soft/60 border border-primary/10 p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
           <div className="flex items-center gap-6">
-            <p className="text-7xl font-serif font-bold text-[#2D1A1E] leading-none">5,0</p>
+            <p className="text-7xl font-serif font-bold text-[#242122] leading-none">5,0</p>
             <div className="space-y-2">
               <Stars n={5} size={22} />
-              <p className="text-[#6E5A5D] font-bold">Mais de 50 avaliações no Google</p>
+              <p className="text-[#5C5758] font-bold">Mais de 50 avaliações no Google</p>
             </div>
           </div>
           <a
             href={reviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-[#3D2B2E] text-white px-8 py-4 rounded-xl font-bold hover:bg-primary transition-all shadow-xl"
+            className="inline-flex items-center justify-center gap-3 bg-[#242122] text-white px-8 py-4 rounded-xl font-bold hover:bg-primary transition-all shadow-xl"
           >
             Ler as avaliações no Google <ExternalLink size={18} />
           </a>
@@ -93,26 +93,26 @@ const Reviews: React.FC = () => {
         {GOOGLE_REVIEWS.length > 0 && (
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {GOOGLE_REVIEWS.map((r) => (
-              <li key={r.name} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm space-y-4">
+              <li key={r.name} className="bg-white p-8 rounded border border-primary/10 shadow-sm space-y-4">
                 <Stars n={r.stars} />
-                <p className="text-[#2D1A1E] leading-relaxed">“{r.text}”</p>
-                <p className="text-sm font-bold text-[#6E5A5D]">{r.name}{r.date ? ` · ${r.date}` : ''} · avaliação no Google</p>
+                <p className="text-[#242122] leading-relaxed">“{r.text}”</p>
+                <p className="text-sm font-bold text-[#5C5758]">{r.name}{r.date ? ` · ${r.date}` : ''} · avaliação no Google</p>
               </li>
             ))}
           </ul>
         )}
 
         <div className="text-center space-y-4">
-          <p className="text-[#6E5A5D] font-medium">Já foi atendido pela Jessica? Sua avaliação no Google ajuda outras pessoas a encontrarem o atendimento.</p>
+          <p className="text-[#5C5758] font-medium">Já foi atendido pela Jessica? Sua avaliação no Google ajuda outras pessoas a encontrarem o atendimento.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-bold hover:underline">
               Deixar uma avaliação <ExternalLink size={16} />
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#2D1A1E] font-bold hover:text-primary">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#242122] font-bold hover:text-primary">
               <MessageCircle size={16} /> Agendar pelo WhatsApp
             </a>
           </div>
-          <p className="text-xs font-bold text-[#6E5A5D]/80 pt-4">Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}</p>
+          <p className="text-xs font-bold text-[#5C5758]/80 pt-4">Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}</p>
         </div>
       </div>
     </div>

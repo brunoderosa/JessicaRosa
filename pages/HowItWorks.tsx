@@ -91,53 +91,53 @@ const HowItWorks: React.FC = () => {
             <Home size={16} />
             <span>Atendimento em casa</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-[#2D1A1E] leading-[0.95] tracking-tight font-serif">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#242122] leading-[0.95] tracking-tight font-serif">
             Como funciona o <span className="text-primary italic">atendimento</span>
           </h1>
-          <p className="text-lg text-[#6E5A5D] leading-relaxed font-medium">
+          <p className="text-lg text-[#5C5758] leading-relaxed font-medium">
             Do primeiro contato às sessões na sua casa: tudo o que você precisa saber antes de agendar.
           </p>
         </div>
 
         <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="bg-white p-8 rounded-[1.25rem] border border-primary/10 shadow-sm">
+            <li key={s.title} className="bg-white p-8 rounded border border-primary/10 shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <div className="w-14 h-14 bg-rose-soft rounded-2xl flex items-center justify-center text-primary">
                   <s.icon size={26} />
                 </div>
                 <span className="text-4xl font-serif font-bold text-primary/15">{String(i + 1).padStart(2, '0')}</span>
               </div>
-              <h2 className="text-xl font-bold font-serif italic text-[#2D1A1E] mb-3">{s.title}</h2>
-              <p className="text-[#6E5A5D] text-[15px] leading-relaxed">{s.text}</p>
+              <h2 className="text-xl font-bold font-serif italic text-[#242122] mb-3">{s.title}</h2>
+              <p className="text-[#5C5758] text-[15px] leading-relaxed">{s.text}</p>
             </li>
           ))}
         </ol>
 
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#2D1A1E] font-serif tracking-tight mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#242122] font-serif tracking-tight mb-8 text-center">
             Perguntas <span className="text-primary italic">frequentes</span>
           </h2>
           <div className="space-y-3">
             {HOW_IT_WORKS_FAQ.map((item) => (
               <details key={item.q} className="group bg-white rounded-2xl border border-primary/15 px-6 py-5 shadow-sm">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#2D1A1E]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#242122]">
                   {item.q}
                   <ChevronDown size={18} className="text-primary shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="text-[#6E5A5D] leading-relaxed mt-3">{item.a}</p>
+                <p className="text-[#5C5758] leading-relaxed mt-3">{item.a}</p>
               </details>
             ))}
           </div>
         </section>
 
-        <div className="rounded-[1.75rem] bg-[#2D1A1E] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="rounded bg-[#242122] p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
             <p className="text-3xl md:text-4xl font-serif italic font-bold text-white leading-tight">Ficou alguma dúvida?</p>
             <p className="text-white/70">Jessica Rosa · Fisioterapeuta · {CONTACT_INFO.crefito}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#2D1A1E] transition-all">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#242122] transition-all">
               <MessageCircle size={18} /> Falar pelo WhatsApp
             </a>
             <Link to={`${RoutePath.Services}/`} className="inline-flex items-center justify-center gap-2 text-white/80 font-bold px-4 py-4 hover:text-primary">
