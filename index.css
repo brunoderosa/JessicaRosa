@@ -25,14 +25,15 @@ section{padding:clamp(60px,6.6vw,104px) var(--g);position:relative}
 .menu a.ag{padding:10px 20px;border-radius:99px;background:#2D1A1E;color:#fff;transition:background .25s}.menu a.ag:hover{background:#A95E6C}
 .mb{display:none;cursor:pointer}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,39vw,600px);gap:2vw;height:100svh;min-height:600px;max-height:960px;padding-block:0;overflow:hidden;background:#FDFBFB}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,36vw,520px);gap:2vw;height:100svh;min-height:600px;max-height:960px;padding-block:0;overflow:hidden;background:#FDFBFB}
 .abre{align-self:center;padding-top:70px;position:relative;z-index:1}
-.nome{width:max-content;max-width:100%;margin:0 0 .2em -.04em;font:400 min(8.6vw,18svh,120px)/1 var(--t);letter-spacing:-.03em;color:#C2788A;white-space:nowrap;padding-bottom:.06em;background:linear-gradient(100deg,#B96D7D 0 30%,#EDC0C9 45%,#CF8796 60% 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nome 1.9s cubic-bezier(.3,.6,.2,1) both}
+.nome{width:max-content;max-width:100%;margin:0 0 .2em;font:400 min(8.6vw,18svh,120px)/1 var(--t);letter-spacing:-.03em;color:#C2788A;white-space:nowrap;padding-bottom:.06em;background:linear-gradient(100deg,#B96D7D 0 30%,#EDC0C9 45%,#CF8796 60% 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nome 1.9s cubic-bezier(.3,.6,.2,1) both}
 @keyframes nome{from{background-position:100% 0;translate:0 14px}to{background-position:0 0;translate:0 0}}
 h1{font:400 clamp(2.0625rem,min(3.5vw,6.2svh),3.375rem)/1.08 var(--t);letter-spacing:-.012em;margin-bottom:18px;text-wrap:balance}h1 em{color:#A95E6C}.hero h1 em{display:block}.apoio{font-size:1.1875rem;max-width:31em;margin-bottom:28px}
 .prova{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:22px}
 .pessoa{position:relative;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
-.pessoa img{position:absolute;top:84px;left:0;width:100%;height:auto;max-width:none;filter:drop-shadow(0 6px 18px rgba(169,94,108,.16));animation:foto 1.4s cubic-bezier(.2,.7,.2,1) both}
+/* --foto: largura da foto na tela. Não passe de 3/4 da largura do arquivo, para ela continuar nítida */
+.pessoa{--foto:min(100%,340px)}.pessoa img{position:absolute;top:88px;left:0;right:0;margin-inline:auto;width:var(--foto);height:auto;animation:foto 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes foto{from{translate:0 22px}to{translate:0 0}}
 .est{display:inline-block;background:linear-gradient(#D48A99,#D48A99);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#D48A99;font-size:1.375rem;letter-spacing:3px;line-height:1.2}
 
@@ -146,7 +147,7 @@ button,input,select,textarea{font:inherit;color:inherit}main{display:block}
 .duv .lado{align-self:start}.mais{margin-top:26px}
 
 /* Aviso de cookies: pequeno, ao lado do botão do WhatsApp; no celular, em cima da barra */
-.cookies{position:fixed;z-index:24;right:100px;bottom:20px;display:flex;align-items:center;gap:20px;max-width:560px;padding:12px 14px 12px 20px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(169,94,108,.14),0 20px 40px -18px rgba(74,42,48,.4)}.cookies p{font-size:1rem;line-height:1.4}.cookies a{color:#9A4C60;font-weight:500;text-underline-offset:3px}.cookies>div{display:flex;gap:8px;flex:none}.cookies button{min-height:48px;padding:0 18px;font-size:1rem}
+.cookies{position:fixed;z-index:24;left:max(20px,calc((100vw - 1260px)/2));bottom:14px;display:flex;align-items:center;gap:20px;max-width:680px;padding:12px 14px 12px 20px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(169,94,108,.14),0 20px 40px -18px rgba(74,42,48,.4)}.cookies p{font-size:1rem;line-height:1.4}.cookies a{color:#9A4C60;font-weight:500;text-underline-offset:3px}.cookies>div{display:flex;gap:8px;flex:none}.cookies button{min-height:48px;padding:0 18px;font-size:1rem}
 
 /* Celular: barra larga do WhatsApp no lugar do botão redondo */
 .wa-bar{display:none}
@@ -170,6 +171,6 @@ button,input,select,textarea{font:inherit;color:inherit}main{display:block}
 .rodape .logo{color:#8E4358}.cta .txtlinks a{color:#7E3A4D}.lnk{display:inline-block;padding:3px 0}.acao .lnk,.reais .lnk,.fd a,.meta a{padding:10px 0;display:inline-block}
 .trilha>span[aria-hidden]{padding:10px 0}
 /* Abertura no celular: foto grande em cima, nome sobre a passagem para o branco, título e botão na primeira tela */
-@media(max-width:699px){.hero{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;gap:0;padding-bottom:44px}.abre{display:contents}.pessoa{order:-1;height:clamp(270px,calc(100svh - 322px),580px);margin-inline:calc(var(--g)*-1);-webkit-mask:linear-gradient(#000 66%,transparent 97%);mask:linear-gradient(#000 66%,transparent 97%)}.pessoa img{top:58px;left:4%;width:92%}.nome{position:relative;z-index:1;font-size:min(16.6vw,96px);margin:-.72em auto 10px;text-align:center}.hero .olho{margin-bottom:8px;font-size:1rem}h1{margin-bottom:18px;font-size:min(8vw,2.75rem)}.hero .apoio{order:1;margin:26px 0 0}.prova{order:1;margin-top:18px}}
+@media(max-width:699px){.hero{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;gap:0;padding-bottom:44px}.abre{display:contents}.pessoa{order:-1;height:clamp(270px,calc(100svh - 322px),580px);margin-inline:calc(var(--g)*-1);-webkit-mask:linear-gradient(#000 66%,transparent 97%);mask:linear-gradient(#000 66%,transparent 97%)}.pessoa{--foto:min(76vw,340px)}.pessoa img{top:66px}.nome{position:relative;z-index:1;font-size:min(16.6vw,96px);margin:-.72em auto 10px;text-align:center}.hero .olho{margin-bottom:8px;font-size:1rem}h1{margin-bottom:18px;font-size:min(8vw,2.75rem)}.hero .apoio{order:1;margin:26px 0 0}.prova{order:1;margin-top:18px}}
 @media(max-width:374px){.hero .olho{letter-spacing:-.025em}}
 @media(min-width:700px) and (max-width:1000px){.hero{height:min(100svh,820px)}.apoio{font-size:1.125rem}.hero .btn{width:auto}}

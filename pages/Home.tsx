@@ -85,7 +85,7 @@ const Home: React.FC = () => {
           </p>
         </div>
         <div className="pessoa">
-          <img id="ps" src="/images/jessica-rosa-fisioterapeuta-recorte.webp" width={530} height={1180} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+          <img id="ps" src="/images/jessica-rosa-fisioterapeuta-recorte.webp" width={470} height={1224} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
         </div>
       </section>
 
@@ -116,7 +116,7 @@ const Home: React.FC = () => {
       <section id="quem-sou">
         <div className="dois">
           <div className="moldura r">
-            <img src="/images/jessica-rosa-fisioterapeuta-jaleco.webp" width={776} height={1000} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+            <img src="/images/jessica-rosa-fisioterapeuta-jaleco.webp" width={733} height={900} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
           </div>
           <div className="r">
             <h2 className="sou">Jessica Rosa, <em>fisioterapeuta em casa.</em></h2>

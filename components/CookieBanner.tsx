@@ -4,7 +4,7 @@ import { getCookieChoice, setCookieChoice } from '../lib/analytics';
 import { RoutePath } from '../types';
 
 // Aviso de cookies (LGPD). Só aparece no navegador. Enquanto a pessoa não escolhe, nada é gravado.
-// No celular ele espera a primeira rolagem, para não cobrir o botão da abertura.
+// No celular e em telas baixas ele espera a primeira rolagem, para não cobrir a abertura.
 const CookieBanner: React.FC = () => {
   const [open, setOpen] = useState(false);
 
@@ -15,7 +15,7 @@ const CookieBanner: React.FC = () => {
       window.removeEventListener('scroll', aoRolar);
       avaliar();
     };
-    if (window.matchMedia('(min-width: 768px)').matches) avaliar();
+    if (window.matchMedia('(min-width: 1100px) and (min-height: 760px)').matches) avaliar();
     else window.addEventListener('scroll', aoRolar, { passive: true });
     window.addEventListener('cookies-escolha', avaliar);
     return () => {
