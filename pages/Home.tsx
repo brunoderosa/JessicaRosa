@@ -41,9 +41,9 @@ const PASSOS = [
 ];
 
 const DUVIDAS = [
-  { q: 'Quanto custa?', a: 'O valor depende do tipo de atendimento, da frequência das sessões e do bairro. Me conte pelo WhatsApp o que você precisa e onde mora, e eu passo o valor antes de marcarmos a avaliação. O deslocamento e o material já estão incluídos.' },
   { q: 'O que eu preciso ter em casa?', a: 'Só um espaço livre do tamanho de um tapete de yoga, com um pouco de folga em volta. Para a drenagem e a massagem, um espaço para a maca portátil.' },
   { q: 'O atendimento é por convênio?', a: 'Não, é particular. Se o seu plano reembolsa fisioterapia, você recebe recibo e pode pedir o reembolso, de acordo com as regras dele.' },
+  { q: 'Quanto custa?', a: 'O valor depende do tipo de atendimento, da frequência das sessões e do bairro. Me conte pelo WhatsApp o que você precisa e onde mora, e eu passo o valor antes de marcarmos a avaliação. O deslocamento e o material já estão incluídos.' },
   { q: 'Preciso de pedido médico?', a: 'Não é obrigatório para fazer a avaliação. Se você tiver pedido, laudos ou exames, separe para a primeira sessão. Alguns planos exigem o pedido para reembolsar.' },
   { q: 'E se eu precisar desmarcar?', a: 'Avise pelo WhatsApp com a maior antecedência possível, para remarcarmos.' },
 ];
@@ -73,21 +73,25 @@ const Home: React.FC = () => {
 
   return (
     <>
-      {/* Abertura. Para trocar a foto: imagem de 1500 px e outra de 900 px, com parede clara no tom do site e a pessoa no centro. */}
+      {/* Abertura: no celular, a foto da mesa; no computador, a de braços cruzados. A primeira tela é pré-carregada em scripts/prerender.mjs. */}
       <section className="hero" id="inicio">
         <div className="abre">
           <p className="nome" id="nm">Jessica Rosa</p>
-          <span className="olho">Fisioterapia em casa · Zona Sul de São Paulo</span>
+          <span className="olho"><span className="pc">Fisioterapia em casa · </span>Zona Sul de São Paulo</span>
           <h1>Fisioterapia e Pilates <em>no conforto da sua casa.</em></h1>
           <p className="apoio">Fisioterapia, Mat Pilates e Terapias Manuais com a fisioterapeuta Jessica Rosa, na Saúde, Vila Mariana, Jabaquara e região.</p>
-          <BotaoWhats href={wa} id="cta-abertura">Agendar pelo WhatsApp</BotaoWhats>
           <p className="prova">
             <span className="est" aria-hidden="true">★★★★★</span>
-            <span><Link className="lnk" to={pageHref(RoutePath.Reviews)}>5,0 no Google</Link>, com mais de 50 avaliações</span>
+            <span><Link className="lnk" to={pageHref(RoutePath.Reviews)}>5,0 no Google</Link><span className="pc">, com mais de 50 avaliações</span></span>
           </p>
+          <p className="cred"><span>Pós-graduada pela São Camilo</span><span>{CONTACT_INFO.crefito}</span></p>
+          <BotaoWhats href={wa} id="cta-abertura">Agendar pelo WhatsApp</BotaoWhats>
         </div>
         <div className="pessoa">
-          <img id="ps" src="/images/jessica-rosa-fisioterapeuta-abertura.webp" srcSet="/images/jessica-rosa-fisioterapeuta-abertura-900.webp 900w, /images/jessica-rosa-fisioterapeuta-abertura.webp 1500w" sizes="(max-width: 699px) 300px, 54vw" width={1500} height={1667} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo de braços cruzados, de jaleco branco" />
+          <picture>
+            <source media="(max-width: 699px)" srcSet="/images/jessica-rosa-planejando-atendimento-800.webp 800w, /images/jessica-rosa-planejando-atendimento-1100.webp 1100w, /images/jessica-rosa-planejando-atendimento.webp 1400w" sizes="100vw" />
+            <img id="ps" src="/images/jessica-rosa-fisioterapeuta-abertura.webp" srcSet="/images/jessica-rosa-fisioterapeuta-abertura-900.webp 900w, /images/jessica-rosa-fisioterapeuta-abertura.webp 1500w" sizes="54vw" width={1500} height={1667} fetchPriority="high" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+          </picture>
         </div>
       </section>
 
@@ -118,7 +122,7 @@ const Home: React.FC = () => {
       <section id="quem-sou">
         <div className="dois">
           <div className="moldura r">
-            <img src="/images/jessica-rosa-fisioterapeuta-de-perto.webp" width={960} height={1201} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+            <img src="/images/jessica-rosa-fisioterapeuta-maos-unidas.webp" width={1000} height={1251} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo com as mãos unidas, em uma sala de parede cor-de-rosa" />
           </div>
           <div className="r">
             <h2 className="sou">Jessica Rosa, <em>fisioterapeuta em casa.</em></h2>
@@ -184,7 +188,7 @@ const Home: React.FC = () => {
             <Reembolso />
             <div className="txtlinks"><Link to={pageHref(RoutePath.HowItWorks)}>Ver todas as dúvidas <Seta /></Link></div>
           </div>
-          <Perguntas itens={DUVIDAS} primeiraAberta />
+          <Perguntas itens={DUVIDAS} />
         </div>
       </section>
 
@@ -234,7 +238,10 @@ const Home: React.FC = () => {
           <canvas id="maca" role="img" aria-label="Maca portátil" />
         </div>
         <div className="marcar">
-          <Foto src="/images/jessica-rosa-planejando-atendimento.webp" width={1400} height={933} className="r" alt="Jessica Rosa sorrindo à mesa, anotando em um caderno, com flores cor-de-rosa ao lado" />
+          <picture className="r">
+            <source media="(max-width: 699px)" srcSet="/images/jessica-rosa-fisioterapeuta-abertura-900.webp" />
+            <img src="/images/jessica-rosa-planejando-atendimento.webp" width={1400} height={933} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
+          </picture>
           <div className="r" style={atraso(1)}>
             <h2>Vamos marcar <em>sua avaliação?</em></h2>
             <p>Me conte pelo WhatsApp o que você está sentindo.</p>
