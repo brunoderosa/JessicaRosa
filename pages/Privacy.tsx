@@ -8,8 +8,9 @@ const Privacy: React.FC = () => (
       <h1>Política de privacidade <em>e cookies</em></h1>
 
       <p>
-        Este site é de Jessica Rosa, fisioterapeuta ({CONTACT_INFO.crefito}). Ele não tem formulário nem área de login:
-        o contato é feito pelo WhatsApp, e o que você escreve lá fica só na conversa com a Jessica.
+        Este site é de Jessica Rosa, fisioterapeuta ({CONTACT_INFO.crefito}). Ele não tem área de login. A ficha da
+        página de contato só monta a mensagem e abre o WhatsApp: o site não guarda o que você escreve, que fica só na
+        conversa com a Jessica.
       </p>
 
       <h2>O que é medido no site</h2>
