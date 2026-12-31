@@ -9,7 +9,7 @@ const fim=new AbortController(),signal=fim.signal,vigias=[];
 const obs=(f,o)=>{const v=new IntersectionObserver(f,o);vigias.push(v);return v},med=f=>{const v=new ResizeObserver(f);vigias.push(v);return v};
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const alvos=['servicos','quem-sou','na-pratica','avaliacoes','como-funciona','blog','contato'].map($);
-let at=-2;const marca=()=>{let k=-1,m=-1e9;alvos.forEach((s,i)=>{const t=s.getBoundingClientRect().top-innerHeight*.45;if(t<=0&&t>m){m=t;k=i}});if(k==at)return;at=k;aoMudarEtapa(k<0?'':alvos[k].id)};
+let at=-2;const marca=()=>{let k=-1,m=-1e9;alvos.forEach((s,i)=>{const t=(s.id=='contato'?s.parentElement:s).getBoundingClientRect().top-innerHeight*.45;if(t<=0&&t>m){m=t;k=i}});if(k==at)return;at=k;aoMudarEtapa(k<0?'':alvos[k].id)};
 // no celular, a barra do WhatsApp some enquanto um botão igual a ela está na tela (na abertura e no fim)
 const botoes=new Set();const vb=obs(e=>{e.forEach(x=>botoes[x.intersectionRatio>.3?'add':'delete'](x.target));document.documentElement.classList.toggle('cta-visivel',botoes.size>0)},{threshold:[0,.35]});vb.observe($('cta-abertura'));vb.observe(document.querySelector('.marcar .btn'));
 
