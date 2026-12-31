@@ -7,6 +7,12 @@ import { SERVICES_DATA } from '../constants';
 import { LANDING_BY_PATH, NEIGHBORHOOD_LANDINGS, SERVICE_ID_TO_EXTRA_LANDING, SERVICE_ID_TO_LANDING } from '../lib/landing';
 import { whatsappLink } from '../lib/whatsapp';
 
+/** Como o serviço aparece na mensagem do WhatsApp, quando o título não cabe bem na frase. */
+const NOME_NA_MENSAGEM: Record<string, string> = {
+  'Mat Pilates Domiciliar': 'Mat Pilates',
+  'Terapias Manuais – Drenagem Linfática': 'drenagem linfática',
+};
+
 const Services: React.FC = () => (
   <>
     <section className="pag">
@@ -32,7 +38,7 @@ const Services: React.FC = () => (
                   <ul className="lista">{s.benefits.map((b) => <li key={b}><Certo /><span>{b}</span></li>)}</ul>
                 </>
               )}
-              <BotaoWhats href={whatsappLink(`Olá Jessica! Vi seu site e gostaria de saber mais sobre ${s.title} em casa.`)}>Solicitar orçamento</BotaoWhats>
+              <BotaoWhats href={whatsappLink(`Olá Jessica! Vi seu site e gostaria de saber mais sobre ${NOME_NA_MENSAGEM[s.title] ?? s.title} em casa.`)}>Solicitar orçamento</BotaoWhats>
               {paginas.length > 0 && (
                 <div className="txtlinks">
                   {paginas.map((p, n) => (
