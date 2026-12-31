@@ -192,6 +192,8 @@ button,input,select,textarea{font:inherit;color:inherit}main{display:block}
 @media(min-width:901px) and (max-width:1160px){.rv.todas li:nth-child(n+3){grid-column:span 6}}
 @media(max-width:699px){.nota5>div{flex-wrap:wrap;gap:12px 20px}.nota5 b{flex:none}.nota5 p{flex:1 1 9em}.form .btn{white-space:normal;text-align:center}}
 @media(max-width:430px){.nota5 b{font-size:3.75rem}.nota5 .est{font-size:1.1875rem;letter-spacing:1px}}
+/* O item Contato para um pouco acima do convite, sem colar no cabeçalho */
+#contato{scroll-margin-top:32px}
 /* Fileiras que deslizam para o lado: sem rolagem vertical própria, para não prender o dedo e travar a página no celular */
 /* Abertura no celular: foto da mesa de ponta a ponta, título, nota do Google, formação e botão na primeira tela */
 .cred{margin:6px 0 26px;font-size:1.0625rem;line-height:1.42}.cred span{display:inline-block}.cred span+span::before{content:"·";margin-inline:.4em}

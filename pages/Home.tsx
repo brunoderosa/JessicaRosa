@@ -223,7 +223,7 @@ const Home: React.FC = () => {
         <PostsInstagram />
       </section>
 
-      <section className="fim" id="contato">
+      <section className="fim">
         <div className="dois">
           <div className="r">
             <h2>Atendo <em>perto de você</em></h2>
@@ -237,7 +237,7 @@ const Home: React.FC = () => {
           </div>
           <canvas id="maca" role="img" aria-label="Maca portátil" />
         </div>
-        <div className="marcar">
+        <div className="marcar" id="contato">
           <picture className="r">
             <source media="(max-width: 699px)" srcSet="/images/jessica-rosa-fisioterapeuta-abertura-900.webp" />
             <img src="/images/jessica-rosa-planejando-atendimento.webp" width={1400} height={933} loading="lazy" decoding="async" alt="Jessica Rosa, fisioterapeuta, sorrindo, de jaleco branco" />
