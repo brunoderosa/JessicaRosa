@@ -46,8 +46,24 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   usePageMeta(pathname);
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
-    else document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    const ir = () => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    ir();
+    // A página ainda muda de altura enquanto carrega: mantém o lugar até a pessoa mexer (no máximo 3 s)
+    const olho = new ResizeObserver(ir);
+    olho.observe(document.body);
+    const gestos = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const parar = () => {
+      olho.disconnect();
+      clearTimeout(fim);
+      gestos.forEach((g) => window.removeEventListener(g, parar));
+    };
+    const fim = setTimeout(parar, 3000);
+    gestos.forEach((g) => window.addEventListener(g, parar, { passive: true }));
+    return parar;
   }, [pathname, hash]);
   useReveal(pathname);
   useEffect(() => trackWhatsappClicks(), []);
