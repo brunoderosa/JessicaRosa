@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { IconeMarca, Mais, Recibo, Seta } from './Icones';
-import { pageHref } from '../lib/seo';
-import { RoutePath } from '../types';
 
 /** Título com a segunda parte em itálico rosé, sem mudar o texto. */
 export const Realce: React.FC<{ texto: string }> = ({ texto }) => {
@@ -47,7 +45,6 @@ export const Reembolso: React.FC = () => (
     <div>
       <h3>Seu plano reembolsa fisioterapia?</h3>
       <p>O atendimento é particular, e você recebe recibo para pedir o reembolso, de acordo com as regras do seu plano.</p>
-      <div className="txtlinks"><Link to={pageHref(RoutePath.Refund)}>Veja como pedir <Seta /></Link></div>
     </div>
   </aside>
 );

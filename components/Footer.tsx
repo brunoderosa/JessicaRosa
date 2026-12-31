@@ -14,7 +14,6 @@ const NAVEGACAO = [
   { nome: 'Sobre mim', para: RoutePath.About },
   { nome: 'Serviços', para: RoutePath.Services },
   { nome: 'Como funciona', para: RoutePath.HowItWorks },
-  { nome: 'Reembolso do plano', para: RoutePath.Refund },
   { nome: 'Avaliações', para: RoutePath.Reviews },
   { nome: 'Blog', para: RoutePath.Blog },
   { nome: 'Contato', para: RoutePath.Contact },

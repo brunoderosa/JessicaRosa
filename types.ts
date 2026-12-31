@@ -19,6 +19,5 @@ export enum RoutePath {
   HowItWorks = '/como-funciona',
   Reviews = '/avaliacoes',
   Privacy = '/privacidade',
-  Blog = '/blog',
-  Refund = '/reembolso-plano-de-saude'
+  Blog = '/blog'
 }
