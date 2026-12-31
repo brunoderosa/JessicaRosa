@@ -10,6 +10,7 @@ import Landing from './pages/Landing';
 import HowItWorks from './pages/HowItWorks';
 import Reviews from './pages/Reviews';
 import Privacy from './pages/Privacy';
+import Refund from './pages/Refund';
 import Blog from './pages/Blog';
 import BlogPostPage from './pages/BlogPost';
 import { BLOG_POSTS, blogPostPath } from './lib/blog';
@@ -84,6 +85,7 @@ const App: React.FC = () => {
           <Route path={RoutePath.HowItWorks} element={<HowItWorks />} />
           <Route path={RoutePath.Reviews} element={<Reviews />} />
           <Route path={RoutePath.Privacy} element={<Privacy />} />
+          <Route path={RoutePath.Refund} element={<Refund />} />
           <Route path={RoutePath.Blog} element={<Blog />} />
           {BLOG_POSTS.map((p) => (
             <React.Fragment key={p.slug}>

@@ -376,6 +376,303 @@ export const BLOG_POSTS: BlogPost[] = [
     related: ['/pilates-em-casa', '/fisioterapia-domiciliar', '/fisioterapia-domiciliar-vila-clementino'],
     whatsappMessage: 'Olá Jessica! Li o artigo sobre Pilates para dor nas costas e gostaria de saber sobre as aulas em casa.',
   },
+  // ───────────── 5. Evitar quedas ─────────────
+  {
+    slug: 'como-evitar-quedas-de-idosos-em-casa',
+    title: 'Como Evitar Quedas de Idosos em Casa, Cômodo por Cômodo | Jessica Rosa',
+    description:
+      'O que ajustar no quarto, no banheiro, na escada e na cozinha para evitar quedas de idosos, e o que fazer se a pessoa cair. Por Jessica Rosa, fisioterapeuta.',
+    h1: 'Como evitar quedas de idosos em casa, cômodo por cômodo',
+    excerpt:
+      'Um passeio pela casa para achar o que pode causar um tombo, os cuidados que vão além dos tapetes e o que fazer se a pessoa cair.',
+    category: 'Idosos',
+    published: '2026-12-31',
+    readingMinutes: 5,
+    image: {
+      src: '/images/blog-prevencao-de-quedas-idosos-em-casa.webp',
+      alt: 'Imagem ilustrativa: idosa caminha pela sala de casa com apoio, acompanhada da fisioterapeuta',
+      width: 1400,
+      height: 788,
+    },
+    intro: [
+      'Se alguém da sua família já tropeçou, escorregou no banho ou passou a andar se apoiando nos móveis, é natural ficar preocupado. A queda assusta, e o medo de cair de novo faz muita gente parar de se mexer, o que enfraquece as pernas e aumenta o risco.',
+      'Dá para agir antes. Faça este passeio pela casa junto com a pessoa, no horário em que ela costuma andar por ali, e anote o que precisa mudar.',
+    ],
+    sections: [
+      {
+        heading: 'O passeio pela casa',
+        steps: [
+          {
+            title: 'Quarto',
+            text: 'Deixe uma luz fácil de acender sem sair da cama. Os pés devem tocar o chão quando a pessoa senta na beirada. Óculos, telefone e água ficam ao alcance da mão.',
+          },
+          {
+            title: 'Caminho até o banheiro',
+            text: 'É um trajeto feito com sono e no escuro. Tire tapetes, fios e móveis da passagem e deixe uma luz de presença acesa durante a noite.',
+          },
+          {
+            title: 'Banheiro',
+            text: 'Coloque barras de apoio no box e ao lado do vaso, bem presas na parede. Toalheiro não aguenta o peso. Use tapete antiderrapante dentro do box e, se houver cansaço, uma cadeira própria para banho.',
+          },
+          {
+            title: 'Escada e degraus',
+            text: 'O corrimão firme, de preferência dos dois lados, ajuda na subida e na descida. Marque a ponta dos degraus com uma fita de cor diferente e não deixe objetos no caminho.',
+          },
+          {
+            title: 'Cozinha',
+            text: 'Guarde o que é usado todo dia entre a altura do quadril e a do ombro, para ninguém subir em banquinho. Seque logo o que cair no chão.',
+          },
+          {
+            title: 'Sala',
+            text: 'Prefira uma poltrona firme, com braços, que não seja baixa demais. Se há um animal de estimação, atenção a ele no meio das pernas.',
+          },
+        ],
+      },
+      {
+        heading: 'Nem toda queda é culpa do tapete',
+        paragraphs: ['A casa é só uma parte. Vale olhar também para estes pontos:'],
+        bullets: [
+          'Remédios: alguns dão tontura ou sono. Leve a lista completa na próxima consulta e pergunte ao médico. Não pare nenhum por conta própria.',
+          'Visão: óculos antigos ou catarata escondem o degrau. Mantenha o exame em dia.',
+          'Calçado: chinelo solto e meia escorregam. Prefira um sapato fechado atrás, com sola de borracha.',
+          'Tontura ao levantar: sente na beira da cama e espere um pouco antes de ficar em pé. Se acontece sempre, conte ao médico.',
+          'Força e equilíbrio: exercícios regulares, no nível certo para a pessoa, ajudam a reduzir o risco de quedas.',
+        ],
+      },
+      {
+        heading: 'Se a pessoa cair',
+        alert: {
+          title: 'Não levante a pessoa e ligue para o SAMU, no 192, se ela:',
+          items: [
+            'Bateu a cabeça, desmaiou ou está confusa.',
+            'Sente dor forte no quadril, nas costas ou no pescoço.',
+            'Não consegue mexer ou apoiar uma perna, ou uma perna parece mais curta ou virada.',
+            'Tem um sangramento que não para.',
+          ],
+        },
+        paragraphs: [
+          'Quem toma remédio para afinar o sangue e bateu a cabeça precisa de atendimento médico mesmo que pareça bem.',
+          'Se não houver nenhum desses sinais, espere a pessoa se acalmar. Ela pode virar de lado, ficar de quatro apoios e usar uma cadeira firme para se levantar aos poucos. Você ajuda a guiar, sem puxar pelos braços.',
+          'Depois, conte ao médico, mesmo que não tenha machucado. Uma queda é um aviso, e entender o motivo ajuda a evitar a próxima.',
+        ],
+      },
+      {
+        heading: 'Como a fisioterapia em casa pode ajudar',
+        paragraphs: [
+          'Na avaliação, vejo como a pessoa se levanta da própria poltrona, entra no próprio banheiro e passa pelo próprio corredor. A partir daí, sugiro ajustes na casa e monto exercícios de força e equilíbrio para o que ela precisa fazer no dia a dia. A família pode acompanhar tudo.',
+        ],
+      },
+    ],
+    related: ['/fisioterapia-para-idosos', '/fisioterapia-domiciliar', '/fisioterapia-domiciliar-saude'],
+    whatsappMessage: 'Olá Jessica! Li o artigo sobre como evitar quedas e gostaria de uma avaliação em casa para uma pessoa da família.',
+  },
+
+  // ───────────── 6. Depois de um AVC ─────────────
+  {
+    slug: 'recuperacao-depois-do-avc-em-casa',
+    title: 'Recuperação Depois do AVC em Casa: Guia para a Família | Jessica Rosa',
+    description:
+      'Como a família pode ajudar na volta para casa depois de um AVC: segurança, cuidados com o braço, papel da fisioterapia e sinais de alerta.',
+    h1: 'Recuperação depois do AVC: como a família pode ajudar em casa',
+    excerpt:
+      'O que esperar da volta para casa, como ajudar sem fazer tudo pela pessoa e os sinais que pedem socorro imediato.',
+    category: 'Reabilitação',
+    published: '2026-12-31',
+    readingMinutes: 6,
+    image: {
+      src: '/images/blog-recuperacao-depois-do-avc-em-casa.webp',
+      alt: 'Imagem ilustrativa: idoso sentado na poltrona de casa faz exercício com faixa elástica, acompanhado da fisioterapeuta',
+      width: 1200,
+      height: 675,
+    },
+    intro: [
+      'A alta do hospital depois de um AVC traz alívio e, junto, muitas perguntas. Ele vai voltar a andar? Posso deixá-la sozinha? Estou ajudando do jeito certo? Se você está passando por isso, saiba que essas dúvidas são comuns.',
+      'Cada AVC é diferente, e cada recuperação também. Este texto traz orientações gerais para os primeiros tempos em casa. O plano da equipe que acompanha a pessoa vem sempre em primeiro lugar.',
+    ],
+    sections: [
+      {
+        heading: 'O que esperar da recuperação',
+        paragraphs: [
+          'O AVC pode afetar o movimento de um lado do corpo, o equilíbrio, a fala, a visão, a memória e as emoções. A reabilitação costuma começar ainda no hospital, assim que a equipe libera, e continua em casa ou em um serviço especializado.',
+          'Em geral, as mudanças são mais rápidas nos primeiros meses. Depois disso, o ritmo costuma diminuir, mas ainda pode haver ganhos. Ninguém consegue prometer até onde cada pessoa vai chegar, e comparar com outro caso costuma trazer mais angústia do que ajuda.',
+        ],
+      },
+      {
+        heading: 'Como ajudar no dia a dia',
+        steps: [
+          {
+            title: 'Dê tempo',
+            text: 'Vestir a blusa ou levar o copo à boca pode demorar. Se for seguro, espere e ajude só no que faltar. Fazer a tarefa também é treino.',
+          },
+          {
+            title: 'Cuide do braço mais fraco',
+            text: 'Nunca puxe a pessoa por esse braço nem a levante pelas axilas, porque o ombro pode se machucar. Quando ela estiver sentada, deixe o braço apoiado em uma almofada ou na mesa.',
+          },
+          {
+            title: 'Lembre do lado afetado',
+            text: 'Algumas pessoas deixam de perceber um lado do corpo. Confira se o pé está bem apoiado e se a mão não ficou presa ou caída.',
+          },
+          {
+            title: 'Prepare o caminho',
+            text: 'O risco de queda aumenta depois do AVC. Tire tapetes, ilumine a passagem, coloque barras no banheiro e use a bengala ou o andador indicado pela equipe.',
+          },
+          {
+            title: 'Aprenda a transferir',
+            text: 'Peça à equipe para mostrar como passar da cama para a cadeira. Com a técnica certa, fica mais seguro para a pessoa e para as suas costas.',
+          },
+          {
+            title: 'Cuide de você também',
+            text: 'Divida as tarefas e descanse. Quem cuida também precisa de cuidado.',
+          },
+        ],
+      },
+      {
+        heading: 'O papel da fisioterapia',
+        paragraphs: [
+          'A fisioterapia trabalha força, equilíbrio, controle do movimento e o treino de tarefas reais, como sentar, levantar, ficar em pé e caminhar. Em casa, esse treino pode ser feito na própria cama, na própria cadeira e no próprio banheiro.',
+          'Ela é uma parte do cuidado. Dependendo do caso, também participam médico, fonoaudiólogo, terapeuta ocupacional, enfermeiro, nutricionista e psicólogo. O SUS também oferece reabilitação, e o caminho começa pela unidade de saúde ou pela equipe do hospital.',
+        ],
+      },
+      {
+        heading: 'Fale com a equipe se notar',
+        bullets: [
+          'Tosse ou engasgo ao comer e beber. Pode ser dificuldade para engolir, que precisa de avaliação.',
+          'Dor no ombro, ou o braço e a perna cada vez mais rígidos.',
+          'Tristeza que não passa, choro frequente ou perda de interesse pelas coisas.',
+          'Qualquer queda, mesmo sem machucado.',
+        ],
+      },
+      {
+        heading: 'Sinais de um novo AVC',
+        alert: {
+          title: 'Ligue na hora para o SAMU, no 192, se aparecer de repente:',
+          items: [
+            'Fraqueza ou formigamento no rosto, no braço ou na perna, de um lado do corpo.',
+            'Boca torta, fala enrolada ou dificuldade para entender.',
+            'Alteração na visão, confusão, tontura ou perda de equilíbrio.',
+            'Dor de cabeça súbita e muito forte, sem causa aparente.',
+          ],
+        },
+        paragraphs: [
+          'Não espere passar, mesmo que os sinais melhorem sozinhos. Anote a hora em que começaram, porque essa informação ajuda no atendimento.',
+        ],
+      },
+      {
+        heading: 'Se você está pensando em fisioterapia em casa',
+        paragraphs: [
+          'Me conte pelo WhatsApp quando foi o AVC, como a pessoa está hoje e o que a equipe orientou na alta. Eu digo com sinceridade se o meu atendimento é adequado para o caso ou se é melhor procurar outro serviço.',
+        ],
+      },
+    ],
+    related: ['/fisioterapia-para-idosos', '/fisioterapia-domiciliar', '/como-funciona'],
+    whatsappMessage: 'Olá Jessica! Li o artigo sobre recuperação depois do AVC e gostaria de saber se o atendimento em casa é adequado para uma pessoa da família.',
+  },
+
+  // ───────────── 7. Fratura de quadril ─────────────
+  {
+    slug: 'fratura-de-quadril-em-idosos-cuidados-em-casa',
+    title: 'Fratura de Quadril em Idosos: Cuidados na Volta para Casa | Jessica Rosa',
+    description:
+      'Como preparar a casa e ajudar um idoso depois da cirurgia de fratura de quadril (fêmur): andar, escada, exercícios e sinais de alerta.',
+    h1: 'Fratura de quadril em idosos: cuidados na volta para casa',
+    excerpt:
+      'O que perguntar antes da alta, como preparar a casa, como ajudar a andar e os sinais que pedem contato com o médico.',
+    category: 'Pós-operatório',
+    published: '2026-12-31',
+    readingMinutes: 6,
+    image: {
+      src: '/images/blog-fratura-de-quadril-cuidados-em-casa.webp',
+      alt: 'Imagem ilustrativa: idosa treina a caminhada apoiada na cadeira, com a fisioterapeuta ao lado',
+      width: 1200,
+      height: 675,
+    },
+    intro: [
+      'Uma queda, uma cirurgia às pressas e, poucos dias depois, a notícia da alta. Para muitas famílias, a fratura de quadril acontece assim, sem tempo de se preparar. Ela é, na verdade, uma fratura na parte de cima do fêmur, o osso da coxa, e quase sempre precisa de cirurgia.',
+      'A recuperação leva meses e varia muito de pessoa para pessoa. O que a família faz em casa ajuda bastante. Aqui estão os cuidados gerais. As orientações do cirurgião vêm sempre em primeiro lugar.',
+    ],
+    sections: [
+      {
+        heading: 'O que perguntar antes da alta',
+        paragraphs: [
+          'A cirurgia pode ser feita com pinos, placa ou haste, ou com uma prótese. Os cuidados mudam de uma para outra, por isso leve estas perguntas anotadas:',
+        ],
+        bullets: [
+          'Ela pode apoiar todo o peso na perna operada? Se não, quanto e até quando?',
+          'Existe algum movimento proibido, como cruzar as pernas ou agachar?',
+          'Qual apoio usar: andador, muletas ou bengala?',
+          'Como cuidar do corte e quando é o retorno?',
+          'Quais remédios tomar, inclusive para dor e para evitar trombose, e por quanto tempo?',
+          'Quando começa a fisioterapia em casa?',
+        ],
+      },
+      {
+        heading: 'Prepare a casa',
+        bullets: [
+          'Libere um caminho largo entre a cama, o banheiro e a sala, onde o andador passe com folga.',
+          'Escolha uma cadeira firme, com braços e que não seja baixa.',
+          'Coloque barras no banheiro, tapete antiderrapante e, se a equipe indicar, assento elevado no vaso e cadeira de banho.',
+          'Deixe roupas, telefone e remédios ao alcance da mão, sem precisar agachar.',
+          'Se houver escada, combine em qual andar a pessoa vai ficar nas primeiras semanas.',
+        ],
+      },
+      {
+        heading: 'Voltar a se mexer',
+        paragraphs: [
+          'É comum a família achar que o melhor é repouso na cama. Mas, quando a equipe libera, levantar e andar cedo faz parte do tratamento, muitas vezes já no dia seguinte à cirurgia. Ficar parado por muito tempo enfraquece os músculos e pode trazer outras complicações.',
+        ],
+        steps: [
+          {
+            title: 'Levantar da cadeira',
+            text: 'A pessoa chega para a ponta do assento, deixa a perna operada um pouco à frente e empurra os braços da cadeira. Ela não deve puxar o andador para se levantar.',
+          },
+          {
+            title: 'Caminhar',
+            text: 'Primeiro vai o andador, depois a perna operada, depois a outra. Passos curtos, sem girar o corpo sobre a perna operada. Várias caminhadas curtas cansam menos do que uma longa.',
+          },
+          {
+            title: 'Subir degraus',
+            text: 'Só depois de treinar com a equipe. Na subida, com a mão no corrimão, vai primeiro a perna boa.',
+          },
+          {
+            title: 'Descer degraus',
+            text: 'Na descida, é o contrário: vai primeiro a perna operada. Fique por perto, um degrau abaixo.',
+          },
+        ],
+      },
+      {
+        heading: 'Como a fisioterapia em casa entra',
+        paragraphs: [
+          'As sessões trabalham força, equilíbrio e caminhada, dentro do que o cirurgião liberou. Começamos pelo que a pessoa mais precisa: sair da própria cama, ir ao próprio banheiro, sentar à mesa com a família. Aos poucos, vamos aumentando o desafio.',
+          'O medo de cair de novo é muito comum e merece paciência. Treinar em casa, com alguém ao lado, ajuda a recuperar a confiança.',
+        ],
+      },
+      {
+        heading: 'Sinais de alerta',
+        alert: {
+          title: 'Ligue para o SAMU, no 192, se houver:',
+          items: [
+            'Falta de ar repentina, dor no peito ou desmaio.',
+            'Nova queda com dor forte ou sem conseguir apoiar a perna.',
+          ],
+        },
+        paragraphs: ['Entre em contato com o médico no mesmo dia, ou procure um pronto-socorro, se notar:'],
+        bullets: [
+          'Febre, ou vermelhidão, calor e secreção no corte.',
+          'Dor, inchaço ou vermelhidão na panturrilha ou na coxa.',
+          'Dor no quadril que piora de repente, ou a perna mais curta ou virada.',
+          'Confusão que começou de uma hora para outra.',
+        ],
+      },
+      {
+        heading: 'Para não acontecer de novo',
+        paragraphs: [
+          'Quando um idoso quebra o quadril em uma queda simples, pode haver osteoporose. Pergunte ao médico se é preciso investigar e tratar os ossos, rever os remédios e checar a visão. Junto com exercícios e uma casa mais segura, isso ajuda a diminuir o risco de uma nova fratura.',
+        ],
+      },
+    ],
+    related: ['/fisioterapia-pos-operatoria', '/fisioterapia-para-idosos', '/fisioterapia-domiciliar'],
+    whatsappMessage: 'Olá Jessica! Li o artigo sobre fratura de quadril e gostaria de saber sobre a fisioterapia em casa para uma pessoa da família.',
+  },
 ];
 
 export const BLOG_BY_SLUG: Record<string, BlogPost> = Object.fromEntries(BLOG_POSTS.map((p) => [p.slug, p]));

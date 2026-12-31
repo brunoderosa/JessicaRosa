@@ -46,6 +46,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       'Como o site fisiojessicarosa.com.br usa cookies do Google Analytics, quais dados são coletados e como recusar ou mudar sua escolha.',
   },
+  [RoutePath.Refund]: {
+    title: 'Reembolso de Fisioterapia pelo Plano de Saúde | Jessica Rosa',
+    description:
+      'Como pedir ao plano de saúde o reembolso da fisioterapia particular em casa: o que perguntar, quais documentos separar e como enviar o recibo.',
+  },
   [RoutePath.Blog]: {
     title: 'Blog | Dicas de Fisioterapia e Pilates em Casa | Jessica Rosa',
     description:

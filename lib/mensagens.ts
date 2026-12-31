@@ -7,6 +7,7 @@ const PAGINAS: Record<string, string> = {
   [RoutePath.Home]: 'Olá Jessica! Vi seu site e gostaria de mais informações sobre o atendimento de fisioterapia em casa.',
   [RoutePath.Services]: 'Olá Jessica! Vi os serviços no seu site e gostaria de saber qual é indicado para mim.',
   [RoutePath.HowItWorks]: 'Olá Jessica! Vi no seu site como funciona e gostaria de agendar uma avaliação em casa.',
+  [RoutePath.Refund]: 'Olá Jessica! Vi no seu site a página sobre reembolso do plano e gostaria de saber mais sobre o atendimento em casa.',
   [RoutePath.Reviews]: 'Olá Jessica! Vi as avaliações no seu site e gostaria de agendar uma avaliação em casa.',
 };
 
